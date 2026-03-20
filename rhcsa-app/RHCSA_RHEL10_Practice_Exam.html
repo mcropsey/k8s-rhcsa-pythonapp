@@ -1,0 +1,2293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RHCSA EX200 Practice Exam – RHEL 10</title>
+<style>
+
+:root {
+  --bg: #0f1117;
+  --surface: #1a1d27;
+  --surface2: #21253a;
+  --border: #2e3352;
+  --accent: #e00;
+  --accent2: #ff4444;
+  --green: #3ddc84;
+  --yellow: #ffd43b;
+  --blue: #60a5fa;
+  --text: #e8eaf0;
+  --muted: #8892a4;
+  --code-bg: #0d1117;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  font-size: 15px;
+}
+
+/* ── Top header bar ── */
+.site-header {
+  background: linear-gradient(135deg, #c00 0%, #800 60%, #1a1d27 100%);
+  padding: 2.5rem 2rem 2rem;
+  border-bottom: 3px solid var(--accent);
+  position: relative;
+  overflow: hidden;
+}
+.site-header::before {
+  content: '';
+  position: absolute;
+  top: -40px; right: -40px;
+  width: 260px; height: 260px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.04);
+}
+.site-header .badge {
+  display: inline-block;
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  margin-bottom: 0.7rem;
+  color: #ffcccc;
+}
+.site-header h1 {
+  font-size: 1.9rem;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: -0.5px;
+  line-height: 1.2;
+}
+.site-header .subtitle {
+  margin-top: 0.4rem;
+  color: rgba(255,255,255,0.65);
+  font-size: 0.92rem;
+}
+
+/* ── Layout ── */
+.wrapper {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+}
+
+/* ── TOC ── */
+.toc {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: 8px;
+  padding: 1.2rem 1.5rem;
+  margin-bottom: 2.5rem;
+}
+.toc h2 {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--accent2);
+  margin-bottom: 0.8rem;
+  border: none;
+  padding: 0;
+}
+.toc ol { padding-left: 1.2rem; }
+.toc li { margin: 0.2rem 0; font-size: 0.88rem; }
+.toc a { color: var(--blue); text-decoration: none; }
+.toc a:hover { text-decoration: underline; }
+
+/* ── Headings ── */
+h1, h2, h3, h4 {
+  font-weight: 700;
+  line-height: 1.25;
+  margin-top: 2.5rem;
+  margin-bottom: 0.8rem;
+}
+h2 {
+  font-size: 1.35rem;
+  color: #fff;
+  border-bottom: 2px solid var(--border);
+  padding-bottom: 0.5rem;
+}
+h2 .section-num {
+  display: inline-block;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin-right: 0.5rem;
+  vertical-align: middle;
+}
+h3 {
+  font-size: 1.05rem;
+  color: var(--blue);
+}
+h4 {
+  font-size: 0.93rem;
+  color: var(--yellow);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* ── Paragraphs & lists ── */
+p { margin-bottom: 0.85rem; }
+ul, ol { padding-left: 1.5rem; margin-bottom: 0.85rem; }
+li { margin: 0.3rem 0; }
+strong { color: #fff; }
+em { color: var(--muted); }
+
+/* ── Info boxes ── */
+.info-box {
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  margin: 1.2rem 0;
+  border-left: 4px solid;
+  font-size: 0.92rem;
+}
+.info-box.goal    { background: rgba(61,220,132,0.08); border-color: var(--green); }
+.info-box.cmd     { background: rgba(96,165,250,0.08); border-color: var(--blue); }
+.info-box.verify  { background: rgba(255,212,59,0.08); border-color: var(--yellow); }
+.info-box.explain { background: rgba(200,200,255,0.06); border-color: #7a7dff; }
+.info-box .label  {
+  font-size: 0.68rem; font-weight: 800; letter-spacing: 1.5px;
+  text-transform: uppercase; margin-bottom: 0.4rem;
+  opacity: 0.7;
+}
+
+/* ── Code ── */
+pre {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1.1rem 1.25rem;
+  overflow-x: auto;
+  margin: 0.8rem 0 1rem;
+  position: relative;
+}
+code {
+  font-family: 'Cascadia Code', 'Fira Code', 'Consolas', monospace;
+  font-size: 0.83rem;
+  color: #c9d1d9;
+}
+:not(pre) > code {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1px 6px;
+  font-size: 0.82rem;
+  color: var(--green);
+}
+
+/* ── Tables ── */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0 1.5rem;
+  font-size: 0.88rem;
+  border-radius: 8px;
+  overflow: hidden;
+}
+thead th {
+  background: var(--surface2);
+  color: #fff;
+  font-weight: 700;
+  padding: 0.7rem 1rem;
+  text-align: left;
+  border-bottom: 2px solid var(--border);
+}
+tbody td {
+  padding: 0.6rem 1rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+tbody tr:nth-child(even) { background: var(--surface); }
+tbody tr:hover { background: var(--surface2); }
+
+/* ── Blockquote ── */
+blockquote {
+  border-left: 4px solid var(--border);
+  padding: 0.5rem 1rem;
+  margin: 1rem 0;
+  color: var(--muted);
+  font-style: italic;
+}
+
+/* ── Divider ── */
+hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 2.5rem 0;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="badge">RHEL 10 · EX200 v10</div>
+  <h1>RHCSA EX200 Practice Exam — RHEL 10</h1>
+  <p class="subtitle">Performance-Based · 3 Hours · 210/300 to pass · Hosts: 192.168.1.98 & 192.168.1.99</p>
+</header>
+<div class="wrapper">
+<p><strong>RHCSA EX200</strong></p>
+<p><strong>Red Hat Certified System Administrator</strong></p>
+<p>Practice Exam — RHEL 10</p>
+<table>
+<colgroup>
+<col style="width: 40%" />
+<col style="width: 60%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><strong>Duration</strong></td>
+<td>3 Hours (Performance-Based)</td>
+</tr>
+<tr class="even">
+<td><strong>Format</strong></td>
+<td>Hands-on practical tasks — no multiple choice</td>
+</tr>
+<tr class="odd">
+<td><strong>Passing Score</strong></td>
+<td>210 out of 300 points</td>
+</tr>
+<tr class="even">
+<td><strong>Lab Host 1</strong></td>
+<td>192.168.1.98</td>
+</tr>
+<tr class="odd">
+<td><strong>Lab Host 2</strong></td>
+<td>192.168.1.99</td>
+</tr>
+<tr class="even">
+<td><strong>RHEL Version</strong></td>
+<td>Red Hat Enterprise Linux 10</td>
+</tr>
+<tr class="odd">
+<td><strong>Critical Rule</strong></td>
+<td>ALL changes must persist after reboot</td>
+</tr>
+</tbody>
+</table>
+<p><em>Based on Official Red Hat EX200 v10 Exam Objectives</em></p>
+<p><strong>Exam Instructions &amp; Tips</strong></p>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><strong>CRITICAL: Persistence Requirement</strong></td>
+</tr>
+<tr class="even">
+<td>Every configuration change you make MUST survive a system
+reboot.</td>
+</tr>
+<tr class="odd">
+<td>After completing all tasks, reboot both hosts and verify your work
+still functions.</td>
+</tr>
+<tr class="even">
+<td>Changes made only in memory (not written to config files) will
+receive zero credit.</td>
+</tr>
+</tbody>
+</table>
+<p>This practice exam mirrors the format and difficulty of the actual
+RHCSA EX200 v10 exam. Work through each task systematically and verify
+your work before moving on.</p>
+<p><strong>Time Management Strategy</strong></p>
+<ul>
+<li><p>Tasks 1-5 (Essential Tools &amp; Users): ~30 minutes</p></li>
+<li><p>Tasks 6-9 (Storage &amp; File Systems): ~45 minutes</p></li>
+<li><p>Tasks 10-13 (Services, Networking, Boot): ~40 minutes</p></li>
+<li><p>Tasks 14-17 (Security: SELinux &amp; Firewall): ~30
+minutes</p></li>
+<li><p>Tasks 18-20 (Scripting &amp; Package Management): ~25
+minutes</p></li>
+<li><p>Reboot &amp; Verify: ~10 minutes</p></li>
+</ul>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><strong>Exam Tips</strong></td>
+</tr>
+<tr class="even">
+<td>man pages ARE available — use them freely: man semanage, man
+firewall-cmd, etc.</td>
+</tr>
+<tr class="odd">
+<td>Partial credit is NOT awarded — a task either works or it
+doesn't.</td>
+</tr>
+<tr class="even">
+<td>If stuck on one task, skip it and return — don't waste 20 minutes on
+10 points.</td>
+</tr>
+<tr class="odd">
+<td>Always test with: reboot, then re-verify every task's outcome.</td>
+</tr>
+<tr class="even">
+<td>Use 'systemctl --failed' after reboot to spot any broken services
+immediately.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Domain 1: Essential Tools</strong></p>
+<p>Objective areas: Shell commands, I/O redirection, grep, SSH,
+archiving, file management, permissions, documentation.</p>
+<table>
+<colgroup>
+<col style="width: 19%" />
+<col style="width: 80%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><strong>TASK 01</strong></td>
+<td><strong>File Management &amp; Permissions</strong></td>
+</tr>
+<tr class="even">
+<td colspan="2"><p><strong>Scenario:</strong></p>
+<p>Your organization has a shared project directory. You need to set up
+proper collaborative file access on 192.168.1.98.</p></td>
+</tr>
+<tr class="odd">
+<td colspan="2"><p><strong>Requirements:</strong></p>
+<ol type="1">
+<li><p>Create the directory /projects/webteam</p></li>
+<li><p>Create a group called webteam</p></li>
+<li><p>Set /projects/webteam ownership to root:webteam</p></li>
+<li><p>Set permissions so that webteam members can read, write, and
+execute, others have no access, and the setgid bit is set so new files
+inherit the webteam group</p></li>
+<li><p>Create a file /projects/webteam/index.html with the content:
+&lt;h1&gt;WebTeam Project&lt;/h1&gt;</p></li>
+<li><p>Verify that a file created in this directory inherits the webteam
+group</p></li>
+</ol></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 55%" />
+<col style="width: 44%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td colspan="2"><strong>SOLUTION &amp; EXPLANATION</strong></td>
+</tr>
+<tr class="even">
+<td><p><strong>Commands</strong></p>
+<p># On 192.168.1.98</p>
+<p>groupadd webteam</p>
+<p>mkdir -p /projects/webteam</p>
+<p>chown root:webteam /projects/webteam</p>
+<p>chmod 2770 /projects/webteam</p>
+<p>echo '&lt;h1&gt;WebTeam Project&lt;/h1&gt;' &gt;
+/projects/webteam/index.html</p>
+<p># Verify setgid</p>
+<p>ls -ld /projects/webteam</p>
+<p>touch /projects/webteam/testfile</p>
+<p>ls -l /projects/webteam/testfile</p></td>
+<td><p><strong>Why This Works</strong></p>
+<p>groupadd creates the group in /etc/group.</p>
+<p>mkdir -p creates parent dirs as needed.</p>
+<p>chown sets user:group ownership.</p>
+<p>chmod 2770: 2=setgid, 7=rwx for owner, 7=rwx for group, 0=no access
+for others.</p>
+<p>The setgid bit (2) ensures new files/dirs in this directory inherit
+the webteam group automatically.</p>
+<p>echo with &gt; creates the file; &gt;&gt; would append.</p></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><strong>VERIFICATION COMMANDS</strong></td>
+</tr>
+<tr class="even">
+<td><p>ls -ld /projects/webteam # Should show drwxrws--- root
+webteam</p>
+<p>stat /projects/webteam/index.html # Verify group is webteam</p>
+<p>getent group webteam # Confirm group exists</p></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 19%" />
+<col style="width: 80%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><strong>TASK 02</strong></td>
+<td><strong>Archiving, Compression &amp; SSH</strong></td>
+</tr>
+<tr class="even">
+<td colspan="2"><p><strong>Scenario:</strong></p>
+<p>You need to back up the /etc/sysconfig directory and securely copy it
+to 192.168.1.99.</p></td>
+</tr>
+<tr class="odd">
+<td colspan="2"><p><strong>Requirements:</strong></p>
+<ol start="7" type="1">
+<li><p>On 192.168.1.98, create a compressed tar archive of
+/etc/sysconfig named /tmp/sysconfig-backup.tar.gz</p></li>
+<li><p>Copy the archive to root@192.168.1.99:/tmp/ using scp</p></li>
+<li><p>On 192.168.1.99, extract the archive into /opt/restore/</p></li>
+<li><p>Verify the extracted contents match the original</p></li>
+</ol></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 55%" />
+<col style="width: 44%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td colspan="2"><strong>SOLUTION &amp; EXPLANATION</strong></td>
+</tr>
+<tr class="even">
+<td><p><strong>Commands</strong></p>
+<p># On 192.168.1.98</p>
+<p>tar -czf /tmp/sysconfig-backup.tar.gz /etc/sysconfig</p>
+<p>scp /tmp/sysconfig-backup.tar.gz root@192.168.1.99:/tmp/</p>
+<p># On 192.168.1.99</p>
+<p>mkdir -p /opt/restore</p>
+<p>tar -xzf /tmp/sysconfig-backup.tar.gz -C /opt/restore</p>
+<p>ls /opt/restore/etc/sysconfig/</p></td>
+<td><p><strong>Why This Works</strong></p>
+<p>tar flags: -c=create, -z=gzip compress, -f=filename.</p>
+<p>-x=extract, -C=change to directory before extracting.</p>
+<p>scp uses SSH protocol for secure file transfer.</p>
+<p>The archive preserves directory structure, so extraction creates
+etc/sysconfig/ under /opt/restore.</p>
+<p>Use tar -tzf archive.tar.gz to list without extracting.</p></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><strong>VERIFICATION COMMANDS</strong></td>
+</tr>
+<tr class="even">
+<td><p>tar -tzf /tmp/sysconfig-backup.tar.gz | head -10 # List archive
+contents</p>
+<p>diff -r /etc/sysconfig /opt/restore/etc/sysconfig # On .99, compare
+dirs</p></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 19%" />
+<col style="width: 80%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><strong>TASK 03</strong></td>
+<td><strong>grep, Redirection &amp; Text Processing</strong></td>
+</tr>
+<tr class="even">
+<td colspan="2"><p><strong>Scenario:</strong></p>
+<p>You need to analyze log files and generate reports on
+192.168.1.98.</p></td>
+</tr>
+<tr class="odd">
+<td colspan="2"><p><strong>Requirements:</strong></p>
+<ol start="11" type="1">
+<li><p>Find all lines containing 'error' (case-insensitive) in
+/var/log/messages and save them to /tmp/errors.txt</p></li>
+<li><p>Count the number of error lines and append that count to
+/tmp/errors.txt</p></li>
+<li><p>Find all files under /etc that contain the string 'DNS' and
+redirect the list (including stderr) to /tmp/dns-files.txt</p></li>
+<li><p>Use grep with extended regex to find lines in /etc/passwd that
+start with a letter and have a UID of 0</p></li>
+</ol></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 55%" />
+<col style="width: 44%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td colspan="2"><strong>SOLUTION &amp; EXPLANATION</strong></td>
+</tr>
+<tr class="even">
+<td><p><strong>Commands</strong></p>
+<p># Task 3a - case-insensitive grep</p>
+<p>grep -i 'error' /var/log/messages &gt; /tmp/errors.txt</p>
+<p># Task 3b - count and append</p>
+<p>grep -ic 'error' /var/log/messages &gt;&gt; /tmp/errors.txt</p>
+<p># Task 3c - search with stderr redirect</p>
+<p>grep -rl 'DNS' /etc/ &gt; /tmp/dns-files.txt 2&gt;&amp;1</p>
+<p># Task 3d - extended regex on passwd</p>
+<p>grep -E '^[a-zA-Z].*:0:' /etc/passwd</p></td>
+<td><p><strong>Why This Works</strong></p>
+<p>-i = case insensitive; &gt; overwrites, &gt;&gt; appends.</p>
+<p>-c with grep counts matching lines instead of showing them.</p>
+<p>-r = recursive directory search, -l = list filenames only.</p>
+<p>2&gt;&amp;1 redirects stderr (fd 2) to stdout (fd 1), capturing
+both.</p>
+<p>-E enables extended regex; ^ = start of line; .* = any chars; :0:
+matches UID 0.</p></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><strong>VERIFICATION COMMANDS</strong></td>
+</tr>
+<tr class="even">
+<td><p>wc -l /tmp/errors.txt # Count lines in output</p>
+<p>tail -1 /tmp/errors.txt # Should be the count number</p>
+<p>cat /tmp/dns-files.txt # Review dns file list</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Domain 2: User &amp; Group Management</strong></p>
+<p>Objective areas: Create, modify, delete local users and groups; set
+passwords and password policies; manage sudoers.</p>
+<table>
+<colgroup>
+<col style="width: 19%" />
+<col style="width: 80%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><strong>TASK 04</strong></td>
+<td><strong>User, Group &amp; sudo Configuration</strong></td>
+</tr>
+<tr class="even">
+<td colspan="2"><p><strong>Scenario:</strong></p>
+<p>Your company is onboarding new employees. Configure user accounts on
+192.168.1.98 per the following specifications.</p></td>
+</tr>
+<tr class="odd">
+<td colspan="2"><p><strong>Requirements:</strong></p>
+<ol start="15" type="1">
+<li><p>Create user 'jsmith' with UID 1500, home directory /home/jsmith,
+and shell /bin/bash</p></li>
+<li><p>Create user 'mjones' with UID 1501, belonging to the
+supplementary group 'webteam' (created in Task 1)</p></li>
+<li><p>Set jsmith's password to 'Redhat@123' and force a password change
+on first login</p></li>
+<li><p>Create a group 'sysadmins' with GID 2000</p></li>
+<li><p>Add jsmith to the sysadmins group</p></li>
+<li><p>Grant members of the sysadmins group full sudo access without a
+password prompt</p></li>
+</ol></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 55%" />
+<col style="width: 44%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td colspan="2"><strong>SOLUTION &amp; EXPLANATION</strong></td>
+</tr>
+<tr class="even">
+<td><p><strong>Commands</strong></p>
+<p>useradd -u 1500 -d /home/jsmith -s /bin/bash jsmith</p>
+<p>useradd -u 1501 -G webteam mjones</p>
+<p>echo 'Redhat@123' | passwd --stdin jsmith</p>
+<p>chage -d 0 jsmith</p>
+<p>groupadd -g 2000 sysadmins</p>
+<p>usermod -aG sysadmins jsmith</p>
+<p># Edit sudoers safely:</p>
+<p>visudo</p>
+<p># Add this line:</p>
+<p>%sysadmins ALL=(ALL) NOPASSWD: ALL</p></td>
+<td><p><strong>Why This Works</strong></p>
+<p>-u sets UID; -d sets home dir; -s sets shell.</p>
+<p>-G sets supplementary groups (not primary group).</p>
+<p>passwd --stdin reads password from stdin for scripting.</p>
+<p>chage -d 0 forces password change on next login (sets last change to
+epoch 0).</p>
+<p>-a with usermod appends to groups; without -a it REPLACES existing
+groups.</p>
+<p>visudo safely edits /etc/sudoers with syntax checking.</p>
+<p>%sysadmins = group syntax in sudoers; NOPASSWD skips password
+prompt.</p></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><strong>VERIFICATION COMMANDS</strong></td>
+</tr>
+<tr class="even">
+<td><p>id jsmith # Verify UID, groups</p>
+<p>id mjones # Verify supplementary group</p>
+<p>chage -l jsmith # Confirm password expiry</p>
+<p>getent group sysadmins # Verify group and membership</p>
+<p>sudo -l -U jsmith # Check sudo permissions</p></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 19%" />
+<col style="width: 80%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><strong>TASK 05</strong></td>
+<td><strong>Password Policies &amp; Account Locking</strong></td>
+</tr>
+<tr class="even">
+<td colspan="2"><p><strong>Scenario:</strong></p>
+<p>The security team requires stricter password aging policies on
+192.168.1.98.</p></td>
+</tr>
+<tr class="odd">
+<td colspan="2"><p><strong>Requirements:</strong></p>
+<ol start="21" type="1">
+<li><p>Set password policy for user 'mjones': maximum password age of 90
+days, minimum age of 7 days, warning 14 days before expiry</p></li>
+<li><p>Lock the account 'jsmith' so it cannot log in</p></li>
+<li><p>Set the default password maximum age to 60 days for all new users
+created going forward (edit /etc/login.defs)</p></li>
+<li><p>Unlock jsmith when done testing</p></li>
+</ol></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 55%" />
+<col style="width: 44%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td colspan="2"><strong>SOLUTION &amp; EXPLANATION</strong></td>
+</tr>
+<tr class="even">
+<td><p><strong>Commands</strong></p>
+<p># Password aging for mjones</p>
+<p>chage -M 90 -m 7 -W 14 mjones</p>
+<p># Lock jsmith</p>
+<p>usermod -L jsmith</p>
+<p># Verify lock (! in passwd field)</p>
+<p>passwd -S jsmith</p>
+<p># Edit /etc/login.defs</p>
+<p>vi /etc/login.defs</p>
+<p># Modify: PASS_MAX_DAYS 60</p>
+<p># Unlock jsmith</p>
+<p>usermod -U jsmith</p></td>
+<td><p><strong>Why This Works</strong></p>
+<p>chage -M=max days, -m=min days, -W=warning days.</p>
+<p>usermod -L locks by prepending ! to the password hash in
+/etc/shadow.</p>
+<p>passwd -S shows account status: L=locked, P=password set, NP=no
+password.</p>
+<p>/etc/login.defs controls defaults for new accounts only — existing
+users are not affected.</p>
+<p>usermod -U removes the ! to unlock the account.</p></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><strong>VERIFICATION COMMANDS</strong></td>
+</tr>
+<tr class="even">
+<td><p>chage -l mjones # Review all aging settings</p>
+<p>passwd -S jsmith # Should show 'L' when locked</p>
+<p>grep PASS_MAX_DAYS /etc/login.defs # Verify default change</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Domain 3: Storage &amp; File Systems</strong></p>
+<p>Objective areas: Partitions (MBR/GPT), LVM, file systems (xfs, ext4),
+swap, /etc/fstab, stratis (where applicable).</p>
+<table>
+<colgroup>
+<col style="width: 19%" />
+<col style="width: 80%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><strong>TASK 06</strong></td>
+<td><strong>Disk Partitioning &amp; File Systems</strong></td>
+</tr>
+<tr class="even">
+<td colspan="2"><p><strong>Scenario:</strong></p>
+<p>A new 10GB disk (/dev/sdb) has been added to 192.168.1.98. Create and
+mount a persistent file system.</p></td>
+</tr>
+<tr class="odd">
+<td colspan="2"><p><strong>Requirements:</strong></p>
+<ol start="25" type="1">
+<li><p>Create a new GPT partition table on /dev/sdb</p></li>
+<li><p>Create a single partition using the entire disk</p></li>
+<li><p>Format the partition as XFS</p></li>
+<li><p>Create the mount point /data</p></li>
+<li><p>Configure /etc/fstab to mount it persistently using the
+UUID</p></li>
+<li><p>Mount it and verify</p></li>
+</ol></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 55%" />
+<col style="width: 44%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td colspan="2"><strong>SOLUTION &amp; EXPLANATION</strong></td>
+</tr>
+<tr class="even">
+<td><p><strong>Commands</strong></p>
+<p># Create GPT and partition</p>
+<p>parted /dev/sdb mklabel gpt</p>
+<p>parted /dev/sdb mkpart primary xfs 0% 100%</p>
+<p># Format as XFS</p>
+<p>mkfs.xfs /dev/sdb1</p>
+<p># Get UUID</p>
+<p>blkid /dev/sdb1</p>
+<p># Add to fstab</p>
+<p>vi /etc/fstab</p>
+<p># Add line:</p>
+<p>UUID=&lt;your-uuid&gt; /data xfs defaults 0 0</p>
+<p># Mount and verify</p>
+<p>mkdir -p /data</p>
+<p>mount -a</p>
+<p>df -h /data</p></td>
+<td><p><strong>Why This Works</strong></p>
+<p>parted is the recommended tool for GPT; fdisk works for MBR.</p>
+<p>mklabel gpt creates a GUID Partition Table (supports &gt;2TB
+disks).</p>
+<p>mkfs.xfs creates an XFS file system — the default in RHEL 10.</p>
+<p>blkid retrieves the UUID — always use UUID in fstab, not /dev/sdb1
+(device names can change).</p>
+<p>mount -a mounts everything in /etc/fstab not already mounted — tests
+your fstab entry without rebooting.</p>
+<p>The '0 0' at the end: first 0=no dump backup, second 0=no fsck check
+order.</p></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><strong>VERIFICATION COMMANDS</strong></td>
+</tr>
+<tr class="even">
+<td><p>lsblk -f /dev/sdb # Show partition and FS type</p>
+<p>mount | grep /data # Verify mount</p>
+<p>df -h /data # Check available space</p>
+<p># After reboot:</p>
+<p>mount | grep /data # Must still be mounted</p></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 19%" />
+<col style="width: 80%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><strong>TASK 07</strong></td>
+<td><strong>Logical Volume Management (LVM)</strong></td>
+</tr>
+<tr class="even">
+<td colspan="2"><p><strong>Scenario:</strong></p>
+<p>Create an LVM setup on 192.168.1.98 for flexible storage
+management.</p></td>
+</tr>
+<tr class="odd">
+<td colspan="2"><p><strong>Requirements:</strong></p>
+<ol start="31" type="1">
+<li><p>Initialize /dev/sdc as a Physical Volume (assume /dev/sdc exists
+as a 5GB disk)</p></li>
+<li><p>Create a Volume Group named 'datavg' using /dev/sdc</p></li>
+<li><p>Create a Logical Volume named 'applv' of 2GB in the 'datavg'
+VG</p></li>
+<li><p>Format 'applv' as ext4 and mount it persistently at /app</p></li>
+<li><p>Extend 'applv' by 500MB without unmounting or losing
+data</p></li>
+<li><p>Verify the file system reflects the new size</p></li>
+</ol></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 55%" />
+<col style="width: 44%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td colspan="2"><strong>SOLUTION &amp; EXPLANATION</strong></td>
+</tr>
+<tr class="even">
+<td><p><strong>Commands</strong></p>
+<p># Create PV, VG, LV</p>
+<p>pvcreate /dev/sdc</p>
+<p>vgcreate datavg /dev/sdc</p>
+<p>lvcreate -L 2G -n applv datavg</p>
+<p># Format and mount</p>
+<p>mkfs.ext4 /dev/datavg/applv</p>
+<p>mkdir -p /app</p>
+<p>echo '/dev/datavg/applv /app ext4 defaults 0 0' &gt;&gt;
+/etc/fstab</p>
+<p>mount -a</p>
+<p># Extend LV and resize FS (online for ext4)</p>
+<p>lvextend -L +500M /dev/datavg/applv</p>
+<p>resize2fs /dev/datavg/applv</p>
+<p># For XFS use: xfs_growfs /app</p></td>
+<td><p><strong>Why This Works</strong></p>
+<p>pvcreate prepares a block device for LVM use.</p>
+<p>vgcreate creates the Volume Group — the pool of storage.</p>
+<p>lvcreate carves a Logical Volume from the VG; -L=size, -n=name.</p>
+<p>LVMs appear at /dev/VGname/LVname or /dev/mapper/VGname-LVname.</p>
+<p>lvextend grows the LV block device; resize2fs then expands the ext4
+file system to fill it.</p>
+<p>For XFS: xfs_growfs /mountpoint (not the device) — XFS cannot be
+shrunk.</p>
+<p>ext4 online resize works while mounted; XFS also supports online
+grow.</p></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><strong>VERIFICATION COMMANDS</strong></td>
+</tr>
+<tr class="even">
+<td><p>pvs &amp;&amp; vgs &amp;&amp; lvs # Summary of PV, VG, LV</p>
+<p>df -h /app # Should reflect ~2.5GB</p>
+<p>lvdisplay /dev/datavg/applv # Detailed LV info</p></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 19%" />
+<col style="width: 80%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><strong>TASK 08</strong></td>
+<td><strong>Swap Space</strong></td>
+</tr>
+<tr class="even">
+<td colspan="2"><p><strong>Scenario:</strong></p>
+<p>The system at 192.168.1.98 needs additional swap space added without
+disrupting running services.</p></td>
+</tr>
+<tr class="odd">
+<td colspan="2"><p><strong>Requirements:</strong></p>
+<ol start="37" type="1">
+<li><p>Create a 512MB swap file at /swapfile</p></li>
+<li><p>Set correct permissions (only root should read/write it)</p></li>
+<li><p>Format it as swap space</p></li>
+<li><p>Enable it immediately</p></li>
+<li><p>Make it persistent across reboots via /etc/fstab</p></li>
+<li><p>Verify total swap space has increased</p></li>
+</ol></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 55%" />
+<col style="width: 44%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td colspan="2"><strong>SOLUTION &amp; EXPLANATION</strong></td>
+</tr>
+<tr class="even">
+<td><p><strong>Commands</strong></p>
+<p># Create the swap file</p>
+<p>dd if=/dev/zero of=/swapfile bs=1M count=512</p>
+<p># OR: fallocate -l 512M /swapfile</p>
+<p># Secure permissions</p>
+<p>chmod 600 /swapfile</p>
+<p># Format and enable</p>
+<p>mkswap /swapfile</p>
+<p>swapon /swapfile</p>
+<p># Make persistent</p>
+<p>echo '/swapfile swap swap defaults 0 0' &gt;&gt; /etc/fstab</p>
+<p># Verify</p>
+<p>swapon --show</p>
+<p>free -h</p></td>
+<td><p><strong>Why This Works</strong></p>
+<p>dd creates the file by writing 512 1MB blocks of zeros.</p>
+<p>fallocate is faster but may not work on all file systems.</p>
+<p>chmod 600 restricts swap file to root only — required by kernel;
+mkswap will warn if permissions are wrong.</p>
+<p>mkswap writes the swap header to the file.</p>
+<p>swapon activates it immediately without reboot.</p>
+<p>The fstab entry type is 'swap' with device path (not UUID for swap
+files).</p></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><strong>VERIFICATION COMMANDS</strong></td>
+</tr>
+<tr class="even">
+<td><p>swapon --show # List all active swap</p>
+<p>free -h # Total swap should be larger</p>
+<p>grep swap /etc/fstab # Confirm fstab entry</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Domain 4: Services, Boot &amp; Processes</strong></p>
+<p>Objective areas: systemctl, boot targets, process management,
+scheduling (cron/at), journald.</p>
+<table>
+<colgroup>
+<col style="width: 19%" />
+<col style="width: 80%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><strong>TASK 09</strong></td>
+<td><strong>systemd Service Management</strong></td>
+</tr>
+<tr class="even">
+<td colspan="2"><p><strong>Scenario:</strong></p>
+<p>Manage services and configure the default boot target on
+192.168.1.98.</p></td>
+</tr>
+<tr class="odd">
+<td colspan="2"><p><strong>Requirements:</strong></p>
+<ol start="43" type="1">
+<li><p>Install the 'httpd' package (Apache web server)</p></li>
+<li><p>Start the httpd service and enable it to start at boot</p></li>
+<li><p>Set the default boot target to multi-user.target
+(non-graphical)</p></li>
+<li><p>Verify the default target has changed</p></li>
+<li><p>Check the status of httpd and identify its main PID</p></li>
+<li><p>Stop httpd and mask it to prevent it from being started
+accidentally</p></li>
+</ol></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 55%" />
+<col style="width: 44%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td colspan="2"><strong>SOLUTION &amp; EXPLANATION</strong></td>
+</tr>
+<tr class="even">
+<td><p><strong>Commands</strong></p>
+<p># Install httpd</p>
+<p>dnf install -y httpd</p>
+<p># Start and enable</p>
+<p>systemctl start httpd</p>
+<p>systemctl enable httpd</p>
+<p># Set default boot target</p>
+<p>systemctl set-default multi-user.target</p>
+<p>systemctl get-default</p>
+<p># Check service status</p>
+<p>systemctl status httpd</p>
+<p># Stop and mask</p>
+<p>systemctl stop httpd</p>
+<p>systemctl mask httpd</p>
+<p>systemctl start httpd # Will fail - masked</p></td>
+<td><p><strong>Why This Works</strong></p>
+<p>dnf install is the RHEL 10 package manager (successor to yum).</p>
+<p>systemctl start = immediate start; enable = start at boot (creates
+symlink in /etc/systemd).</p>
+<p>set-default changes the default target (replaces legacy
+runlevels).</p>
+<p>multi-user.target = runlevel 3 (text mode); graphical.target =
+runlevel 5.</p>
+<p>systemctl status shows service state, PID, recent log output.</p>
+<p>mask creates a symlink to /dev/null, making the unit impossible to
+start even as a dependency.</p></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><strong>VERIFICATION COMMANDS</strong></td>
+</tr>
+<tr class="even">
+<td><p>systemctl is-active httpd # active or inactive</p>
+<p>systemctl is-enabled httpd # enabled/disabled/masked</p>
+<p>systemctl get-default # multi-user.target</p>
+<p>systemctl list-units --failed # Check for failures</p></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 19%" />
+<col style="width: 80%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><strong>TASK 10</strong></td>
+<td><strong>Process Management &amp; Job Scheduling</strong></td>
+</tr>
+<tr class="even">
+<td colspan="2"><p><strong>Scenario:</strong></p>
+<p>Manage processes and schedule recurring tasks on
+192.168.1.98.</p></td>
+</tr>
+<tr class="odd">
+<td colspan="2"><p><strong>Requirements:</strong></p>
+<ol start="49" type="1">
+<li><p>Find the process consuming the most CPU and report its
+PID</p></li>
+<li><p>Schedule a cron job for user 'jsmith' that appends the date to
+/home/jsmith/cronlog every 5 minutes</p></li>
+<li><p>Schedule a one-time task using 'at' to write 'Maintenance
+complete' to /tmp/maint.txt in 2 minutes</p></li>
+<li><p>Use nice to start a long-running process (sleep 300) with a
+niceness of 10</p></li>
+<li><p>Use renice to change that process's niceness to 15</p></li>
+</ol></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 55%" />
+<col style="width: 44%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td colspan="2"><strong>SOLUTION &amp; EXPLANATION</strong></td>
+</tr>
+<tr class="even">
+<td><p><strong>Commands</strong></p>
+<p># Find top CPU process</p>
+<p>ps aux --sort=-%cpu | head -5</p>
+<p># OR: top (then press 'P' to sort by CPU)</p>
+<p># Cron for jsmith</p>
+<p>crontab -u jsmith -e</p>
+<p># Add: */5 * * * * date &gt;&gt; /home/jsmith/cronlog</p>
+<p># At job</p>
+<p>echo "echo 'Maintenance complete' &gt; /tmp/maint.txt" | at now + 2
+minutes</p>
+<p>atq # List pending at jobs</p>
+<p># nice and renice</p>
+<p>nice -n 10 sleep 300 &amp;</p>
+<p>ps -o pid,ni,comm | grep sleep</p>
+<p>renice -n 15 -p &lt;PID&gt;</p></td>
+<td><p><strong>Why This Works</strong></p>
+<p>ps aux --sort=-%cpu sorts by CPU descending; -%cpu = descending.</p>
+<p>crontab -u user -e edits that user's crontab; without -u edits
+current user's.</p>
+<p>Cron format: min hour day month weekday command. */5 = every 5
+minutes.</p>
+<p>at schedules a one-time job; atq lists queued jobs; atrm removes
+them.</p>
+<p>nice -n 10 starts with niceness 10 (lower priority); range is -20
+(highest) to 19 (lowest).</p>
+<p>renice changes the niceness of a running process; requires root for
+negative values.</p>
+<p>&amp; sends the process to the background.</p></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><strong>VERIFICATION COMMANDS</strong></td>
+</tr>
+<tr class="even">
+<td><p>crontab -u jsmith -l # List jsmith's crontab</p>
+<p>atq # List pending at jobs</p>
+<p>ps -o pid,ni,comm | grep sleep # Verify niceness</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Domain 5: Networking &amp; Hostname
+Configuration</strong></p>
+<p>Objective areas: nmcli, hostname, /etc/hosts, static IP, DNS
+configuration.</p>
+<table>
+<colgroup>
+<col style="width: 19%" />
+<col style="width: 80%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><strong>TASK 11</strong></td>
+<td><strong>Network Configuration with nmcli</strong></td>
+</tr>
+<tr class="even">
+<td colspan="2"><p><strong>Scenario:</strong></p>
+<p>Configure networking on 192.168.1.98 using NetworkManager.</p></td>
+</tr>
+<tr class="odd">
+<td colspan="2"><p><strong>Requirements:</strong></p>
+<ol start="54" type="1">
+<li><p>Set the hostname to 'rhcsa-node1.lab.local'</p></li>
+<li><p>Add an entry to /etc/hosts mapping 192.168.1.99 to
+'rhcsa-node2.lab.local'</p></li>
+<li><p>Configure a static IP address of 192.168.1.98/24 with gateway
+192.168.1.1 on the primary interface</p></li>
+<li><p>Set DNS servers to 8.8.8.8 and 8.8.4.4</p></li>
+<li><p>Bring the connection down and back up to apply changes</p></li>
+<li><p>Verify connectivity to 192.168.1.99 by hostname</p></li>
+</ol></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 55%" />
+<col style="width: 44%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td colspan="2"><strong>SOLUTION &amp; EXPLANATION</strong></td>
+</tr>
+<tr class="even">
+<td><p><strong>Commands</strong></p>
+<p># Set hostname</p>
+<p>hostnamectl set-hostname rhcsa-node1.lab.local</p>
+<p>hostnamectl # Verify</p>
+<p># /etc/hosts entry</p>
+<p>echo '192.168.1.99 rhcsa-node2.lab.local' &gt;&gt; /etc/hosts</p>
+<p># Find connection name</p>
+<p>nmcli con show</p>
+<p># Configure static IP (replace 'ens3' with actual interface)</p>
+<p>nmcli con mod ens3 \</p>
+<p>ipv4.method manual \</p>
+<p>ipv4.addresses 192.168.1.98/24 \</p>
+<p>ipv4.gateway 192.168.1.1 \</p>
+<p>ipv4.dns '8.8.8.8 8.8.4.4'</p>
+<p># Apply changes</p>
+<p>nmcli con down ens3 &amp;&amp; nmcli con up ens3</p>
+<p># Test</p>
+<p>ping -c 3 rhcsa-node2.lab.local</p></td>
+<td><p><strong>Why This Works</strong></p>
+<p>hostnamectl sets the static hostname — persists across reboots.</p>
+<p>/etc/hosts provides local DNS resolution before querying remote
+DNS.</p>
+<p>nmcli con show lists all connections; use the NAME column in
+subsequent commands.</p>
+<p>ipv4.method manual = static (vs auto = DHCP).</p>
+<p>nmcli con mod modifies the connection profile in
+/etc/NetworkManager/system-connections/.</p>
+<p>Changes take effect after down/up cycle; 'nmcli con reload' also
+works.</p>
+<p>Since /etc/hosts maps the IP to the hostname, ping by name resolves
+locally.</p></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><strong>VERIFICATION COMMANDS</strong></td>
+</tr>
+<tr class="even">
+<td><p>hostname -f # Should show FQDN</p>
+<p>ip addr show ens3 # Verify IP address</p>
+<p>nmcli con show ens3 # View all connection settings</p>
+<p>cat /etc/resolv.conf # Verify DNS servers</p>
+<p>ping -c 1 8.8.8.8 # Test connectivity</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Domain 6: SELinux Security</strong></p>
+<p>Objective areas: SELinux modes, context types, boolean policies,
+audit log troubleshooting, semanage, restorecon.</p>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><strong>SELinux Exam Tip</strong></td>
+</tr>
+<tr class="even">
+<td>The exam ALWAYS has SELinux tasks. Never set SELinux to Permissive
+or Disabled as a solution.</td>
+</tr>
+<tr class="odd">
+<td>Use: ausearch -m avc -ts recent | audit2why | audit2allow to
+diagnose denials.</td>
+</tr>
+<tr class="even">
+<td>Three tools to know: semanage fcontext, restorecon, setsebool
+-P</td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 19%" />
+<col style="width: 80%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><strong>TASK 12</strong></td>
+<td><strong>SELinux Context Management</strong></td>
+</tr>
+<tr class="even">
+<td colspan="2"><p><strong>Scenario:</strong></p>
+<p>Apache on 192.168.1.98 needs to serve content from a non-standard
+directory /websrv/html. SELinux is blocking access.</p></td>
+</tr>
+<tr class="odd">
+<td colspan="2"><p><strong>Requirements:</strong></p>
+<ol start="60" type="1">
+<li><p>Verify SELinux is in enforcing mode</p></li>
+<li><p>Create directory /websrv/html and a test file index.html</p></li>
+<li><p>Configure httpd to serve from /websrv/html (change DocumentRoot
+in /etc/httpd/conf/httpd.conf)</p></li>
+<li><p>Apply the correct SELinux file context to /websrv/html
+recursively (httpd_sys_content_t)</p></li>
+<li><p>Make the context change persistent so it survives a
+relabel</p></li>
+<li><p>Start httpd and confirm the page is served</p></li>
+</ol></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 55%" />
+<col style="width: 44%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td colspan="2"><strong>SOLUTION &amp; EXPLANATION</strong></td>
+</tr>
+<tr class="even">
+<td><p><strong>Commands</strong></p>
+<p># Verify enforcing</p>
+<p>getenforce # Should return 'Enforcing'</p>
+<p>sestatus # Detailed status</p>
+<p># Create content</p>
+<p>mkdir -p /websrv/html</p>
+<p>echo 'SELinux Test Page' &gt; /websrv/html/index.html</p>
+<p># Edit httpd.conf</p>
+<p>vi /etc/httpd/conf/httpd.conf</p>
+<p># Change DocumentRoot to: /websrv/html</p>
+<p># Change &lt;Directory&gt; block to: /websrv/html</p>
+<p># Apply persistent SELinux context</p>
+<p>semanage fcontext -a -t httpd_sys_content_t '/websrv/html(/.*)?'</p>
+<p>restorecon -Rv /websrv/html</p>
+<p># Start httpd and test</p>
+<p>systemctl start httpd</p>
+<p>curl http://localhost/</p></td>
+<td><p><strong>Why This Works</strong></p>
+<p>getenforce shows current mode; sestatus shows mode + policy info.</p>
+<p>semanage fcontext -a adds a persistent context rule to the policy
+database.</p>
+<p>The regex '/websrv/html(/.*)?' matches the directory and all contents
+recursively.</p>
+<p>restorecon -R applies the policy database rules to actual files; -v =
+verbose.</p>
+<p>Without semanage, restorecon alone won't help after a relabel
+(autorelabel restores default contexts).</p>
+<p>ausearch -m avc -ts recent shows recent SELinux denials if
+troubleshooting.</p></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><strong>VERIFICATION COMMANDS</strong></td>
+</tr>
+<tr class="even">
+<td><p>ls -lZ /websrv/html/ # Should show httpd_sys_content_t</p>
+<p>curl http://localhost/ # Should return 'SELinux Test Page'</p>
+<p>ausearch -m avc -ts recent # Check for any SELinux denials</p>
+<p>semanage fcontext -l | grep websrv # Verify persistent rule</p></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 19%" />
+<col style="width: 80%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><strong>TASK 13</strong></td>
+<td><strong>SELinux Booleans</strong></td>
+</tr>
+<tr class="even">
+<td colspan="2"><p><strong>Scenario:</strong></p>
+<p>Configure SELinux to allow httpd to connect to a remote database and
+to serve home directory content on 192.168.1.98.</p></td>
+</tr>
+<tr class="odd">
+<td colspan="2"><p><strong>Requirements:</strong></p>
+<ol start="66" type="1">
+<li><p>List all SELinux booleans related to httpd</p></li>
+<li><p>Enable the boolean that allows httpd to connect to remote ports
+(httpd_can_network_connect)</p></li>
+<li><p>Enable the boolean that allows httpd to read user home
+directories (httpd_read_user_content)</p></li>
+<li><p>Make both changes persistent across reboots</p></li>
+<li><p>Verify the boolean states</p></li>
+</ol></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 55%" />
+<col style="width: 44%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td colspan="2"><strong>SOLUTION &amp; EXPLANATION</strong></td>
+</tr>
+<tr class="even">
+<td><p><strong>Commands</strong></p>
+<p># List httpd booleans</p>
+<p>getsebool -a | grep httpd</p>
+<p>semanage boolean -l | grep httpd</p>
+<p># Enable booleans persistently</p>
+<p>setsebool -P httpd_can_network_connect on</p>
+<p>setsebool -P httpd_read_user_content on</p>
+<p># Verify</p>
+<p>getsebool httpd_can_network_connect</p>
+<p>getsebool httpd_read_user_content</p></td>
+<td><p><strong>Why This Works</strong></p>
+<p>getsebool -a lists all booleans; pipe through grep to filter.</p>
+<p>semanage boolean -l includes descriptions — helpful for understanding
+what each boolean does.</p>
+<p>setsebool -P sets the boolean AND makes it persistent (modifies the
+policy store).</p>
+<p>Without -P, setsebool changes take effect immediately but revert
+after reboot.</p>
+<p>Booleans are the safe, policy-approved way to adjust SELinux behavior
+without writing custom policy.</p></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><strong>VERIFICATION COMMANDS</strong></td>
+</tr>
+<tr class="even">
+<td><p>getsebool -a | grep httpd_can_network_connect # Should be
+'on'</p>
+<p>semanage boolean -l | grep httpd_read_user # Verify persistent
+state</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Domain 7: Firewall Management</strong></p>
+<p>Objective areas: firewall-cmd, zones, services, ports, rich rules,
+persistence.</p>
+<table>
+<colgroup>
+<col style="width: 19%" />
+<col style="width: 80%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><strong>TASK 14</strong></td>
+<td><strong>firewalld Configuration</strong></td>
+</tr>
+<tr class="even">
+<td colspan="2"><p><strong>Scenario:</strong></p>
+<p>Configure the firewall on 192.168.1.98 to allow web traffic and
+restrict SSH access.</p></td>
+</tr>
+<tr class="odd">
+<td colspan="2"><p><strong>Requirements:</strong></p>
+<ol start="71" type="1">
+<li><p>Verify firewalld is running</p></li>
+<li><p>Allow HTTP (port 80) and HTTPS (port 443) traffic
+permanently</p></li>
+<li><p>Allow a custom application port: TCP 8080, permanently</p></li>
+<li><p>Allow SSH only from the 192.168.1.0/24 subnet (remove the default
+open SSH service and add a rich rule)</p></li>
+<li><p>Reload the firewall and verify all rules are active</p></li>
+<li><p>List all active rules for the default zone</p></li>
+</ol></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 55%" />
+<col style="width: 44%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td colspan="2"><strong>SOLUTION &amp; EXPLANATION</strong></td>
+</tr>
+<tr class="even">
+<td><p><strong>Commands</strong></p>
+<p># Verify firewalld</p>
+<p>systemctl status firewalld</p>
+<p># Add services and port permanently</p>
+<p>firewall-cmd --permanent --add-service=http</p>
+<p>firewall-cmd --permanent --add-service=https</p>
+<p>firewall-cmd --permanent --add-port=8080/tcp</p>
+<p># Restrict SSH to subnet</p>
+<p>firewall-cmd --permanent --remove-service=ssh</p>
+<p>firewall-cmd --permanent --add-rich-rule='rule family=ipv4 source
+address=192.168.1.0/24 service name=ssh accept'</p>
+<p># Reload to apply permanent rules</p>
+<p>firewall-cmd --reload</p>
+<p># List all rules</p>
+<p>firewall-cmd --list-all</p></td>
+<td><p><strong>Why This Works</strong></p>
+<p>firewalld manages iptables/nftables rules via a daemon.</p>
+<p>--permanent writes to /etc/firewalld/ but doesn't take effect until
+--reload.</p>
+<p>Without --permanent, rules are runtime-only and lost on reboot or
+reload.</p>
+<p>Rich rules allow granular matching (source IP, destination,
+etc.).</p>
+<p>Removing the SSH service before adding the rich rule ensures only the
+subnet rule applies.</p>
+<p>--reload reloads the permanent configuration into the running
+configuration.</p>
+<p>Default zone is usually 'public'; check with: firewall-cmd
+--get-default-zone</p></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><strong>VERIFICATION COMMANDS</strong></td>
+</tr>
+<tr class="even">
+<td><p>firewall-cmd --list-all # All active rules in default zone</p>
+<p>firewall-cmd --list-all --permanent # Permanent config</p>
+<p>firewall-cmd --query-service=http # Is HTTP allowed?</p>
+<p>firewall-cmd --query-port=8080/tcp # Is 8080 allowed?</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Domain 8: Advanced Storage — NFS &amp; ACLs</strong></p>
+<p>Objective areas: NFS mounts, autofs, ACLs, file system
+attributes.</p>
+<table>
+<colgroup>
+<col style="width: 19%" />
+<col style="width: 80%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><strong>TASK 15</strong></td>
+<td><strong>NFS Mount &amp; autofs</strong></td>
+</tr>
+<tr class="even">
+<td colspan="2"><p><strong>Scenario:</strong></p>
+<p>192.168.1.99 is exporting /shared/data via NFS. Configure
+192.168.1.98 to mount it automatically.</p></td>
+</tr>
+<tr class="odd">
+<td colspan="2"><p><strong>Requirements:</strong></p>
+<ol start="77" type="1">
+<li><p>On 192.168.1.99: install nfs-utils, create /shared/data, export
+it to 192.168.1.98 with read-write permissions</p></li>
+<li><p>On 192.168.1.98: install nfs-utils and autofs</p></li>
+<li><p>Configure autofs to auto-mount the NFS share under /mnt/nfs/data
+when accessed</p></li>
+<li><p>Ensure the autofs mount persists across reboots</p></li>
+<li><p>Test by accessing /mnt/nfs/data and verifying the
+contents</p></li>
+</ol></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 55%" />
+<col style="width: 44%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td colspan="2"><strong>SOLUTION &amp; EXPLANATION</strong></td>
+</tr>
+<tr class="even">
+<td><p><strong>Commands</strong></p>
+<p>### ON 192.168.1.99 (NFS Server) ###</p>
+<p>dnf install -y nfs-utils</p>
+<p>mkdir -p /shared/data</p>
+<p>echo 'NFS Share Test' &gt; /shared/data/test.txt</p>
+<p>echo '/shared/data 192.168.1.98(rw,sync,no_root_squash)' &gt;&gt;
+/etc/exports</p>
+<p>systemctl enable --now nfs-server</p>
+<p>exportfs -rv</p>
+<p>firewall-cmd --permanent --add-service=nfs</p>
+<p>firewall-cmd --permanent --add-service=mountd</p>
+<p>firewall-cmd --permanent --add-service=rpc-bind</p>
+<p>firewall-cmd --reload</p>
+<p>### ON 192.168.1.98 (NFS Client) ###</p>
+<p>dnf install -y nfs-utils autofs</p>
+<p># Create auto.master entry</p>
+<p>echo '/mnt/nfs /etc/auto.nfs' &gt;&gt; /etc/auto.master</p>
+<p># Create the map file</p>
+<p>echo 'data -rw 192.168.1.99:/shared/data' &gt; /etc/auto.nfs</p>
+<p>systemctl enable --now autofs</p>
+<p>ls /mnt/nfs/data/</p></td>
+<td><p><strong>Why This Works</strong></p>
+<p>exportfs -rv re-exports and verifies /etc/exports without restarting
+nfs-server.</p>
+<p>no_root_squash allows root on the client to have root access on the
+server share.</p>
+<p>autofs mounts on-demand and unmounts after a timeout (default 5
+minutes of inactivity).</p>
+<p>/etc/auto.master: indirect map — /mnt/nfs is the base, /etc/auto.nfs
+is the map file.</p>
+<p>/etc/auto.nfs: 'data' becomes the subdirectory; the NFS path
+follows.</p>
+<p>Access triggers the mount; autofs creates /mnt/nfs/data
+dynamically.</p></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><strong>VERIFICATION COMMANDS</strong></td>
+</tr>
+<tr class="even">
+<td><p>showmount -e 192.168.1.99 # View server exports</p>
+<p>ls /mnt/nfs/data/ # Triggers autofs mount</p>
+<p>mount | grep autofs # Confirm autofs is managing it</p>
+<p>cat /mnt/nfs/data/test.txt # Verify file content</p></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 19%" />
+<col style="width: 80%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><strong>TASK 16</strong></td>
+<td><strong>Access Control Lists (ACLs)</strong></td>
+</tr>
+<tr class="even">
+<td colspan="2"><p><strong>Scenario:</strong></p>
+<p>Fine-grained permissions are needed for /projects/webteam on
+192.168.1.98 beyond standard POSIX permissions.</p></td>
+</tr>
+<tr class="odd">
+<td colspan="2"><p><strong>Requirements:</strong></p>
+<ol start="82" type="1">
+<li><p>Grant user 'jsmith' read-only ACL access to /projects/webteam
+without changing standard permissions</p></li>
+<li><p>Set a default ACL on /projects/webteam so that any new files
+grant 'jsmith' read access automatically</p></li>
+<li><p>Grant user 'mjones' read-write ACL access</p></li>
+<li><p>Verify both ACL entries are set correctly</p></li>
+<li><p>Remove jsmith's ACL entry and verify</p></li>
+</ol></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 55%" />
+<col style="width: 44%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td colspan="2"><strong>SOLUTION &amp; EXPLANATION</strong></td>
+</tr>
+<tr class="even">
+<td><p><strong>Commands</strong></p>
+<p># Add ACL for jsmith (read-only)</p>
+<p>setfacl -m u:jsmith:r /projects/webteam</p>
+<p># Default ACL so new files inherit jsmith read access</p>
+<p>setfacl -m d:u:jsmith:r /projects/webteam</p>
+<p># ACL for mjones (read-write)</p>
+<p>setfacl -m u:mjones:rw /projects/webteam</p>
+<p># Verify</p>
+<p>getfacl /projects/webteam</p>
+<p># Remove jsmith ACL</p>
+<p>setfacl -x u:jsmith /projects/webteam</p>
+<p>getfacl /projects/webteam</p></td>
+<td><p><strong>Why This Works</strong></p>
+<p>setfacl -m modifies (adds/updates) an ACL entry; -x removes a
+specific entry.</p>
+<p>u:username:permissions = user ACL; g:group:perms = group ACL.</p>
+<p>d: prefix sets default ACLs — applied to new files/dirs created
+within the directory.</p>
+<p>getfacl shows all ACL entries; ls -l shows a '+' indicator if ACLs
+are set.</p>
+<p>ACLs work alongside standard permissions — the most permissive
+combination wins.</p>
+<p>To remove ALL ACLs: setfacl -b /projects/webteam</p></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><strong>VERIFICATION COMMANDS</strong></td>
+</tr>
+<tr class="even">
+<td><p>getfacl /projects/webteam # All ACL entries</p>
+<p>ls -la /projects/webteam # The '+' sign shows ACLs are set</p>
+<p>touch /projects/webteam/newfile &amp;&amp; getfacl
+/projects/webteam/newfile # Check default ACL inheritance</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Domain 9: Shell Scripting &amp; Automation</strong></p>
+<p>Objective areas: Conditionals, loops, variables, exit codes, script
+automation.</p>
+<table>
+<colgroup>
+<col style="width: 19%" />
+<col style="width: 80%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><strong>TASK 17</strong></td>
+<td><strong>Shell Script with Conditionals &amp; Loops</strong></td>
+</tr>
+<tr class="even">
+<td colspan="2"><p><strong>Scenario:</strong></p>
+<p>Write automation scripts on 192.168.1.98 to reduce manual
+administration tasks.</p></td>
+</tr>
+<tr class="odd">
+<td colspan="2"><p><strong>Requirements:</strong></p>
+<ol start="87" type="1">
+<li><p>Write a script /usr/local/bin/user-audit.sh that: loops through
+all users in /etc/passwd, prints their username and home directory, and
+flags users whose home directory does not exist</p></li>
+<li><p>The script must use a for loop and an if/else
+conditional</p></li>
+<li><p>Make the script executable</p></li>
+<li><p>Write a second script /usr/local/bin/disk-check.sh that warns if
+any filesystem is above 80% usage and exits with code 1 if any are, 0 if
+all are fine</p></li>
+</ol></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 55%" />
+<col style="width: 44%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td colspan="2"><strong>SOLUTION &amp; EXPLANATION</strong></td>
+</tr>
+<tr class="even">
+<td><p><strong>Commands</strong></p>
+<p>### Script 1: user-audit.sh ###</p>
+<p>cat &gt; /usr/local/bin/user-audit.sh &lt;&lt; 'EOF'</p>
+<p>#!/bin/bash</p>
+<p>while IFS=: read -r username _ uid _ _ homedir shell; do</p>
+<p>if [ -d "$homedir" ]; then</p>
+<p>echo "OK: $username -&gt; $homedir"</p>
+<p>else</p>
+<p>echo "MISSING HOME: $username -&gt; $homedir"</p>
+<p>fi</p>
+<p>done &lt; /etc/passwd</p>
+<p>EOF</p>
+<p>chmod +x /usr/local/bin/user-audit.sh</p>
+<p>### Script 2: disk-check.sh ###</p>
+<p>cat &gt; /usr/local/bin/disk-check.sh &lt;&lt; 'EOF'</p>
+<p>#!/bin/bash</p>
+<p>EXIT_CODE=0</p>
+<p>while read -r line; do</p>
+<p>USAGE=$(echo $line | awk '{print $5}' | tr -d '%')</p>
+<p>MOUNT=$(echo $line | awk '{print $6}')</p>
+<p>if [ "$USAGE" -gt 80 ]; then</p>
+<p>echo "WARNING: $MOUNT is at ${USAGE}% capacity"</p>
+<p>EXIT_CODE=1</p>
+<p>fi</p>
+<p>done &lt; &lt;(df -h | tail -n +2)</p>
+<p>exit $EXIT_CODE</p>
+<p>EOF</p>
+<p>chmod +x /usr/local/bin/disk-check.sh</p></td>
+<td><p><strong>Why This Works</strong></p>
+<p>#!/bin/bash is the shebang — must be the first line to identify the
+interpreter.</p>
+<p>IFS=: splits each line of /etc/passwd on colons into named
+variables.</p>
+<p>read -r prevents backslash interpretation; the _ variables discard
+fields we don't need.</p>
+<p>[ -d "$homedir" ] tests if the path is a directory; always quote
+variables.</p>
+<p>Process substitution &lt; &lt;(command) feeds command output as stdin
+to the while loop.</p>
+<p>awk '{print $5}' extracts the 5th column (usage%); tr -d '%' strips
+the percent sign.</p>
+<p>Setting EXIT_CODE and calling exit $EXIT_CODE at the end returns
+meaningful exit status.</p></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><strong>VERIFICATION COMMANDS</strong></td>
+</tr>
+<tr class="even">
+<td><p>/usr/local/bin/user-audit.sh # Run and review output</p>
+<p>/usr/local/bin/disk-check.sh; echo "Exit: $?" # Should exit 0 or
+1</p>
+<p>bash -n /usr/local/bin/disk-check.sh # Syntax check without
+running</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Domain 10: Software Management</strong></p>
+<p>Objective areas: DNF, RPM, Flatpak, repositories, package groups.</p>
+<table>
+<colgroup>
+<col style="width: 19%" />
+<col style="width: 80%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><strong>TASK 18</strong></td>
+<td><strong>DNF, RPM &amp; Flatpak</strong></td>
+</tr>
+<tr class="even">
+<td colspan="2"><p><strong>Scenario:</strong></p>
+<p>Manage software packages and repositories on 192.168.1.98.</p></td>
+</tr>
+<tr class="odd">
+<td colspan="2"><p><strong>Requirements:</strong></p>
+<ol start="91" type="1">
+<li><p>List all enabled repositories</p></li>
+<li><p>Install the 'vim-enhanced' package</p></li>
+<li><p>Use rpm to query which package owns the file
+/etc/httpd/conf/httpd.conf</p></li>
+<li><p>Download (but do not install) the 'tmux' package to
+/tmp/</p></li>
+<li><p>Use rpm to install it from the downloaded file</p></li>
+<li><p>Add the Flathub repository for Flatpak</p></li>
+<li><p>Search for a Flatpak application and install it (e.g.,
+org.gnome.gedit)</p></li>
+</ol></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 55%" />
+<col style="width: 44%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td colspan="2"><strong>SOLUTION &amp; EXPLANATION</strong></td>
+</tr>
+<tr class="even">
+<td><p><strong>Commands</strong></p>
+<p># List repos</p>
+<p>dnf repolist</p>
+<p>dnf repolist --all # Include disabled</p>
+<p># Install package</p>
+<p>dnf install -y vim-enhanced</p>
+<p># Query file ownership</p>
+<p>rpm -qf /etc/httpd/conf/httpd.conf</p>
+<p># Download without installing</p>
+<p>dnf download --destdir=/tmp/ tmux</p>
+<p># Install from RPM file</p>
+<p>rpm -ivh /tmp/tmux-*.rpm</p>
+<p># Or: dnf install /tmp/tmux-*.rpm (resolves deps)</p>
+<p># Flatpak - add Flathub</p>
+<p>flatpak remote-add --if-not-exists flathub \</p>
+<p>https://dl.flathub.org/repo/flathub.flatpakrepo</p>
+<p># Search and install</p>
+<p>flatpak search gedit</p>
+<p>flatpak install flathub org.gnome.gedit -y</p></td>
+<td><p><strong>Why This Works</strong></p>
+<p>dnf repolist shows repository IDs, names, and package counts.</p>
+<p>rpm -qf (query file) identifies the package that owns a specific
+file.</p>
+<p>dnf download fetches the RPM without installing — useful for offline
+scenarios.</p>
+<p>rpm -ivh: -i=install, -v=verbose, -h=hash marks showing progress.</p>
+<p>Flatpak is new to RHCSA RHEL 10 objectives — it provides sandboxed
+app distribution.</p>
+<p>flatpak remote-add registers a repository; --if-not-exists prevents
+errors if already added.</p>
+<p>Flatpak apps run sandboxed and don't interfere with the base OS
+packages.</p></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><strong>VERIFICATION COMMANDS</strong></td>
+</tr>
+<tr class="even">
+<td><p>rpm -qi vim-enhanced # Package info</p>
+<p>rpm -ql vim-enhanced | head -5 # List installed files</p>
+<p>flatpak list # Show installed Flatpak apps</p>
+<p>flatpak remotes # Show configured remotes</p></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 19%" />
+<col style="width: 80%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><strong>TASK 19</strong></td>
+<td><strong>Boot Troubleshooting — Reset Root Password</strong></td>
+</tr>
+<tr class="even">
+<td colspan="2"><p><strong>Scenario:</strong></p>
+<p>This is a critical scenario: you have been handed a system
+(192.168.1.98) and do not know the root password. You must regain access
+without reinstalling.</p></td>
+</tr>
+<tr class="odd">
+<td colspan="2"><p><strong>Requirements:</strong></p>
+<ol start="98" type="1">
+<li><p>Interrupt the boot process at the GRUB2 menu</p></li>
+<li><p>Edit the boot parameters to boot into a minimal rescue
+shell</p></li>
+<li><p>Remount the root file system as read-write</p></li>
+<li><p>Change the root password</p></li>
+<li><p>Ensure SELinux relabeling occurs on next boot</p></li>
+<li><p>Reboot and log in with the new password</p></li>
+</ol></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 55%" />
+<col style="width: 44%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td colspan="2"><strong>SOLUTION &amp; EXPLANATION</strong></td>
+</tr>
+<tr class="even">
+<td><p><strong>Commands</strong></p>
+<p>1. Reboot the system</p>
+<p>2. At GRUB menu: press 'e' to edit boot entry</p>
+<p>3. Find the 'linux' line, navigate to the end</p>
+<p>4. Remove: 'rhgb quiet'</p>
+<p>5. Append: rd.break</p>
+<p>6. Press Ctrl+X to boot</p>
+<p># In the emergency shell:</p>
+<p>mount -o remount,rw /sysroot</p>
+<p>chroot /sysroot</p>
+<p>passwd root</p>
+<p># Type new password twice</p>
+<p># Force SELinux relabel on next boot</p>
+<p>touch /.autorelabel</p>
+<p># Exit and reboot</p>
+<p>exit</p>
+<p>exit</p>
+<p># System will relabel (takes a few minutes) then boot
+normally</p></td>
+<td><p><strong>Why This Works</strong></p>
+<p>rd.break interrupts early in initramfs before the real root is fully
+mounted.</p>
+<p>/sysroot is where the real root filesystem is mounted during
+initramfs.</p>
+<p>remount,rw is needed because /sysroot is initially read-only.</p>
+<p>chroot /sysroot makes /sysroot the new root for subsequent
+commands.</p>
+<p>passwd changes the password in the chroot environment (i.e., the real
+system).</p>
+<p>/.autorelabel is critical — passwd creates a new shadow entry, which
+will have the wrong SELinux label unless a full relabel occurs. Without
+this, SELinux in enforcing mode will block login!</p></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><strong>VERIFICATION COMMANDS</strong></td>
+</tr>
+<tr class="even">
+<td><p># After reboot and relabel:</p>
+<p>ssh root@192.168.1.98 # Log in with new password</p>
+<p>getenforce # Should still be Enforcing</p>
+<p>ls -Z /etc/shadow # Should have correct label: shadow_t</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Task 20: Final Integration Challenge</strong></p>
+<p>This task combines multiple exam domains in a single scenario —
+similar to how the real exam works.</p>
+<table>
+<colgroup>
+<col style="width: 19%" />
+<col style="width: 80%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><strong>TASK 20</strong></td>
+<td><strong>Full System Configuration Integration</strong></td>
+</tr>
+<tr class="even">
+<td colspan="2"><p><strong>Scenario:</strong></p>
+<p>Complete the following configuration tasks on BOTH 192.168.1.98 and
+192.168.1.99. All changes must be verified after a reboot of both
+systems.</p></td>
+</tr>
+<tr class="odd">
+<td colspan="2"><p><strong>Requirements:</strong></p>
+<ol start="104" type="1">
+<li><p>On both hosts: Ensure SELinux is in Enforcing mode and set to
+enforcing in /etc/selinux/config</p></li>
+<li><p>On 192.168.1.98: Create LV 'logs' of 1G in datavg, format as XFS,
+mount at /var/applogs, ensure it is persistent</p></li>
+<li><p>On 192.168.1.98: Create user 'svcaccount' with no login shell
+(/sbin/nologin), UID 2000, member of group sysadmins</p></li>
+<li><p>On both hosts: Configure firewalld to permanently allow HTTPS and
+deny HTTP, reload to apply</p></li>
+<li><p>On 192.168.1.98: Write a script /etc/cron.daily/disk-report that
+emails disk usage to root (or writes to /var/log/disk-report.log if mail
+is not configured)</p></li>
+<li><p>On 192.168.1.99: Configure the NFS server to export /data/shared
+to 192.168.1.0/24 with rw access; on .98 mount it at /mnt/shared
+persistently via /etc/fstab (not autofs)</p></li>
+</ol></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 55%" />
+<col style="width: 44%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td colspan="2"><strong>SOLUTION &amp; EXPLANATION</strong></td>
+</tr>
+<tr class="even">
+<td><p><strong>Commands</strong></p>
+<p>### SELinux Enforcing (Both Hosts) ###</p>
+<p>getenforce # Verify current</p>
+<p>setenforce 1 # Set runtime</p>
+<p>vi /etc/selinux/config</p>
+<p># Ensure: SELINUX=enforcing</p>
+<p>### LVM on .98 ###</p>
+<p>lvcreate -L 1G -n logs datavg</p>
+<p>mkfs.xfs /dev/datavg/logs</p>
+<p>mkdir -p /var/applogs</p>
+<p>echo '/dev/datavg/logs /var/applogs xfs defaults 0 0' &gt;&gt;
+/etc/fstab</p>
+<p>mount -a</p>
+<p>### User on .98 ###</p>
+<p>useradd -u 2000 -s /sbin/nologin -G sysadmins svcaccount</p>
+<p>### Firewall (Both Hosts) ###</p>
+<p>firewall-cmd --permanent --remove-service=http</p>
+<p>firewall-cmd --permanent --add-service=https</p>
+<p>firewall-cmd --reload</p>
+<p>### Cron script on .98 ###</p>
+<p>cat &gt; /etc/cron.daily/disk-report &lt;&lt; 'EOF'</p>
+<p>#!/bin/bash</p>
+<p>df -h &gt;&gt; /var/log/disk-report.log</p>
+<p>EOF</p>
+<p>chmod +x /etc/cron.daily/disk-report</p>
+<p>### NFS on .99 and fstab mount on .98 ###</p>
+<p># On .99:</p>
+<p>mkdir -p /data/shared</p>
+<p>echo '/data/shared 192.168.1.0/24(rw,sync)' &gt;&gt; /etc/exports</p>
+<p>exportfs -rv</p>
+<p># On .98:</p>
+<p>echo '192.168.1.99:/data/shared /mnt/shared nfs defaults 0 0'
+&gt;&gt; /etc/fstab</p>
+<p>mkdir -p /mnt/shared &amp;&amp; mount -a</p></td>
+<td><p><strong>Why This Works</strong></p>
+<p>SELINUX=enforcing in /etc/selinux/config persists the mode across
+reboots; setenforce 1 only changes runtime.</p>
+<p>lvcreate uses the VG created in Task 7 (datavg). Adjust if VG name
+differs.</p>
+<p>/sbin/nologin prevents interactive login but allows the account to
+own files/run services.</p>
+<p>Firewall: always --remove before replacing with a different rule to
+avoid conflicts.</p>
+<p>cron.daily scripts run daily automatically; no crontab entry
+needed.</p>
+<p>Static fstab NFS mount: simpler than autofs, always mounted at
+boot.</p>
+<p>After reboot: verify ALL tasks — fstab mounts, services, firewall
+rules, SELinux contexts.</p></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><strong>VERIFICATION COMMANDS</strong></td>
+</tr>
+<tr class="even">
+<td><p># Reboot both hosts, then verify:</p>
+<p>mount | grep applogs # LVM mount</p>
+<p>mount | grep /mnt/shared # NFS fstab mount</p>
+<p>id svcaccount # UID=2000, group=sysadmins</p>
+<p>getenforce # Enforcing</p>
+<p>firewall-cmd --list-services # https yes, http no</p>
+<p>systemctl --failed # No failed units</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Quick Reference: Key Commands</strong></p>
+<table>
+<colgroup>
+<col style="width: 17%" />
+<col style="width: 42%" />
+<col style="width: 40%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><strong>DOMAIN</strong></td>
+<td><strong>COMMAND</strong></td>
+<td><strong>PURPOSE</strong></td>
+</tr>
+<tr class="even">
+<td>Users</td>
+<td>useradd -u 1500 -s /bin/bash -G grp user</td>
+<td>Create user with UID, shell, supplementary group</td>
+</tr>
+<tr class="odd">
+<td>Users</td>
+<td>chage -M 90 -m 7 -W 14 user</td>
+<td>Set password max/min/warn days</td>
+</tr>
+<tr class="even">
+<td>Users</td>
+<td>usermod -aG group user</td>
+<td>Add to supplementary group (append, not replace)</td>
+</tr>
+<tr class="odd">
+<td>Storage</td>
+<td>parted /dev/sdb mklabel gpt</td>
+<td>Create GPT partition table</td>
+</tr>
+<tr class="even">
+<td>Storage</td>
+<td>mkfs.xfs /dev/sdb1</td>
+<td>Format partition as XFS</td>
+</tr>
+<tr class="odd">
+<td>Storage</td>
+<td>blkid /dev/sdb1</td>
+<td>Get UUID for fstab</td>
+</tr>
+<tr class="even">
+<td>LVM</td>
+<td>pvcreate / vgcreate / lvcreate</td>
+<td>Three-step LVM setup</td>
+</tr>
+<tr class="odd">
+<td>LVM</td>
+<td>lvextend -L +500M /dev/vg/lv</td>
+<td>Grow LV; then resize2fs or xfs_growfs</td>
+</tr>
+<tr class="even">
+<td>Services</td>
+<td>systemctl enable --now service</td>
+<td>Enable + start in one command</td>
+</tr>
+<tr class="odd">
+<td>Services</td>
+<td>systemctl set-default multi-user.target</td>
+<td>Set non-graphical boot target</td>
+</tr>
+<tr class="even">
+<td>Network</td>
+<td>nmcli con mod ens3 ipv4.method manual</td>
+<td>Set static IP via NetworkManager</td>
+</tr>
+<tr class="odd">
+<td>Network</td>
+<td>hostnamectl set-hostname fqdn</td>
+<td>Set permanent hostname</td>
+</tr>
+<tr class="even">
+<td>SELinux</td>
+<td>semanage fcontext -a -t type '/path(/.*)?'</td>
+<td>Add persistent context rule</td>
+</tr>
+<tr class="odd">
+<td>SELinux</td>
+<td>restorecon -Rv /path</td>
+<td>Apply context rules to files</td>
+</tr>
+<tr class="even">
+<td>SELinux</td>
+<td>setsebool -P boolean on</td>
+<td>Persistently enable SELinux boolean</td>
+</tr>
+<tr class="odd">
+<td>SELinux</td>
+<td>ausearch -m avc -ts recent</td>
+<td>Find recent SELinux denials</td>
+</tr>
+<tr class="even">
+<td>Firewall</td>
+<td>firewall-cmd --permanent --add-service=https</td>
+<td>Allow service permanently</td>
+</tr>
+<tr class="odd">
+<td>Firewall</td>
+<td>firewall-cmd --reload</td>
+<td>Apply permanent rules</td>
+</tr>
+<tr class="even">
+<td>Packages</td>
+<td>dnf install / remove / update</td>
+<td>Package management</td>
+</tr>
+<tr class="odd">
+<td>Packages</td>
+<td>rpm -qf /path/to/file</td>
+<td>Find which package owns a file</td>
+</tr>
+<tr class="even">
+<td>Packages</td>
+<td>flatpak install flathub app.name</td>
+<td>Install Flatpak app</td>
+</tr>
+<tr class="odd">
+<td>NFS</td>
+<td>exportfs -rv</td>
+<td>Re-export NFS shares without restart</td>
+</tr>
+<tr class="even">
+<td>ACL</td>
+<td>setfacl -m u:user:rw /path</td>
+<td>Set user ACL</td>
+</tr>
+<tr class="odd">
+<td>ACL</td>
+<td>setfacl -m d:u:user:r /dir</td>
+<td>Set default ACL (inherited by new files)</td>
+</tr>
+<tr class="even">
+<td>Boot</td>
+<td>rd.break (in GRUB)</td>
+<td>Drop to initramfs shell for password reset</td>
+</tr>
+<tr class="odd">
+<td>Boot</td>
+<td>touch /.autorelabel</td>
+<td>Force SELinux relabel on next boot</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Good luck on your RHCSA EX200 exam!</strong></p>
+<p><em>Remember: all configurations must persist after reboot.</em></p>
+</div>
+</body>
+</html>

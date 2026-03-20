@@ -1,0 +1,2337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Debian Linux Sysadmin Practice Exam</title>
+<style>
+
+:root {
+  --bg: #0f1117;
+  --surface: #1a1d27;
+  --surface2: #21253a;
+  --border: #2e3352;
+  --accent: #e00;
+  --accent2: #ff4444;
+  --green: #3ddc84;
+  --yellow: #ffd43b;
+  --blue: #60a5fa;
+  --text: #e8eaf0;
+  --muted: #8892a4;
+  --code-bg: #0d1117;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  font-size: 15px;
+}
+
+/* ── Top header bar ── */
+.site-header {
+  background: linear-gradient(135deg, #c00 0%, #800 60%, #1a1d27 100%);
+  padding: 2.5rem 2rem 2rem;
+  border-bottom: 3px solid var(--accent);
+  position: relative;
+  overflow: hidden;
+}
+.site-header::before {
+  content: '';
+  position: absolute;
+  top: -40px; right: -40px;
+  width: 260px; height: 260px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.04);
+}
+.site-header .badge {
+  display: inline-block;
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  margin-bottom: 0.7rem;
+  color: #ffcccc;
+}
+.site-header h1 {
+  font-size: 1.9rem;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: -0.5px;
+  line-height: 1.2;
+}
+.site-header .subtitle {
+  margin-top: 0.4rem;
+  color: rgba(255,255,255,0.65);
+  font-size: 0.92rem;
+}
+
+/* ── Layout ── */
+.wrapper {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+}
+
+/* ── TOC ── */
+.toc {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: 8px;
+  padding: 1.2rem 1.5rem;
+  margin-bottom: 2.5rem;
+}
+.toc h2 {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--accent2);
+  margin-bottom: 0.8rem;
+  border: none;
+  padding: 0;
+}
+.toc ol { padding-left: 1.2rem; }
+.toc li { margin: 0.2rem 0; font-size: 0.88rem; }
+.toc a { color: var(--blue); text-decoration: none; }
+.toc a:hover { text-decoration: underline; }
+
+/* ── Headings ── */
+h1, h2, h3, h4 {
+  font-weight: 700;
+  line-height: 1.25;
+  margin-top: 2.5rem;
+  margin-bottom: 0.8rem;
+}
+h2 {
+  font-size: 1.35rem;
+  color: #fff;
+  border-bottom: 2px solid var(--border);
+  padding-bottom: 0.5rem;
+}
+h2 .section-num {
+  display: inline-block;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin-right: 0.5rem;
+  vertical-align: middle;
+}
+h3 {
+  font-size: 1.05rem;
+  color: var(--blue);
+}
+h4 {
+  font-size: 0.93rem;
+  color: var(--yellow);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* ── Paragraphs & lists ── */
+p { margin-bottom: 0.85rem; }
+ul, ol { padding-left: 1.5rem; margin-bottom: 0.85rem; }
+li { margin: 0.3rem 0; }
+strong { color: #fff; }
+em { color: var(--muted); }
+
+/* ── Info boxes ── */
+.info-box {
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  margin: 1.2rem 0;
+  border-left: 4px solid;
+  font-size: 0.92rem;
+}
+.info-box.goal    { background: rgba(61,220,132,0.08); border-color: var(--green); }
+.info-box.cmd     { background: rgba(96,165,250,0.08); border-color: var(--blue); }
+.info-box.verify  { background: rgba(255,212,59,0.08); border-color: var(--yellow); }
+.info-box.explain { background: rgba(200,200,255,0.06); border-color: #7a7dff; }
+.info-box .label  {
+  font-size: 0.68rem; font-weight: 800; letter-spacing: 1.5px;
+  text-transform: uppercase; margin-bottom: 0.4rem;
+  opacity: 0.7;
+}
+
+/* ── Code ── */
+pre {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1.1rem 1.25rem;
+  overflow-x: auto;
+  margin: 0.8rem 0 1rem;
+  position: relative;
+}
+code {
+  font-family: 'Cascadia Code', 'Fira Code', 'Consolas', monospace;
+  font-size: 0.83rem;
+  color: #c9d1d9;
+}
+:not(pre) > code {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1px 6px;
+  font-size: 0.82rem;
+  color: var(--green);
+}
+
+/* ── Tables ── */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0 1.5rem;
+  font-size: 0.88rem;
+  border-radius: 8px;
+  overflow: hidden;
+}
+thead th {
+  background: var(--surface2);
+  color: #fff;
+  font-weight: 700;
+  padding: 0.7rem 1rem;
+  text-align: left;
+  border-bottom: 2px solid var(--border);
+}
+tbody td {
+  padding: 0.6rem 1rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+tbody tr:nth-child(even) { background: var(--surface); }
+tbody tr:hover { background: var(--surface2); }
+
+/* ── Blockquote ── */
+blockquote {
+  border-left: 4px solid var(--border);
+  padding: 0.5rem 1rem;
+  margin: 1rem 0;
+  color: var(--muted);
+  font-style: italic;
+}
+
+/* ── Divider ── */
+hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 2.5rem 0;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="badge">Debian 12 · EX200-Adapted</div>
+  <h1>Debian Linux Sysadmin Practice Exam</h1>
+  <p class="subtitle">Based on RHCSA EX200 objectives · node1: 192.168.1.101 · node2: 192.168.1.102</p>
+</header>
+<div class="wrapper">
+<p><strong>DEBIAN LINUX</strong></p>
+<p><strong>SYSADMIN PRACTICE EXAM</strong></p>
+<p><em>Based on RHCSA (EX200) Exam Objectives — Adapted for
+Debian</em></p>
+<p><strong>Target Hosts: 192.168.1.101 &amp; 192.168.1.102</strong></p>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><p><strong>EXAM FORMAT</strong></p>
+<p>• Duration: 3 hours (same as RHCSA)</p>
+<p>• Format: Hands-on practical tasks on two live hosts</p>
+<p>• Passing criteria: Complete all required tasks correctly</p>
+<p>• Open: man pages, info pages, and system documentation are
+permitted</p>
+<p>• NOT open: internet access (during real exam)</p></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><p><strong>HOST ROLES</strong></p>
+<p>• 192.168.1.101 — Primary host (node1) — most tasks performed
+here</p>
+<p>• 192.168.1.102 — Secondary host (node2) — used for NFS, SSH, and
+remote tasks</p>
+<p>• Both hosts: Debian 12 (Bookworm) assumed unless stated
+otherwise</p>
+<p>• Root access: Available via sudo or direct root login as
+configured</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>RHCSA OBJECTIVE MAPPING TO DEBIAN</strong></p>
+<p>The table below shows how RHCSA EX200 objectives map to Debian
+equivalents. Some tools differ significantly; others are identical.</p>
+<table>
+<colgroup>
+<col style="width: 34%" />
+<col style="width: 32%" />
+<col style="width: 32%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>RHCSA Objective Area</strong></th>
+<th><strong>RHEL Tool / Concept</strong></th>
+<th><strong>Debian Equivalent</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Essential tools</td>
+<td>bash, vim, man</td>
+<td>bash, vim, man (identical)</td>
+</tr>
+<tr class="even">
+<td>Package management</td>
+<td>dnf / rpm</td>
+<td>apt / dpkg</td>
+</tr>
+<tr class="odd">
+<td>File permissions &amp; ACLs</td>
+<td>chmod, chown, setfacl</td>
+<td>chmod, chown, setfacl (identical)</td>
+</tr>
+<tr class="even">
+<td>Storage — partitions</td>
+<td>fdisk, parted</td>
+<td>fdisk, parted (identical)</td>
+</tr>
+<tr class="odd">
+<td>Storage — LVM</td>
+<td>pvcreate, vgcreate, lvcreate</td>
+<td>pvcreate, vgcreate, lvcreate (identical)</td>
+</tr>
+<tr class="even">
+<td>Storage — filesystems</td>
+<td>mkfs.xfs (default)</td>
+<td>mkfs.ext4 / mkfs.xfs (ext4 default)</td>
+</tr>
+<tr class="odd">
+<td>Storage — autofs</td>
+<td>autofs</td>
+<td>autofs (identical)</td>
+</tr>
+<tr class="even">
+<td>Mandatory Access Control</td>
+<td>SELinux (semanage, restorecon)</td>
+<td>AppArmor (aa-status, apparmor_parser)</td>
+</tr>
+<tr class="odd">
+<td>Firewall</td>
+<td>firewalld</td>
+<td>nftables / ufw</td>
+</tr>
+<tr class="even">
+<td>Service management</td>
+<td>systemctl</td>
+<td>systemctl (identical)</td>
+</tr>
+<tr class="odd">
+<td>Process management</td>
+<td>ps, top, nice, kill</td>
+<td>ps, top, nice, kill (identical)</td>
+</tr>
+<tr class="even">
+<td>Networking</td>
+<td>nmcli, nmtui</td>
+<td>nmcli, nmtui or /etc/network/interfaces</td>
+</tr>
+<tr class="odd">
+<td>Scheduled tasks</td>
+<td>cron, at</td>
+<td>cron, at (identical)</td>
+</tr>
+<tr class="even">
+<td>Logging</td>
+<td>journalctl, rsyslog</td>
+<td>journalctl, rsyslog (identical)</td>
+</tr>
+<tr class="odd">
+<td>Users &amp; groups</td>
+<td>useradd, groupadd, passwd</td>
+<td>useradd, groupadd, passwd (identical)</td>
+</tr>
+<tr class="even">
+<td>SSH &amp; key-based auth</td>
+<td>ssh, ssh-keygen</td>
+<td>ssh, ssh-keygen (identical)</td>
+</tr>
+<tr class="odd">
+<td>NFS</td>
+<td>nfs-utils</td>
+<td>nfs-kernel-server / nfs-common</td>
+</tr>
+<tr class="even">
+<td>Boot &amp; GRUB</td>
+<td>grub2-mkconfig</td>
+<td>update-grub / grub-mkconfig</td>
+</tr>
+<tr class="odd">
+<td>Time sync</td>
+<td>chrony</td>
+<td>chrony or systemd-timesyncd</td>
+</tr>
+<tr class="even">
+<td>Containers</td>
+<td>podman</td>
+<td>podman or docker (podman preferred)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>SECTION 1: Essential Tools</strong></p>
+<p>RHCSA Objective: Use input-output redirection, grep, regex, pipes,
+and basic shell scripting.</p>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><p><strong>TASK 1: File Search and Redirection</strong></p>
+<p>Objective: Locate, filter, and redirect file output using shell
+tools</p>
+<p>On 192.168.1.101, perform the following:</p>
+<p>a) Find all files under /etc that are larger than 100KB and write the
+list to /root/largeetc.txt</p>
+<p>b) Search /var/log/syslog for any lines containing 'error'
+(case-insensitive) and append them to /root/errors.txt</p>
+<p>c) Count how many unique user shells are listed in /etc/passwd and
+display only the count</p></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><p><strong>SOLUTION</strong></p>
+<blockquote>
+<p># Part a - Find files &gt;100KB in /etc</p>
+<p>$ find /etc -type f -size +100k &gt; /root/largeetc.txt</p>
+<p># Part b - Case-insensitive grep, append output</p>
+<p>$ grep -i 'error' /var/log/syslog &gt;&gt; /root/errors.txt</p>
+<p># Part c - Extract shell field, sort/unique, count</p>
+<p>$ awk -F: '{print $7}' /etc/passwd | sort -u | wc -l</p>
+</blockquote></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><p><strong>EXPLANATION</strong></p>
+<p>find -size +100k uses lowercase 'k' for kilobytes. The &gt; operator
+creates/overwrites, &gt;&gt; appends.</p>
+<p>grep -i makes the match case-insensitive. Without -i, 'Error' or
+'ERROR' would not match.</p>
+<p>awk -F: sets the field delimiter to colon; $7 is the 7th field
+(shell). sort -u gives unique sorted lines.</p>
+<p>wc -l counts newlines, which equals the number of unique shells
+found.</p>
+<p>Tip: Always verify redirected files with 'cat' or 'wc -l' to confirm
+content was written.</p></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><p><strong>TASK 2: Shell Scripting — Automated Backup</strong></p>
+<p>Objective: Write a shell script using loops, conditionals, and
+variables</p>
+<p>On 192.168.1.101, create a shell script at /usr/local/bin/backup.sh
+that:</p>
+<p>a) Accepts a directory as an argument; exits with an error message if
+no argument is given</p>
+<p>b) Checks if the directory exists; exits with error if not</p>
+<p>c) Creates a timestamped .tar.gz archive of that directory in
+/var/backups/</p>
+<p>d) Prints a success message showing the archive name</p>
+<p>Make the script executable and test it with /etc</p></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><p><strong>SOLUTION</strong></p>
+<blockquote>
+<p>$ cat &gt; /usr/local/bin/backup.sh &lt;&lt; 'EOF'</p>
+<p>#!/bin/bash</p>
+</blockquote>
+<p>if [ -z "$1" ]; then</p>
+<p>echo 'Usage: backup.sh &lt;directory&gt;' &gt;&amp;2</p>
+<p>exit 1</p>
+<p>fi</p>
+<p>if [ ! -d "$1" ]; then</p>
+<p>echo "Error: $1 is not a directory" &gt;&amp;2</p>
+<p>exit 2</p>
+<p>fi</p>
+<p>TIMESTAMP=$(date +%Y%m%d_%H%M%S)</p>
+<p>BASENAME=$(basename "$1")</p>
+<p>ARCHIVE="/var/backups/${BASENAME}_${TIMESTAMP}.tar.gz"</p>
+<p>tar -czf "$ARCHIVE" "$1"</p>
+<p>echo "Backup created: $ARCHIVE"</p>
+<p>EOF</p>
+<blockquote>
+<p>$ chmod +x /usr/local/bin/backup.sh</p>
+<p>$ backup.sh /etc</p>
+</blockquote></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><p><strong>EXPLANATION</strong></p>
+<p>[ -z "$1" ] tests if the first argument is an empty string — catches
+missing arguments.</p>
+<p>[ ! -d "$1" ] checks that the path is NOT a directory; the ! negates
+the -d test.</p>
+<p>$(date +%Y%m%d_%H%M%S) uses command substitution to embed the current
+timestamp.</p>
+<p>basename strips the leading path from a directory name (e.g., /etc
+becomes etc).</p>
+<p>tar -czf: c=create, z=gzip compress, f=filename follows. The order of
+flags matters in some implementations.</p>
+<p>Sending error messages to &gt;&amp;2 writes them to stderr — good
+practice so pipelines aren't polluted.</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>SECTION 2: User and Group Management</strong></p>
+<p>RHCSA Objective: Create, modify, and delete users and groups;
+configure password policies; manage sudoers.</p>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><p><strong>TASK 3: Users, Groups, and sudo Access</strong></p>
+<p>Objective: Create users and groups with specific attributes and sudo
+permissions</p>
+<p>On 192.168.1.101:</p>
+<p>a) Create a group called 'developers' with GID 2000</p>
+<p>b) Create user 'alice' with UID 1500, primary group 'developers',
+home /home/alice, shell /bin/bash</p>
+<p>c) Set alice's password to 'Debian2024!' and force a password change
+on next login</p>
+<p>d) Create user 'bob' as a system account (no login shell, no home
+dir)</p>
+<p>e) Grant alice passwordless sudo access to run only
+/usr/bin/apt</p></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><p><strong>SOLUTION</strong></p>
+<blockquote>
+<p># a) Create group with specific GID</p>
+<p>$ groupadd -g 2000 developers</p>
+<p># b) Create alice with specific UID, group, home, shell</p>
+<p>$ useradd -u 1500 -g developers -m -d /home/alice -s /bin/bash
+alice</p>
+<p># c) Set password and force change</p>
+<p>$ echo 'alice:Debian2024!' | chpasswd</p>
+<p>$ chage -d 0 alice</p>
+<p># d) Create system account bob</p>
+<p>$ useradd -r -s /usr/sbin/nologin -M bob</p>
+<p># e) Passwordless sudo for alice for apt only</p>
+<p>$ echo 'alice ALL=(ALL) NOPASSWD: /usr/bin/apt' &gt;
+/etc/sudoers.d/alice</p>
+<p>$ chmod 440 /etc/sudoers.d/alice</p>
+</blockquote></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><p><strong>EXPLANATION</strong></p>
+<p>groupadd -g specifies the GID. useradd -u sets UID. -g sets the
+primary group (name or GID).</p>
+<p>-m creates the home directory; -d specifies the path; -s sets the
+login shell.</p>
+<p>chpasswd reads 'user:password' from stdin — safe for scripted
+password setting.</p>
+<p>chage -d 0 sets the last password change to epoch zero, forcing an
+immediate change on next login.</p>
+<p>useradd -r creates a system account (UID &lt; 1000). -s
+/usr/sbin/nologin prevents interactive login. -M skips home dir
+creation.</p>
+<p>Files in /etc/sudoers.d/ are included by the main sudoers file. Must
+be mode 440 (world-unreadable).</p>
+<p>Always use visudo to validate syntax when editing sudoers; the
+drop-in file approach is safer for automation.</p></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><p><strong>TASK 4: Password Aging and Account Locking</strong></p>
+<p>Objective: Configure password expiry policies and lock accounts</p>
+<p>On 192.168.1.101:</p>
+<p>a) Set the following password policy for user 'alice':</p>
+<p>- Minimum password age: 2 days</p>
+<p>- Maximum password age: 60 days</p>
+<p>- Warning period: 7 days before expiry</p>
+<p>- Account expires: 2025-12-31</p>
+<p>b) Lock the account 'bob'</p>
+<p>c) Display the current aging info for alice to verify</p></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><p><strong>SOLUTION</strong></p>
+<blockquote>
+<p># a) Set password aging for alice</p>
+<p>$ chage -m 2 -M 60 -W 7 -E 2025-12-31 alice</p>
+<p># b) Lock bob's account</p>
+<p>$ usermod -L bob</p>
+<p># Or alternatively:</p>
+<p>$ passwd -l bob</p>
+<p># c) Verify alice's aging info</p>
+<p>$ chage -l alice</p>
+</blockquote></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><p><strong>EXPLANATION</strong></p>
+<p>chage flags: -m min days, -M max days, -W warning days, -E expiry
+date (YYYY-MM-DD or epoch days).</p>
+<p>usermod -L adds a '!' prefix to the password hash in /etc/shadow,
+preventing password-based login.</p>
+<p>passwd -l does the same thing. Neither blocks SSH key-based logins —
+use 'usermod -s /usr/sbin/nologin' for that.</p>
+<p>chage -l prints a human-readable summary of all aging settings for a
+user.</p>
+<p>The account expiry (-E) locks the entire account on that date
+regardless of password age.</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>SECTION 3: File Permissions and ACLs</strong></p>
+<p>RHCSA Objective: Manage file permissions, set-UID/GID bits, sticky
+bit, and POSIX ACLs.</p>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><p><strong>TASK 5: Special Permissions and ACLs</strong></p>
+<p>Objective: Configure advanced file permissions including ACLs and
+special bits</p>
+<p>On 192.168.1.101:</p>
+<p>a) Create directory /project/shared owned by root:developers,
+permissions 2775 (setgid)</p>
+<p>b) Set the sticky bit on /tmp/teamwork (create it first)</p>
+<p>c) Install acl tools if needed; give user 'alice' read+write ACL
+access to /project/shared</p>
+<p>d) Give user 'bob' read-only ACL access to /project/shared</p>
+<p>e) Set a default ACL on /project/shared so new files inherit alice's
+rw access</p>
+<p>f) Verify all ACLs with getfacl</p></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><p><strong>SOLUTION</strong></p>
+<blockquote>
+<p># a) Create dir with setgid</p>
+<p>$ mkdir -p /project/shared</p>
+<p>$ chown root:developers /project/shared</p>
+<p>$ chmod 2775 /project/shared</p>
+<p># b) Sticky bit on teamwork dir</p>
+<p>$ mkdir /tmp/teamwork</p>
+<p>$ chmod +t /tmp/teamwork</p>
+<p># Verify:</p>
+<p>$ ls -ld /tmp/teamwork # Should show 'drwxrwxrwt'</p>
+<p># c) Install ACL tools (usually pre-installed on Debian)</p>
+<p>$ apt install -y acl</p>
+<p># Give alice rw ACL</p>
+<p>$ setfacl -m u:alice:rw /project/shared</p>
+<p># d) Give bob read ACL</p>
+<p>$ setfacl -m u:bob:r /project/shared</p>
+<p># e) Default ACL for new files</p>
+<p>$ setfacl -m d:u:alice:rw /project/shared</p>
+<p># f) Verify</p>
+<p>$ getfacl /project/shared</p>
+</blockquote></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><p><strong>EXPLANATION</strong></p>
+<p>chmod 2775: the leading '2' sets the setgid bit. When set on a
+directory, new files inherit the group.</p>
+<p>775 = owner rwx, group rwx, other rx. Combined: 2775 gives the
+setgid+full group collab pattern.</p>
+<p>Sticky bit (chmod +t or chmod 1777) on a directory means only the
+file owner or root can delete files.</p>
+<p>This is why /tmp is mode 1777 — anyone can write, but you can't
+delete others' files.</p>
+<p>setfacl -m u:alice:rw adds an ACL entry. setfacl -m d:u:alice:rw adds
+a DEFAULT ACL.</p>
+<p>Default ACLs are inherited by new files/dirs created inside that
+directory.</p>
+<p>getfacl shows the full ACL including mask — the mask limits effective
+permissions even if ACL says more.</p>
+<p>Debian uses ext4 by default; ensure the filesystem is mounted with
+'acl' option (usually on by default in Debian 12).</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>SECTION 4: Storage — Partitions, LVM, and
+Filesystems</strong></p>
+<p>RHCSA Objective: Create and manage MBR/GPT partitions, LVM volumes,
+and persistent mounts via /etc/fstab.</p>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><p><strong>TASK 6: LVM — Create a Logical Volume</strong></p>
+<p>Objective: Create PV, VG, LV, format with ext4, and mount
+persistently</p>
+<p>On 192.168.1.101 (assume /dev/sdb is an unpartitioned disk
+available):</p>
+<p>a) Create a partition on /dev/sdb of at least 2GB using fdisk (type
+Linux LVM)</p>
+<p>b) Initialize /dev/sdb1 as a Physical Volume</p>
+<p>c) Create a Volume Group named 'datavg' using /dev/sdb1</p>
+<p>d) Create a Logical Volume named 'datalv' of size 1GB within
+datavg</p>
+<p>e) Format it as ext4</p>
+<p>f) Mount it persistently at /data using UUID in /etc/fstab</p>
+<p>g) Verify the mount survives a remount: mount -a</p></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><p><strong>SOLUTION</strong></p>
+<blockquote>
+<p># a) Partition the disk</p>
+<p>$ fdisk /dev/sdb</p>
+</blockquote>
+<p># Inside fdisk: n (new), p (primary), 1 (partition 1)</p>
+<p># Accept defaults for start, +2G for size, t to change type, 8e for
+Linux LVM</p>
+<p># w to write</p>
+<blockquote>
+<p># b) Initialize PV</p>
+<p>$ pvcreate /dev/sdb1</p>
+<p># c) Create VG</p>
+<p>$ vgcreate datavg /dev/sdb1</p>
+<p># d) Create LV (1GB)</p>
+<p>$ lvcreate -L 1G -n datalv datavg</p>
+<p># e) Format as ext4</p>
+<p>$ mkfs.ext4 /dev/datavg/datalv</p>
+<p># f) Get UUID and add to fstab</p>
+<p>$ blkid /dev/datavg/datalv</p>
+<p>$ mkdir -p /data</p>
+<p>$ echo 'UUID=&lt;your-uuid&gt; /data ext4 defaults 0 2' &gt;&gt;
+/etc/fstab</p>
+<p># g) Test without rebooting</p>
+<p>$ mount -a</p>
+<p>$ df -h /data</p>
+</blockquote></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><p><strong>EXPLANATION</strong></p>
+<p>fdisk type 8e is 'Linux LVM'. For GPT disks use parted with 'lvm'
+flag instead.</p>
+<p>pvcreate initializes the partition for LVM use by writing metadata to
+it.</p>
+<p>vgcreate pools one or more PVs. lvcreate carves a logical volume from
+the VG's free space.</p>
+<p>-L 1G specifies an exact size. Use -l 100%FREE to use all available
+space.</p>
+<p>Always use UUID (not /dev/sdX) in fstab — device names can change
+across reboots.</p>
+<p>The '0 2' at the end of the fstab entry: first 0 = don't dump, 2 =
+fsck order (root is 1, others are 2).</p>
+<p>mount -a reads fstab and mounts anything not yet mounted — safe test
+before rebooting.</p>
+<p>Debian default filesystem is ext4, not XFS. ext4 supports online
+resize; XFS only supports growing.</p></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><p><strong>TASK 7: LVM — Extend a Logical Volume</strong></p>
+<p>Objective: Extend an existing LV and resize the filesystem</p>
+<p>On 192.168.1.101 (using the datavg created in Task 6):</p>
+<p>a) Add 500MB to the 'datalv' logical volume</p>
+<p>b) Resize the ext4 filesystem to use the new space (online, no
+unmount needed)</p>
+<p>c) Verify the new size with df -h</p></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><p><strong>SOLUTION</strong></p>
+<blockquote>
+<p># a) Extend the LV by 500MB</p>
+<p>$ lvextend -L +500M /dev/datavg/datalv</p>
+<p># b) Resize ext4 filesystem online</p>
+<p>$ resize2fs /dev/datavg/datalv</p>
+<p># c) Verify</p>
+<p>$ df -h /data</p>
+</blockquote></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><p><strong>EXPLANATION</strong></p>
+<p>lvextend -L +500M adds 500MB to the current size. Without the '+' it
+would set the total to 500M.</p>
+<p>resize2fs resizes an ext4 (or ext2/3) filesystem. Without a size
+argument it fills the LV.</p>
+<p>resize2fs can work online (while mounted) for ext4 — no unmount
+needed, unlike XFS (which uses xfs_growfs).</p>
+<p>If you use XFS: mkfs.xfs to format, then xfs_growfs /data to grow
+(not resize2fs).</p>
+<p>You can also do both steps at once: lvextend -L +500M -r
+/dev/datavg/datalv (-r = resize fs automatically).</p>
+<p>Note: LVM LVs can be grown online but shrinking ext4 requires
+unmounting first — XFS cannot shrink at all.</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>SECTION 5: AppArmor (Debian MAC — RHCSA Analog:
+SELinux)</strong></p>
+<p>RHCSA Objective (RHEL): Manage SELinux file contexts, booleans, and
+troubleshoot denials.</p>
+<p>Debian Equivalent: AppArmor provides mandatory access control. While
+different from SELinux, the administrative concepts overlap: profiles =
+policies, enforce/complain = enforcing/permissive.</p>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><p><strong>TASK 8: AppArmor — Check Status and Manage
+Profiles</strong></p>
+<p>Objective: Verify AppArmor status, switch profile modes, and reload
+profiles</p>
+<p>On 192.168.1.101:</p>
+<p>a) Verify AppArmor is active and check which profiles are loaded</p>
+<p>b) Check if the AppArmor profile for 'curl' exists</p>
+<p>c) Put the nginx AppArmor profile into complain mode (install nginx
+first if needed)</p>
+<p>d) Return the nginx profile to enforce mode</p>
+<p>e) Reload all AppArmor profiles without rebooting</p>
+<p>f) Check /var/log/kern.log or journalctl for any recent AppArmor
+denials</p></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><p><strong>SOLUTION</strong></p>
+<blockquote>
+<p># a) Check AppArmor status</p>
+<p>$ aa-status</p>
+<p># or</p>
+<p>$ systemctl status apparmor</p>
+<p># b) Check if a profile exists for curl</p>
+<p>$ ls /etc/apparmor.d/ | grep curl</p>
+<p>$ aa-status | grep curl</p>
+<p># c) Install nginx and set its profile to complain mode</p>
+<p>$ apt install -y nginx</p>
+<p>$ aa-complain /etc/apparmor.d/usr.sbin.nginx</p>
+<p># or by binary path:</p>
+<p>$ aa-complain /usr/sbin/nginx</p>
+<p># d) Return to enforce mode</p>
+<p>$ aa-enforce /usr/sbin/nginx</p>
+<p># e) Reload all profiles</p>
+<p>$ systemctl reload apparmor</p>
+<p># or</p>
+<p>$ apparmor_parser -r /etc/apparmor.d/*</p>
+<p># f) Check for denials</p>
+<p>$ journalctl -k | grep -i apparmor | grep DENIED | tail -20</p>
+</blockquote></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><p><strong>EXPLANATION</strong></p>
+<p>AppArmor is Debian's default MAC system (enabled in kernel since
+Debian 10 Buster).</p>
+<p>aa-status shows loaded profiles and their modes. 'enforce' = active
+blocking. 'complain' = log-only (like SELinux permissive).</p>
+<p>Profiles live in /etc/apparmor.d/. Filenames map to binary paths
+using dots as path separators.</p>
+<p>aa-complain / aa-enforce switch a profile's mode without editing its
+file.</p>
+<p>apparmor_parser -r reloads (replaces) running profiles from disk.</p>
+<p>RHCSA analog: aa-enforce ~ setenforce 1, aa-complain ~ setenforce 0
+(but per-profile, not system-wide).</p>
+<p>AppArmor denials appear in the kernel ring buffer — journalctl -k
+filters to kernel messages.</p>
+<p>For SELinux-style context relabeling, AppArmor uses path-based rules
+in profile files instead.</p></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><p><strong>TASK 9: AppArmor — Create a Custom Profile</strong></p>
+<p>Objective: Generate and customize an AppArmor profile for a
+script</p>
+<p>On 192.168.1.101:</p>
+<p>a) Create a simple script at /usr/local/bin/testapp.sh that reads
+/etc/hostname and writes to /tmp/hostname_out</p>
+<p>b) Use aa-genprof to generate a profile for the script</p>
+<p>c) Edit the profile manually to allow read access to /etc/hostname
+and write to /tmp/hostname_out</p>
+<p>d) Load the profile in enforce mode</p>
+<p>e) Run the script and confirm it works; then test that it cannot
+write to /root/</p></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><p><strong>SOLUTION</strong></p>
+<blockquote>
+<p># a) Create the test script</p>
+<p>$ cat &gt; /usr/local/bin/testapp.sh &lt;&lt; 'EOF'</p>
+<p>#!/bin/bash</p>
+</blockquote>
+<p>cat /etc/hostname &gt; /tmp/hostname_out</p>
+<p>EOF</p>
+<blockquote>
+<p>$ chmod +x /usr/local/bin/testapp.sh</p>
+<p># b) Generate profile (run aa-genprof, then run the script in another
+terminal)</p>
+<p>$ apt install -y apparmor-utils</p>
+<p>$ aa-genprof /usr/local/bin/testapp.sh</p>
+<p># In another terminal run the script, then press 'S' to scan, 'F' to
+finish</p>
+<p># c) Manual profile (alternative to aa-genprof)</p>
+<p>$ cat &gt; /etc/apparmor.d/usr.local.bin.testapp.sh &lt;&lt;
+'EOF'</p>
+<p>#include &lt;tunables/global&gt;</p>
+</blockquote>
+<p>/usr/local/bin/testapp.sh {</p>
+<p>#include &lt;abstractions/base&gt;</p>
+<p>#include &lt;abstractions/bash&gt;</p>
+<p>/bin/bash rix,</p>
+<p>/usr/bin/cat rix,</p>
+<p>/etc/hostname r,</p>
+<p>/tmp/hostname_out w,</p>
+<p>}</p>
+<p>EOF</p>
+<blockquote>
+<p># d) Load in enforce mode</p>
+<p>$ apparmor_parser -r /etc/apparmor.d/usr.local.bin.testapp.sh</p>
+<p>$ aa-enforce /usr/local/bin/testapp.sh</p>
+<p># e) Test</p>
+<p>$ /usr/local/bin/testapp.sh &amp;&amp; cat /tmp/hostname_out</p>
+<p>$ bash -c 'cat /etc/hostname &gt; /root/should_fail.txt' # should be
+denied</p>
+</blockquote></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><p><strong>EXPLANATION</strong></p>
+<p>aa-genprof is the interactive profile generator — it watches a
+program run and proposes rules.</p>
+<p>Profiles use path-based rules with permission flags: r=read, w=write,
+x=execute, ix=inherit+exec.</p>
+<p>'rix' means run the binary and inherit the current profile (stay
+confined).</p>
+<p>#include &lt;abstractions/base&gt; includes common low-level
+permissions (libc, locale, etc.).</p>
+<p>The profile filename convention uses the binary path with / replaced
+by . (minus leading dot).</p>
+<p>This is the key conceptual difference from SELinux: AppArmor uses
+paths, SELinux uses labels.</p>
+<p>After profile load, check aa-status to confirm the binary is in
+enforce mode.</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>SECTION 6: Firewall with nftables / ufw</strong></p>
+<p>RHCSA Objective (RHEL): Use firewalld to allow/deny services and
+ports.</p>
+<p>Debian Equivalent: nftables is the default kernel firewall framework.
+ufw (Uncomplicated Firewall) provides a friendlier CLI and is common on
+Debian. Both approaches are covered.</p>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><p><strong>TASK 10: Firewall — ufw and nftables</strong></p>
+<p>Objective: Configure host firewall rules to allow/deny services</p>
+<p>On 192.168.1.101:</p>
+<p>a) Install and enable ufw; set default policy to deny incoming, allow
+outgoing</p>
+<p>b) Allow SSH (port 22) from 192.168.1.0/24 only</p>
+<p>c) Allow HTTP (80) and HTTPS (443) from anywhere</p>
+<p>d) Allow NFS traffic (port 2049) from 192.168.1.102 only</p>
+<p>e) Deny all traffic from 10.0.0.5</p>
+<p>f) List all rules and verify</p>
+<p>g) (Bonus) Show the equivalent nftables rule for step c</p></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><p><strong>SOLUTION</strong></p>
+<blockquote>
+<p># a) Install and configure ufw</p>
+<p>$ apt install -y ufw</p>
+<p>$ ufw default deny incoming</p>
+<p>$ ufw default allow outgoing</p>
+<p>$ ufw enable</p>
+<p># b) Allow SSH from local subnet only</p>
+<p>$ ufw allow from 192.168.1.0/24 to any port 22 proto tcp</p>
+<p># c) Allow HTTP and HTTPS</p>
+<p>$ ufw allow 80/tcp</p>
+<p>$ ufw allow 443/tcp</p>
+<p># d) Allow NFS from node2 only</p>
+<p>$ ufw allow from 192.168.1.102 to any port 2049</p>
+<p># e) Deny specific IP</p>
+<p>$ ufw deny from 10.0.0.5</p>
+<p># f) List rules</p>
+<p>$ ufw status verbose</p>
+<p>$ ufw status numbered</p>
+<p># g) Equivalent nftables rule for HTTP/HTTPS</p>
+<p># /etc/nftables.conf example addition:</p>
+<p>// tcp dport { 80, 443 } accept</p>
+</blockquote></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><p><strong>EXPLANATION</strong></p>
+<p>ufw is a frontend to iptables/nftables — simpler than raw nftables
+for basic rules.</p>
+<p>Default policies apply to traffic not matched by any specific rule.
+Always allow SSH before enabling ufw!</p>
+<p>Rules are evaluated in order — 'deny from 10.0.0.5' should be placed
+before broad allow rules.</p>
+<p>ufw allow/deny rules with 'from' are more specific than port-only
+rules and are matched first.</p>
+<p>ufw status numbered shows rules with line numbers for easy deletion:
+ufw delete &lt;number&gt;.</p>
+<p>nftables is the modern kernel framework (replaces iptables). On
+Debian 12, nftables is the default.</p>
+<p>For production systems or complex rules, use nftables directly via
+/etc/nftables.conf.</p>
+<p>RHEL firewalld zones concept ~ ufw profiles; firewalld services ~ ufw
+app profiles.</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>SECTION 7: Service Management with systemd</strong></p>
+<p>RHCSA Objective: Start, stop, enable, and create systemd services and
+timers.</p>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><p><strong>TASK 11: systemd Service and Timer</strong></p>
+<p>Objective: Create and manage a custom systemd service and timer
+unit</p>
+<p>On 192.168.1.101:</p>
+<p>a) Create a script /usr/local/bin/heartbeat.sh that appends a
+timestamp to /var/log/heartbeat.log</p>
+<p>b) Create a systemd service unit for this script at
+/etc/systemd/system/heartbeat.service</p>
+<p>c) Create a systemd timer to run this service every 5 minutes</p>
+<p>d) Enable and start the timer</p>
+<p>e) Verify the timer is active and the next trigger time</p>
+<p>f) Inspect the logs for the service using journalctl</p></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><p><strong>SOLUTION</strong></p>
+<blockquote>
+<p># a) Create the script</p>
+<p>$ cat &gt; /usr/local/bin/heartbeat.sh &lt;&lt; 'EOF'</p>
+<p>#!/bin/bash</p>
+</blockquote>
+<p>echo "$(date '+%Y-%m-%d %H:%M:%S') - heartbeat" &gt;&gt;
+/var/log/heartbeat.log</p>
+<p>EOF</p>
+<blockquote>
+<p>$ chmod +x /usr/local/bin/heartbeat.sh</p>
+<p># b) Create service unit</p>
+<p>$ cat &gt; /etc/systemd/system/heartbeat.service &lt;&lt; 'EOF'</p>
+</blockquote>
+<p>[Unit]</p>
+<p>Description=Heartbeat logging service</p>
+<p>After=network.target</p>
+<p>[Service]</p>
+<p>Type=oneshot</p>
+<p>ExecStart=/usr/local/bin/heartbeat.sh</p>
+<p>[Install]</p>
+<p>WantedBy=multi-user.target</p>
+<p>EOF</p>
+<blockquote>
+<p># c) Create timer unit</p>
+<p>$ cat &gt; /etc/systemd/system/heartbeat.timer &lt;&lt; 'EOF'</p>
+</blockquote>
+<p>[Unit]</p>
+<p>Description=Run heartbeat every 5 minutes</p>
+<p>[Timer]</p>
+<p>OnBootSec=1min</p>
+<p>OnUnitActiveSec=5min</p>
+<p>[Install]</p>
+<p>WantedBy=timers.target</p>
+<p>EOF</p>
+<blockquote>
+<p># d) Reload, enable, and start timer</p>
+<p>$ systemctl daemon-reload</p>
+<p>$ systemctl enable --now heartbeat.timer</p>
+<p># e) Verify timer</p>
+<p>$ systemctl list-timers heartbeat.timer</p>
+<p># f) Check logs</p>
+<p>$ journalctl -u heartbeat.service -n 20</p>
+</blockquote></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><p><strong>EXPLANATION</strong></p>
+<p>Type=oneshot tells systemd this service runs once and exits —
+appropriate for script-based tasks.</p>
+<p>WantedBy=multi-user.target means it CAN be enabled (but the timer
+drives its activation, not the service unit).</p>
+<p>OnBootSec=1min runs the timer 1 minute after boot.
+OnUnitActiveSec=5min runs it every 5 min after last run.</p>
+<p>The timer unit and service unit must share the same base name
+(heartbeat.*) for automatic association.</p>
+<p>systemctl daemon-reload is required after creating or modifying unit
+files — it re-reads all unit definitions.</p>
+<p>systemctl list-timers shows all timers, their last/next trigger
+times, and whether they are active.</p>
+<p>journalctl -u &lt;unit&gt; filters logs for a specific unit. -n 20
+shows the last 20 lines.</p>
+<p>systemd timers are more capable than cron: dependencies, logging,
+dynamic activation, and on-boot offsets.</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>SECTION 8: Networking</strong></p>
+<p>RHCSA Objective: Configure static IP, hostname, DNS, and basic
+routing.</p>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><p><strong>TASK 12: Static IP Configuration</strong></p>
+<p>Objective: Assign a static IP address using NetworkManager
+(nmcli)</p>
+<p>On 192.168.1.102 (node2):</p>
+<p>a) List current network connections and identify the primary
+interface</p>
+<p>b) Configure the interface with: IP 192.168.1.102/24, gateway
+192.168.1.1, DNS 8.8.8.8 and 1.1.1.1</p>
+<p>c) Set the hostname to 'node2.lab.local'</p>
+<p>d) Update /etc/hosts to reflect the new hostname</p>
+<p>e) Verify connectivity to 192.168.1.101</p></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><p><strong>SOLUTION</strong></p>
+<blockquote>
+<p># a) List connections</p>
+<p>$ nmcli connection show</p>
+<p>$ ip link show</p>
+<p># b) Configure static IP (assume interface is 'ens3' or 'eth0')</p>
+<p>$ nmcli connection modify 'Wired connection 1' \</p>
+</blockquote>
+<p>ipv4.method manual \</p>
+<p>ipv4.addresses 192.168.1.102/24 \</p>
+<p>ipv4.gateway 192.168.1.1 \</p>
+<p>ipv4.dns '8.8.8.8 1.1.1.1' \</p>
+<p>connection.autoconnect yes</p>
+<blockquote>
+<p>$ nmcli connection up 'Wired connection 1'</p>
+<p># c) Set hostname</p>
+<p>$ hostnamectl set-hostname node2.lab.local</p>
+<p># d) Update /etc/hosts</p>
+<p>$ echo '192.168.1.102 node2.lab.local node2' &gt;&gt; /etc/hosts</p>
+<p>$ echo '192.168.1.101 node1.lab.local node1' &gt;&gt; /etc/hosts</p>
+<p># e) Test</p>
+<p>$ ping -c 3 192.168.1.101</p>
+<p>$ ping -c 3 node1.lab.local</p>
+</blockquote></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><p><strong>EXPLANATION</strong></p>
+<p>nmcli is part of NetworkManager — the same tool used on RHEL. Debian
+12 uses NetworkManager by default.</p>
+<p>If using /etc/network/interfaces instead (legacy): set iface eth0
+inet static with address/netmask/gateway.</p>
+<p>'nmcli connection modify' changes the persistent profile. 'nmcli
+connection up' activates it.</p>
+<p>hostnamectl set-hostname writes to /etc/hostname and updates the
+running hostname simultaneously.</p>
+<p>/etc/hosts is consulted before DNS for name resolution — add both
+hosts for lab name resolution.</p>
+<p>DNS resolver config is managed by NetworkManager and written to
+/etc/resolv.conf (often a symlink to systemd-resolved).</p>
+<p>Always verify with: ip addr show, ip route show, cat
+/etc/resolv.conf, and a ping test.</p></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><p><strong>TASK 13: SSH Key-Based Authentication</strong></p>
+<p>Objective: Configure passwordless SSH between the two lab hosts</p>
+<p>a) On 192.168.1.101, generate an RSA 4096-bit SSH keypair for
+root</p>
+<p>b) Copy the public key to 192.168.1.102 for root access</p>
+<p>c) Test passwordless login from node1 to node2</p>
+<p>d) On 192.168.1.102, disable password authentication in
+sshd_config</p>
+<p>e) On 192.168.1.102, restrict SSH to listen on port 2222 only</p>
+<p>f) Reload sshd and verify connection on new port from node1</p></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><p><strong>SOLUTION</strong></p>
+<blockquote>
+<p># a) Generate keypair on node1</p>
+<p>$ ssh-keygen -t rsa -b 4096 -f /root/.ssh/id_rsa -N ''</p>
+<p># b) Copy public key to node2</p>
+<p>$ ssh-copy-id root@192.168.1.102</p>
+<p># Or manually:</p>
+<p>$ cat /root/.ssh/id_rsa.pub | ssh root@192.168.1.102 'mkdir -p ~/.ssh
+&amp;&amp; cat &gt;&gt; ~/.ssh/authorized_keys &amp;&amp; chmod 600
+~/.ssh/authorized_keys'</p>
+<p># c) Test passwordless login</p>
+<p>$ ssh root@192.168.1.102 hostname</p>
+<p># d) On node2 - disable password auth</p>
+<p>$ sed -i 's/#PasswordAuthentication yes/PasswordAuthentication no/'
+/etc/ssh/sshd_config</p>
+<p>$ sed -i 's/PasswordAuthentication yes/PasswordAuthentication no/'
+/etc/ssh/sshd_config</p>
+<p># e) On node2 - change SSH port</p>
+<p>$ sed -i 's/#Port 22/Port 2222/' /etc/ssh/sshd_config</p>
+<p># f) Reload sshd</p>
+<p>$ systemctl reload sshd</p>
+<p># Test from node1:</p>
+<p>$ ssh -p 2222 root@192.168.1.102 hostname</p>
+</blockquote></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><p><strong>EXPLANATION</strong></p>
+<p>ssh-keygen -N '' creates the key with an empty passphrase (required
+for non-interactive use).</p>
+<p>ssh-copy-id is the standard tool — it handles directory creation and
+permissions on authorized_keys.</p>
+<p>authorized_keys must be mode 600 and ~/.ssh must be mode 700 or SSH
+will ignore the file.</p>
+<p>After disabling password auth: if you lose your key, you lose access.
+Always test before closing current session!</p>
+<p>Changing SSH port to 2222 means you must update ufw: 'ufw allow
+2222/tcp &amp;&amp; ufw delete allow 22/tcp'.</p>
+<p>Also update AppArmor profile for sshd if it restricts port bindings
+(check /etc/apparmor.d/usr.sbin.sshd).</p>
+<p>On RHEL with SELinux, changing SSH port requires: semanage port -a -t
+ssh_port_t -p tcp 2222.</p>
+<p>Debian + AppArmor: changing the port in sshd_config is usually
+sufficient as AppArmor doesn't restrict ports by default.</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>SECTION 9: NFS — Network File System</strong></p>
+<p>RHCSA Objective: Configure NFS server and client mounts including
+autofs.</p>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><p><strong>TASK 14: NFS Server and Client with autofs</strong></p>
+<p>Objective: Export a directory via NFS and configure autofs
+automounting</p>
+<p>On 192.168.1.101 (NFS Server):</p>
+<p>a) Install NFS server packages</p>
+<p>b) Create /srv/nfs/shared and populate with a test file</p>
+<p>c) Export /srv/nfs/shared to 192.168.1.102 with rw, sync,
+no_subtree_check</p>
+<p>d) Start and enable nfs-kernel-server</p>
+<p>On 192.168.1.102 (NFS Client):</p>
+<p>e) Install NFS client packages</p>
+<p>f) Configure autofs to automatically mount the NFS share at
+/mnt/nfsshared when accessed</p>
+<p>g) Verify the share auto-mounts and the test file is visible</p></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><p><strong>SOLUTION</strong></p>
+<blockquote>
+<p># === NODE1 (Server) ===</p>
+<p># a) Install NFS server</p>
+<p>$ apt install -y nfs-kernel-server</p>
+<p># b) Create export directory</p>
+<p>$ mkdir -p /srv/nfs/shared</p>
+<p>$ echo 'This is the NFS test file' &gt; /srv/nfs/shared/test.txt</p>
+<p>$ chown nobody:nogroup /srv/nfs/shared</p>
+<p>$ chmod 755 /srv/nfs/shared</p>
+<p># c) Configure export</p>
+<p>$ echo '/srv/nfs/shared 192.168.1.102(rw,sync,no_subtree_check)'
+&gt;&gt; /etc/exports</p>
+<p># d) Start NFS server</p>
+<p>$ systemctl enable --now nfs-kernel-server</p>
+<p>$ exportfs -ra # reload exports</p>
+<p>$ exportfs -v # verify</p>
+<p># === NODE2 (Client) ===</p>
+<p># e) Install NFS and autofs</p>
+<p>$ apt install -y nfs-common autofs</p>
+<p># f) Configure autofs</p>
+<p># Add master map entry:</p>
+<p>$ echo '/mnt /etc/auto.nfs --timeout=60' &gt;&gt;
+/etc/auto.master</p>
+<p># Create the map file:</p>
+<p>$ echo 'nfsshared -fstype=nfs4,rw 192.168.1.101:/srv/nfs/shared' &gt;
+/etc/auto.nfs</p>
+<p># Start autofs</p>
+<p>$ systemctl enable --now autofs</p>
+<p># g) Test automount</p>
+<p>$ ls /mnt/nfsshared</p>
+<p>$ cat /mnt/nfsshared/test.txt</p>
+</blockquote></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><p><strong>EXPLANATION</strong></p>
+<p>Debian NFS server package is 'nfs-kernel-server'; client is
+'nfs-common'. RHEL uses 'nfs-utils' for both.</p>
+<p>nobody:nogroup is the anonymous NFS user — appropriate for shared
+data directories.</p>
+<p>no_subtree_check: disables subtree checking (slight security
+trade-off for reliability improvement).</p>
+<p>exportfs -ra re-reads /etc/exports and applies changes without
+restart. -v shows current exports.</p>
+<p>autofs master map format: &lt;mount-point&gt; &lt;map-file&gt;
+&lt;options&gt;</p>
+<p>Map file format: &lt;key&gt; &lt;options&gt; &lt;location&gt;. Key
+becomes the subdirectory name.</p>
+<p>--timeout=60 unmounts idle NFS shares after 60 seconds — saves
+resources.</p>
+<p>With autofs, you ls /mnt/nfsshared — if the directory isn't there
+yet, autofs creates and mounts it on demand.</p>
+<p>NFS v4 is specified with fstype=nfs4. Use nfs for NFSv3
+compatibility. NFSv4 requires rpcbind is running.</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>SECTION 10: Scheduled Tasks</strong></p>
+<p>RHCSA Objective: Schedule recurring and one-time tasks using cron and
+at.</p>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><p><strong>TASK 15: cron and at Jobs</strong></p>
+<p>Objective: Configure cron jobs and one-time at tasks</p>
+<p>On 192.168.1.101:</p>
+<p>a) Create a cron job for root that runs /usr/local/bin/backup.sh /etc
+every day at 2:30 AM</p>
+<p>b) Create a per-user cron job for alice that runs 'echo hello' every
+15 minutes, Mon-Fri</p>
+<p>c) Schedule a one-time 'at' job to write 'maintenance mode' to
+/tmp/maintenance.txt in 5 minutes</p>
+<p>d) List pending at jobs and remove the job</p>
+<p>e) Restrict the user 'bob' from using cron entirely</p></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><p><strong>SOLUTION</strong></p>
+<blockquote>
+<p># a) Root cron job via crontab</p>
+<p>$ crontab -e # For root</p>
+<p># Add this line:</p>
+</blockquote>
+<p>30 2 * * * /usr/local/bin/backup.sh /etc &gt;&gt; /var/log/backup.log
+2&gt;&amp;1</p>
+<blockquote>
+<p># Or add directly to /etc/cron.d/etcbackup:</p>
+<p>$ echo '30 2 * * * root /usr/local/bin/backup.sh /etc &gt;&gt;
+/var/log/backup.log 2&gt;&amp;1' &gt; /etc/cron.d/etcbackup</p>
+<p># b) Alice's cron job</p>
+<p>$ crontab -u alice -e</p>
+<p># Add:</p>
+</blockquote>
+<p>*/15 * * * 1-5 echo hello &gt;&gt; /tmp/alice_hello.log</p>
+<blockquote>
+<p># c) Schedule an at job (5 minutes from now)</p>
+<p>$ apt install -y at</p>
+<p>$ echo "echo 'maintenance mode' &gt; /tmp/maintenance.txt" | at now +
+5 minutes</p>
+<p># d) List and remove at jobs</p>
+<p>$ atq</p>
+<p>$ atrm &lt;job_number&gt;</p>
+<p># e) Deny bob from using cron</p>
+<p>$ echo 'bob' &gt;&gt; /etc/cron.deny</p>
+</blockquote></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><p><strong>EXPLANATION</strong></p>
+<p>Cron format: minute hour day-of-month month day-of-week command</p>
+<p>*/15 means 'every 15 minutes'. 1-5 for day-of-week means Monday
+through Friday.</p>
+<p>/etc/cron.d/ files must include the username field (unlike personal
+crontabs).</p>
+<p>2&gt;&amp;1 redirects stderr to stdout so errors are captured in the
+log alongside normal output.</p>
+<p>at runs a command once at a specified time. atq lists queued jobs;
+atrm removes by job number.</p>
+<p>/etc/cron.deny lists users who are blocked from running crontab.
+/etc/cron.allow whitelists users.</p>
+<p>If /etc/cron.allow exists, ONLY users in that file can use cron (deny
+is ignored).</p>
+<p>The 'at' daemon is 'atd' — must be running: systemctl enable --now
+atd</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>SECTION 11: Logging and Journald</strong></p>
+<p>RHCSA Objective: Manage system logs with journalctl and rsyslog.</p>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><p><strong>TASK 16: Log Management</strong></p>
+<p>Objective: Query, filter, and persist journal logs; configure
+rsyslog</p>
+<p>On 192.168.1.101:</p>
+<p>a) Display all kernel messages from the current boot</p>
+<p>b) Show the last 50 lines of sshd logs, and follow new entries (like
+tail -f)</p>
+<p>c) Display logs since yesterday, filtered to priority error and
+above</p>
+<p>d) Configure journald to persist logs across reboots</p>
+<p>e) Configure rsyslog to write all auth.* messages to
+/var/log/auth-custom.log</p>
+<p>f) Set up log rotation for /var/log/auth-custom.log</p></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><p><strong>SOLUTION</strong></p>
+<blockquote>
+<p># a) Kernel messages from current boot</p>
+<p>$ journalctl -k -b 0</p>
+<p># -k = kernel, -b 0 = current boot</p>
+<p># b) sshd logs with follow</p>
+<p>$ journalctl -u sshd -n 50 -f</p>
+<p># c) Errors since yesterday</p>
+<p>$ journalctl --since yesterday -p err</p>
+<p># d) Persist journal logs</p>
+<p>$ mkdir -p /var/log/journal</p>
+<p>$ sed -i 's/#Storage=auto/Storage=persistent/'
+/etc/systemd/journald.conf</p>
+<p>$ systemctl restart systemd-journald</p>
+<p># e) rsyslog custom auth log</p>
+<p>$ cat &gt; /etc/rsyslog.d/50-auth-custom.conf &lt;&lt; 'EOF'</p>
+</blockquote>
+<p>auth.* /var/log/auth-custom.log</p>
+<p>EOF</p>
+<blockquote>
+<p>$ systemctl restart rsyslog</p>
+<p># f) Log rotation</p>
+<p>$ cat &gt; /etc/logrotate.d/auth-custom &lt;&lt; 'EOF'</p>
+</blockquote>
+<p>/var/log/auth-custom.log {</p>
+<p>weekly</p>
+<p>rotate 4</p>
+<p>compress</p>
+<p>delaycompress</p>
+<p>missingok</p>
+<p>notifempty</p>
+<p>postrotate</p>
+<p>/usr/lib/rsyslog/rsyslog-rotate</p>
+<p>endscript</p>
+<p>}</p>
+<p>EOF</p></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><p><strong>EXPLANATION</strong></p>
+<p>journalctl -k shows kernel ring buffer (equivalent to dmesg). -b 0 =
+current boot, -b -1 = previous boot.</p>
+<p>-p err filters to emergency, alert, critical, and error priority (err
+and above in syslog priority scale).</p>
+<p>Journal persistence: by default, Debian stores journal in
+/run/log/journal (lost on reboot).</p>
+<p>Creating /var/log/journal directory and setting Storage=persistent
+makes logs survive reboots.</p>
+<p>rsyslog uses facility.priority selectors: auth.* = all priorities
+from the auth facility.</p>
+<p>Drop-in files in /etc/rsyslog.d/ are included by the main
+rsyslog.conf. Lower numbered files load first.</p>
+<p>logrotate handles rotation — weekly rotates once a week, rotate 4
+keeps 4 old copies.</p>
+<p>compress uses gzip. delaycompress skips compressing the most recent
+rotated file (rsyslog still writes to it).</p>
+<p>postrotate runs after rotation — rsyslog-rotate sends SIGHUP to
+rsyslog so it re-opens the log file.</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>SECTION 12: GRUB Bootloader and Recovery</strong></p>
+<p>RHCSA Objective: Modify GRUB boot options, set kernel parameters, and
+recover from boot failures.</p>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><p><strong>TASK 17: GRUB Configuration and Boot
+Recovery</strong></p>
+<p>Objective: Modify GRUB settings and boot into recovery mode</p>
+<p>On 192.168.1.101:</p>
+<p>a) Add the kernel parameter 'quiet splash' to be permanent in
+GRUB</p>
+<p>b) Set the GRUB timeout to 5 seconds</p>
+<p>c) Update GRUB to apply the changes</p>
+<p>d) Describe how to reset a lost root password on Debian
+(step-by-step)</p>
+<p>e) Describe how to boot into rescue/single-user mode for emergency
+repair</p></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><p><strong>SOLUTION</strong></p>
+<blockquote>
+<p># a) Edit /etc/default/grub</p>
+<p>$ nano /etc/default/grub</p>
+<p># Modify or ensure this line:</p>
+</blockquote>
+<p>GRUB_CMDLINE_LINUX_DEFAULT='quiet splash'</p>
+<blockquote>
+<p># b) Set timeout</p>
+<p># Modify:</p>
+</blockquote>
+<p>GRUB_TIMEOUT=5</p>
+<blockquote>
+<p># c) Update GRUB</p>
+<p>$ update-grub</p>
+<p># or:</p>
+<p>$ grub-mkconfig -o /boot/grub/grub.cfg</p>
+<p># d) Root password reset procedure (describe for reference):</p>
+<p># 1. Reboot and hold SHIFT to access GRUB menu</p>
+<p># 2. Highlight default entry, press 'e' to edit</p>
+<p># 3. Find the 'linux' line, append: rw init=/bin/bash</p>
+<p># 4. Press Ctrl+X or F10 to boot</p>
+<p># 5. At the # prompt: passwd root</p>
+<p># 6. Then: sync &amp;&amp; exec /sbin/init (or reboot -f)</p>
+<p># e) Single user / rescue mode:</p>
+<p># Option 1: Add 'single' or '1' to kernel line in GRUB editor</p>
+<p># Option 2: systemctl isolate rescue.target (if system is up)</p>
+<p># Option 3: systemctl isolate emergency.target (minimal, no
+filesystem mounts)</p>
+</blockquote></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><p><strong>EXPLANATION</strong></p>
+<p>GRUB_CMDLINE_LINUX_DEFAULT sets kernel parameters for normal boots.
+GRUB_CMDLINE_LINUX is for all boots.</p>
+<p>update-grub is a Debian wrapper around grub-mkconfig — it regenerates
+/boot/grub/grub.cfg from templates.</p>
+<p>Never edit /boot/grub/grub.cfg directly — it is overwritten by
+update-grub.</p>
+<p>For root password reset, 'rw init=/bin/bash' mounts root read-write
+and starts bash as PID 1 instead of systemd.</p>
+<p>After changing password in this mode, 'sync' flushes disk writes
+before 'exec /sbin/init' hands off to systemd.</p>
+<p>rescue.target: minimal services, single root only, filesystems
+mounted. Similar to RHEL single-user mode.</p>
+<p>emergency.target: even more minimal — only root filesystem mounted
+read-only, no other services.</p>
+<p>RHEL equivalent: in GRUB editor, append 'rd.break' for initramfs
+shell, or 'systemd.unit=emergency.target'.</p>
+<p>Debian does not use 'rd.break' by default — use 'init=/bin/bash'
+approach instead.</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>SECTION 13: Containers with Podman</strong></p>
+<p>RHCSA Objective (RHEL 10): Use podman to manage containers and create
+systemd container services.</p>
+<p>Debian: Podman works identically on Debian — install from the
+official Debian repos or Podman's APT source.</p>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><p><strong>TASK 18: Podman — Container Management</strong></p>
+<p>Objective: Run containers, manage images, and create a systemd
+container service</p>
+<p>On 192.168.1.101:</p>
+<p>a) Install podman</p>
+<p>b) Pull the nginx image from Docker Hub and run it as a rootless
+container on port 8080</p>
+<p>c) List running containers and inspect the nginx container</p>
+<p>d) Stop and remove the container</p>
+<p>e) Create a systemd service (as root) that runs the nginx container
+and starts at boot</p>
+<p>f) Enable and start the service; verify nginx responds on port
+8080</p></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><p><strong>SOLUTION</strong></p>
+<blockquote>
+<p># a) Install podman</p>
+<p>$ apt install -y podman</p>
+<p># b) Pull and run nginx (rootless, as a regular user or root)</p>
+<p>$ podman pull docker.io/library/nginx:latest</p>
+<p>$ podman run -d --name webserver -p 8080:80 nginx:latest</p>
+<p># c) List and inspect</p>
+<p>$ podman ps</p>
+<p>$ podman inspect webserver</p>
+<p># d) Stop and remove</p>
+<p>$ podman stop webserver</p>
+<p>$ podman rm webserver</p>
+<p># e) Generate a systemd unit from the container</p>
+<p># First, re-run the container:</p>
+<p>$ podman run -d --name webserver -p 8080:80 nginx:latest</p>
+<p># Generate systemd unit (for root-level services):</p>
+<p>$ podman generate systemd --name webserver --files --new</p>
+<p>$ cp container-webserver.service /etc/systemd/system/</p>
+<p># f) Enable and start</p>
+<p>$ systemctl daemon-reload</p>
+<p>$ systemctl enable --now container-webserver.service</p>
+<p>$ curl http://localhost:8080</p>
+</blockquote></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><p><strong>EXPLANATION</strong></p>
+<p>Podman is drop-in compatible with Docker CLI — same commands, no
+daemon required.</p>
+<p>'Rootless' containers run without root privileges by default. Use
+'sudo podman' to run as root.</p>
+<p>-d runs in detached (background) mode. -p maps host:container port.
+--name gives the container a name.</p>
+<p>podman generate systemd creates a unit file that uses 'podman
+start/stop' to manage the container lifecycle.</p>
+<p>--new flag tells systemd to always pull and re-create the container
+on service start (preferred for prod).</p>
+<p>Without --new, the generated unit depends on the container already
+existing — more fragile.</p>
+<p>For rootless containers, the unit file should go in
+~/.config/systemd/user/ and use 'systemctl --user'.</p>
+<p>Root-level container services go in /etc/systemd/system/ as shown
+here — same as any other service.</p>
+<p>On RHEL 10, podman quadlet is the preferred modern approach; 'podman
+generate systemd' is deprecated but still works on Debian.</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>SECTION 14: Time Synchronization</strong></p>
+<p>RHCSA Objective: Configure chrony for NTP time synchronization.</p>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><p><strong>TASK 19: chrony NTP Configuration</strong></p>
+<p>Objective: Configure and verify NTP time synchronization</p>
+<p>On 192.168.1.101:</p>
+<p>a) Install chrony (if not present); verify it's running</p>
+<p>b) Configure chrony to use the following NTP servers:
+0.debian.pool.ntp.org and 1.debian.pool.ntp.org</p>
+<p>c) Verify synchronization status and which server is currently
+selected</p>
+<p>d) Force an immediate time sync</p>
+<p>e) Set the system timezone to America/Chicago</p>
+<p>f) Configure node2 (192.168.1.102) to use node1 as its NTP
+server</p></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><p><strong>SOLUTION</strong></p>
+<blockquote>
+<p># a) Install and verify chrony</p>
+<p>$ apt install -y chrony</p>
+<p>$ systemctl status chronyd</p>
+<p># b) Configure NTP servers</p>
+<p>$ nano /etc/chrony/chrony.conf</p>
+<p># Replace or add pool lines:</p>
+</blockquote>
+<p>pool 0.debian.pool.ntp.org iburst</p>
+<p>pool 1.debian.pool.ntp.org iburst</p>
+<blockquote>
+<p>$ systemctl restart chronyd</p>
+<p># c) Check sync status</p>
+<p>$ chronyc sources -v</p>
+<p>$ chronyc tracking</p>
+<p># d) Force immediate sync</p>
+<p>$ chronyc makestep</p>
+<p># e) Set timezone</p>
+<p>$ timedatectl set-timezone America/Chicago</p>
+<p>$ timedatectl</p>
+<p># f) Configure node1 as NTP server for node2</p>
+<p># On node1 /etc/chrony/chrony.conf, add:</p>
+</blockquote>
+<p>allow 192.168.1.0/24</p>
+<blockquote>
+<p># Restart chronyd on node1</p>
+<p># On node2 /etc/chrony/chrony.conf:</p>
+<p># Replace pool lines with:</p>
+</blockquote>
+<p>server 192.168.1.101 iburst</p>
+<blockquote>
+<p># Restart chronyd on node2</p>
+</blockquote></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><p><strong>EXPLANATION</strong></p>
+<p>Debian's chrony config file is /etc/chrony/chrony.conf (RHEL uses
+/etc/chrony.conf — note the directory difference).</p>
+<p>The systemd service is 'chronyd' on both Debian and RHEL.</p>
+<p>iburst: sends a burst of packets at startup to speed up initial
+synchronization.</p>
+<p>chronyc sources -v shows all configured sources with synchronization
+statistics.</p>
+<p>The '*' symbol in chronyc sources indicates the currently selected
+and synced server.</p>
+<p>chronyc makestep forces an immediate large time step (bypasses
+gradual slewing) — use with care on running services.</p>
+<p>timedatectl set-timezone requires the TZ database name
+(America/Chicago, Europe/London, etc.).</p>
+<p>timedatectl list-timezones | grep America shows available zones for a
+region.</p>
+<p>'allow 192.168.1.0/24' in chrony.conf opens the server to accept time
+requests from that subnet.</p>
+<p>Firewall note: allow UDP port 123 if ufw is enabled: ufw allow
+123/udp</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>SECTION 15: Package Management with APT</strong></p>
+<p>RHCSA Objective (RHEL): Use dnf to install, update, remove packages,
+and manage repositories.</p>
+<p>Debian Equivalent: apt and dpkg provide equivalent functionality.</p>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><p><strong>TASK 20: APT Package Management</strong></p>
+<p>Objective: Install, update, and manage packages and repositories</p>
+<p>On 192.168.1.101:</p>
+<p>a) Search for available packages containing 'nmap'</p>
+<p>b) Install nmap and confirm its version</p>
+<p>c) List all installed packages containing 'nginx'</p>
+<p>d) Update only the package 'curl' without upgrading the full
+system</p>
+<p>e) Add the contrib and non-free components to the default Debian
+repo</p>
+<p>f) Add an external APT repository (use the example of Grafana)</p>
+<p>g) Hold the 'openssh-server' package at its current version</p></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><p><strong>SOLUTION</strong></p>
+<blockquote>
+<p># a) Search for nmap</p>
+<p>$ apt search nmap</p>
+<p>$ apt-cache search nmap # alternative</p>
+<p># b) Install and check version</p>
+<p>$ apt install -y nmap</p>
+<p>$ nmap --version</p>
+<p>$ dpkg -l nmap</p>
+<p># c) List installed nginx packages</p>
+<p>$ dpkg -l '*nginx*'</p>
+<p># or</p>
+<p>$ apt list --installed | grep nginx</p>
+<p># d) Update only curl</p>
+<p>$ apt install --only-upgrade curl</p>
+<p># e) Enable contrib and non-free</p>
+<p>$ nano /etc/apt/sources.list</p>
+<p># Change: deb http://deb.debian.org/debian bookworm main</p>
+<p># To: deb http://deb.debian.org/debian bookworm main contrib non-free
+non-free-firmware</p>
+<p>$ apt update</p>
+<p># f) Add external repo (Grafana example)</p>
+<p>$ apt install -y gnupg</p>
+<p>$ wget -q -O - https://apt.grafana.com/gpg.key | gpg --dearmor &gt;
+/etc/apt/keyrings/grafana.gpg</p>
+<p>$ echo 'deb [signed-by=/etc/apt/keyrings/grafana.gpg]
+https://apt.grafana.com stable main' &gt;
+/etc/apt/sources.list.d/grafana.list</p>
+<p>$ apt update</p>
+<p># g) Hold openssh-server at current version</p>
+<p>$ apt-mark hold openssh-server</p>
+<p>$ apt-mark showhold # verify</p>
+</blockquote></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><p><strong>EXPLANATION</strong></p>
+<p>apt search queries the package description cache. dpkg -l shows
+installed packages with version.</p>
+<p>apt install --only-upgrade upgrades a package only if it's already
+installed — won't install new packages.</p>
+<p>dpkg -l uses glob patterns; '*nginx*' matches any package with nginx
+in the name.</p>
+<p>contrib: packages with open-source code but non-free dependencies.
+non-free: proprietary software.</p>
+<p>non-free-firmware: needed for hardware firmware (WiFi drivers, etc.)
+— important to add on physical hardware.</p>
+<p>Modern Debian practice: use /etc/apt/sources.list.d/ for external
+repos and /etc/apt/keyrings/ for GPG keys.</p>
+<p>apt-mark hold prevents a package from being upgraded by apt upgrade
+or apt dist-upgrade.</p>
+<p>RHEL equivalent: dnf versionlock add openssh-server</p>
+<p>Always run 'apt update' after modifying sources.list — it refreshes
+the package metadata cache.</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>QUICK REFERENCE: RHEL vs DEBIAN COMMAND
+EQUIVALENTS</strong></p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Function</strong></th>
+<th><strong>RHEL / CentOS Command</strong></th>
+<th><strong>Debian Command</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Install package</td>
+<td>dnf install &lt;pkg&gt;</td>
+<td>apt install &lt;pkg&gt;</td>
+</tr>
+<tr class="even">
+<td>Remove package</td>
+<td>dnf remove &lt;pkg&gt;</td>
+<td>apt remove &lt;pkg&gt;</td>
+</tr>
+<tr class="odd">
+<td>Search packages</td>
+<td>dnf search &lt;term&gt;</td>
+<td>apt search &lt;term&gt;</td>
+</tr>
+<tr class="even">
+<td>List installed</td>
+<td>rpm -qa | grep &lt;pkg&gt;</td>
+<td>dpkg -l '*&lt;pkg&gt;*'</td>
+</tr>
+<tr class="odd">
+<td>Update all</td>
+<td>dnf update</td>
+<td>apt upgrade</td>
+</tr>
+<tr class="even">
+<td>Package info</td>
+<td>rpm -qi &lt;pkg&gt;</td>
+<td>dpkg -s &lt;pkg&gt;</td>
+</tr>
+<tr class="odd">
+<td>File owner pkg</td>
+<td>rpm -qf /path/file</td>
+<td>dpkg -S /path/file</td>
+</tr>
+<tr class="even">
+<td>Update GRUB</td>
+<td>grub2-mkconfig -o ...</td>
+<td>update-grub</td>
+</tr>
+<tr class="odd">
+<td>SELinux status</td>
+<td>getenforce / sestatus</td>
+<td>aa-status (AppArmor)</td>
+</tr>
+<tr class="even">
+<td>Set SELinux mode</td>
+<td>setenforce 0|1</td>
+<td>aa-complain | aa-enforce</td>
+</tr>
+<tr class="odd">
+<td>File context</td>
+<td>restorecon / chcon</td>
+<td>apparmor_parser -r &lt;profile&gt;</td>
+</tr>
+<tr class="even">
+<td>Firewall service</td>
+<td>firewalld (firewall-cmd)</td>
+<td>ufw / nftables</td>
+</tr>
+<tr class="odd">
+<td>Allow port</td>
+<td>firewall-cmd --add-port=80/tcp</td>
+<td>ufw allow 80/tcp</td>
+</tr>
+<tr class="even">
+<td>Network config</td>
+<td>nmcli / nmtui</td>
+<td>nmcli / nmtui (same)</td>
+</tr>
+<tr class="odd">
+<td>NFS server pkg</td>
+<td>nfs-utils</td>
+<td>nfs-kernel-server</td>
+</tr>
+<tr class="even">
+<td>NFS client pkg</td>
+<td>nfs-utils</td>
+<td>nfs-common</td>
+</tr>
+<tr class="odd">
+<td>Default filesystem</td>
+<td>XFS</td>
+<td>ext4</td>
+</tr>
+<tr class="even">
+<td>Resize filesystem</td>
+<td>xfs_growfs (grow only)</td>
+<td>resize2fs (grow/shrink)</td>
+</tr>
+<tr class="odd">
+<td>Hold package</td>
+<td>dnf versionlock add</td>
+<td>apt-mark hold</td>
+</tr>
+<tr class="even">
+<td>Journal persist</td>
+<td>journald default persist</td>
+<td>mkdir /var/log/journal</td>
+</tr>
+</tbody>
+</table>
+<p><strong>APPARMOR vs SELinux CONCEPTUAL MAPPING</strong></p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Concept</strong></th>
+<th><strong>SELinux (RHEL)</strong></th>
+<th><strong>AppArmor (Debian)</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Policy type</td>
+<td>Label-based (inode labels)</td>
+<td>Path-based (file paths)</td>
+</tr>
+<tr class="even">
+<td>Config location</td>
+<td>/etc/selinux/, policy DB</td>
+<td>/etc/apparmor.d/</td>
+</tr>
+<tr class="odd">
+<td>Permissive mode</td>
+<td>setenforce 0 (system-wide)</td>
+<td>aa-complain (per-profile)</td>
+</tr>
+<tr class="even">
+<td>Enforcing mode</td>
+<td>setenforce 1</td>
+<td>aa-enforce</td>
+</tr>
+<tr class="odd">
+<td>Status check</td>
+<td>getenforce / sestatus</td>
+<td>aa-status</td>
+</tr>
+<tr class="even">
+<td>View denials</td>
+<td>audit2why / sealert</td>
+<td>journalctl -k | grep DENIED</td>
+</tr>
+<tr class="odd">
+<td>Write policy</td>
+<td>audit2allow -M &lt;name&gt;</td>
+<td>aa-genprof / manual profile</td>
+</tr>
+<tr class="even">
+<td>Apply policy</td>
+<td>semodule -i &lt;policy&gt;.pp</td>
+<td>apparmor_parser -r &lt;profile&gt;</td>
+</tr>
+<tr class="odd">
+<td>Relabel files</td>
+<td>restorecon -Rv /path</td>
+<td>N/A (path-based, no labels)</td>
+</tr>
+<tr class="even">
+<td>Boolean toggle</td>
+<td>setsebool -P &lt;bool&gt; on/off</td>
+<td>Edit profile variables/tunables</td>
+</tr>
+</tbody>
+</table>
+<p><strong>EXAM TIPS AND COMMON PITFALLS</strong></p>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><p><strong>TOP 10 THINGS THAT WILL FAIL YOUR EXAM</strong></p>
+<p>1. Not making changes persistent: always use systemctl enable, fstab
+entries, and config files</p>
+<p>2. Forgetting 'systemctl daemon-reload' after creating new unit
+files</p>
+<p>3. Writing to /dev/sdX in fstab instead of UUID — device names change
+on reboot</p>
+<p>4. Forgetting to run 'update-grub' after editing
+/etc/default/grub</p>
+<p>5. Changing SSH port without updating the firewall — you'll lock
+yourself out</p>
+<p>6. Setting AppArmor profile to complain mode and forgetting to
+re-enforce it</p>
+<p>7. Forgetting 'exportfs -ra' after changing /etc/exports</p>
+<p>8. Not running 'apt update' before trying to install packages from a
+new repo</p>
+<p>9. Leaving ACLs without a mask — the mask can silently limit
+effective permissions</p>
+<p>10. Not testing NFS mounts with 'mount -a' before relying on fstab
+for reboot</p></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><p><strong>KEY DIFFERENCES FROM RHEL TO KEEP IN MIND</strong></p>
+<p>• Default filesystem: ext4 (Debian) vs XFS (RHEL) — different tools
+for resize/repair</p>
+<p>• MAC system: AppArmor (path-based) vs SELinux (label-based) —
+fundamentally different architecture</p>
+<p>• Firewall: ufw/nftables vs firewalld — ufw has no 'zones'
+concept</p>
+<p>• Package manager: apt/dpkg vs dnf/rpm — different flag
+conventions</p>
+<p>• NFS packages: nfs-kernel-server + nfs-common vs nfs-utils (one
+package on RHEL)</p>
+<p>• Chrony config: /etc/chrony/chrony.conf (Debian) vs /etc/chrony.conf
+(RHEL)</p>
+<p>• GRUB update: update-grub (Debian wrapper) vs grub2-mkconfig
+directly (RHEL)</p>
+<p>• SSH port change: no SELinux relabeling needed on Debian (AppArmor
+doesn't restrict ports by default)</p>
+<p>• systemd journal: NOT persistent by default on Debian — must create
+/var/log/journal</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>SUGGESTED STUDY ORDER</strong></p>
+<p>Complete tasks in this sequence for best skill-building
+progression:</p>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><p><strong>RECOMMENDED PRACTICE SEQUENCE</strong></p>
+<p>Round 1 (Foundation): Tasks 1, 2, 3, 4, 12, 13</p>
+<p>Round 2 (Storage): Tasks 5, 6, 7</p>
+<p>Round 3 (Services &amp; Sec): Tasks 8, 9, 10, 11</p>
+<p>Round 4 (Integration): Tasks 14, 15, 16, 17</p>
+<p>Round 5 (Advanced): Tasks 18, 19, 20</p>
+<p>Full Run: All 20 tasks under 3-hour time limit</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</body>
+</html>

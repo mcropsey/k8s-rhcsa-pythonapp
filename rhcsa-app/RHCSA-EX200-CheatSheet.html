@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RHCSA EX200 Cheat Sheet — RHEL 10</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap');
+
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --surface2: #1c2333;
+    --border: #30363d;
+    --text: #e6edf3;
+    --muted: #8b949e;
+    --cmd: #79c0ff;
+    --green: #56d364;
+    --green-bg: #0f2d1a;
+    --green-border: #1a4a2a;
+    --amber: #e3b341;
+    --amber-bg: #2d1f00;
+    --amber-border: #4a3300;
+    --red: #ff7b72;
+    --red-bg: #2d0f0d;
+    --red-border: #4a1a18;
+    --blue: #79c0ff;
+    --blue-bg: #0d1f33;
+    --blue-border: #1a3a5c;
+    --purple: #d2a8ff;
+    --purple-bg: #1a0d2e;
+    --purple-border: #3a1f5c;
+    --mono: 'JetBrains Mono', monospace;
+    --sans: 'IBM Plex Sans', sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .page-header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 1.5rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .page-header h1 {
+    font-family: var(--mono);
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text);
+    letter-spacing: -0.3px;
+  }
+  .page-header h1 span { color: var(--green); }
+  .badge {
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    border: 1px solid var(--green-border);
+    color: var(--green);
+    background: var(--green-bg);
+  }
+
+  .nav {
+    display: flex;
+    gap: 4px;
+    padding: 0.75rem 2rem;
+    background: var(--surface2);
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+    position: sticky;
+    top: 61px;
+    z-index: 99;
+  }
+  .nav a {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    text-decoration: none;
+    padding: 4px 10px;
+    border-radius: 4px;
+    border: 1px solid transparent;
+    transition: all 0.15s;
+  }
+  .nav a:hover {
+    color: var(--text);
+    border-color: var(--border);
+    background: var(--surface);
+  }
+
+  .container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 1.5rem 2rem 4rem;
+  }
+
+  .domain {
+    margin-bottom: 2.5rem;
+    scroll-margin-top: 120px;
+  }
+  .domain-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .domain-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    padding: 2px 8px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    min-width: 32px;
+    text-align: center;
+  }
+  .domain-title {
+    font-family: var(--mono);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+    gap: 1rem;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .card-title {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 8px 12px;
+    background: var(--surface2);
+    border-bottom: 1px solid var(--border);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  tr:not(:last-child) td { border-bottom: 1px solid var(--border); }
+  td {
+    padding: 7px 12px;
+    vertical-align: top;
+    line-height: 1.5;
+  }
+  td:first-child {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--cmd);
+    width: 55%;
+    white-space: pre-wrap;
+    word-break: break-all;
+  }
+  td:last-child {
+    font-family: var(--sans);
+    font-size: 11.5px;
+    color: var(--muted);
+    border-left: 1px solid var(--border);
+  }
+
+  .card.green td:first-child { color: var(--green); }
+  .card.green { border-color: var(--green-border); background: var(--green-bg); }
+  .card.green .card-title { background: #0a2014; border-color: var(--green-border); color: var(--green); }
+  .card.green tr:not(:last-child) td, .card.green td:last-child { border-color: var(--green-border); }
+
+  .card.amber td:first-child { color: var(--amber); }
+  .card.amber { border-color: var(--amber-border); background: var(--amber-bg); }
+  .card.amber .card-title { background: #221600; border-color: var(--amber-border); color: var(--amber); }
+  .card.amber tr:not(:last-child) td, .card.amber td:last-child { border-color: var(--amber-border); }
+
+  .card.red td:first-child { color: var(--red); }
+  .card.red { border-color: var(--red-border); background: var(--red-bg); }
+  .card.red .card-title { background: #220a08; border-color: var(--red-border); color: var(--red); }
+  .card.red tr:not(:last-child) td, .card.red td:last-child { border-color: var(--red-border); }
+
+  .card.blue td:first-child { color: var(--blue); }
+  .card.blue { border-color: var(--blue-border); background: var(--blue-bg); }
+  .card.blue .card-title { background: #091624; border-color: var(--blue-border); color: var(--blue); }
+  .card.blue tr:not(:last-child) td, .card.blue td:last-child { border-color: var(--blue-border); }
+
+  .card.purple td:first-child { color: var(--purple); }
+  .card.purple { border-color: var(--purple-border); background: var(--purple-bg); }
+  .card.purple .card-title { background: #130a22; border-color: var(--purple-border); color: var(--purple); }
+  .card.purple tr:not(:last-child) td, .card.purple td:last-child { border-color: var(--purple-border); }
+
+  .note {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    padding: 10px 14px;
+    border-left: 3px solid var(--amber);
+    background: var(--amber-bg);
+    color: var(--amber);
+    border-radius: 0 6px 6px 0;
+    margin: 0.5rem 0;
+  }
+  .note strong { color: var(--red); }
+
+  .persist-box {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--green);
+    border-radius: 0 8px 8px 0;
+    padding: 1rem 1.25rem;
+    margin-bottom: 2rem;
+    font-family: var(--mono);
+    font-size: 12px;
+  }
+  .persist-box h2 {
+    color: var(--green);
+    font-size: 11px;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+  .persist-box ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 1.5rem;
+  }
+  .persist-box li { color: var(--muted); }
+  .persist-box li::before { content: '→ '; color: var(--green); }
+
+  @media print {
+    .nav, .page-header { position: static; }
+    body { background: white; color: black; font-size: 11px; }
+    :root {
+      --bg: white; --surface: #f6f8fa; --surface2: #eaecef;
+      --border: #d0d7de; --text: #1f2328; --muted: #656d76;
+      --cmd: #0550ae; --green: #1a7f37; --green-bg: #dafbe1;
+      --green-border: #75daab; --amber: #7d4e00; --amber-bg: #fff8c5;
+      --amber-border: #d4a72c; --red: #cf222e; --red-bg: #ffebe9;
+      --red-border: #ff8182; --blue: #0550ae; --blue-bg: #dff0ff;
+      --blue-border: #96c7f6; --purple: #6639ba; --purple-bg: #fbefff;
+      --purple-border: #d8b4fe;
+    }
+    .domain { page-break-inside: avoid; }
+    .card { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <h1>RHCSA <span>EX200</span> — Command Cheat Sheet</h1>
+  <span class="badge">RHEL 10</span>
+</div>
+
+<nav class="nav">
+  <a href="#users">01 Users</a>
+  <a href="#perms">02 Permissions</a>
+  <a href="#storage">03 Storage</a>
+  <a href="#lvm">04 LVM</a>
+  <a href="#swap">05 Swap</a>
+  <a href="#services">06 Services</a>
+  <a href="#network">07 Networking</a>
+  <a href="#selinux">08 SELinux</a>
+  <a href="#firewall">09 Firewall</a>
+  <a href="#nfs">10 NFS/autofs</a>
+  <a href="#acl">11 ACLs</a>
+  <a href="#scripting">12 Scripting</a>
+  <a href="#packages">13 Packages</a>
+  <a href="#boot">14 Boot/Recovery</a>
+</nav>
+
+<div class="container">
+
+  <div class="persist-box">
+    <h2>⚡ Persistence Rule — Every task must survive reboot</h2>
+    <ul>
+      <li>fstab entry + <code>mount -a</code></li>
+      <li>systemctl <code>enable</code> (not just start)</li>
+      <li>firewall-cmd <code>--permanent</code> + <code>--reload</code></li>
+      <li>setsebool <code>-P</code></li>
+      <li>semanage fcontext before restorecon</li>
+      <li>After reboot: <code>systemctl --failed</code></li>
+    </ul>
+  </div>
+
+  <!-- DOMAIN 1 -->
+  <div class="domain" id="users">
+    <div class="domain-header">
+      <span class="domain-num">01</span>
+      <span class="domain-title">Users &amp; Groups</span>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <div class="card-title">Create users</div>
+        <table>
+          <tr><td>useradd -u 1500 -d /home/jsmith -s /bin/bash jsmith</td><td>UID, home dir, login shell</td></tr>
+          <tr><td>useradd -u 1501 -G webteam mjones</td><td>-G = supplementary group (not primary)</td></tr>
+          <tr><td>useradd -u 2000 -s /sbin/nologin -G sysadmins svcaccount</td><td>Service account: no interactive login</td></tr>
+          <tr><td>echo 'Redhat@123' | passwd --stdin jsmith</td><td>Set password non-interactively</td></tr>
+          <tr><td>chage -d 0 jsmith</td><td>Force password change on first login</td></tr>
+        </table>
+      </div>
+      <div class="card">
+        <div class="card-title">Modify &amp; lock</div>
+        <table>
+          <tr><td>usermod -aG sysadmins jsmith</td><td>-a is CRITICAL: append. Without -a it REPLACES groups</td></tr>
+          <tr><td>usermod -L jsmith</td><td>Lock account (prepends ! to shadow hash)</td></tr>
+          <tr><td>usermod -U jsmith</td><td>Unlock (removes !)</td></tr>
+          <tr><td>passwd -S jsmith</td><td>Status: L=locked P=password set NP=none</td></tr>
+        </table>
+      </div>
+      <div class="card">
+        <div class="card-title">Groups</div>
+        <table>
+          <tr><td>groupadd webteam</td><td>Create group</td></tr>
+          <tr><td>groupadd -g 2000 sysadmins</td><td>With specific GID</td></tr>
+          <tr><td>getent group sysadmins</td><td>Verify group and members</td></tr>
+        </table>
+      </div>
+      <div class="card">
+        <div class="card-title">Password aging (chage)</div>
+        <table>
+          <tr><td>chage -M 90 -m 7 -W 14 mjones</td><td>Max 90d / Min 7d / Warn 14d before expiry</td></tr>
+          <tr><td>chage -l mjones</td><td>List all aging settings</td></tr>
+          <tr><td>vi /etc/login.defs → PASS_MAX_DAYS 60</td><td>Default for NEW users only (not existing)</td></tr>
+        </table>
+      </div>
+      <div class="card">
+        <div class="card-title">sudo</div>
+        <table>
+          <tr><td>visudo</td><td>Safely edit /etc/sudoers with syntax check</td></tr>
+          <tr><td>%sysadmins ALL=(ALL) NOPASSWD: ALL</td><td>% = group prefix in sudoers</td></tr>
+          <tr><td>sudo -l -U jsmith</td><td>Check user's sudo permissions</td></tr>
+        </table>
+      </div>
+      <div class="card green">
+        <div class="card-title">Verify users</div>
+        <table>
+          <tr><td>id jsmith</td><td>UID, GID, all groups</td></tr>
+          <tr><td>id mjones</td><td>Supplementary group check</td></tr>
+          <tr><td>chage -l mjones</td><td>Confirm expiry settings</td></tr>
+          <tr><td>getent group sysadmins</td><td>Members listed</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- DOMAIN 2 -->
+  <div class="domain" id="perms">
+    <div class="domain-header">
+      <span class="domain-num">02</span>
+      <span class="domain-title">Permissions &amp; Setgid</span>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <div class="card-title">Directory setup</div>
+        <table>
+          <tr><td>mkdir -p /projects/webteam</td><td>Create dir and parents</td></tr>
+          <tr><td>chown root:webteam /projects/webteam</td><td>Set owner:group</td></tr>
+          <tr><td>chmod 2770 /projects/webteam</td><td>2=setgid 7=owner-rwx 7=group-rwx 0=others-none</td></tr>
+          <tr><td>ls -ld /projects/webteam</td><td>Should show: drwxrws--- root webteam</td></tr>
+        </table>
+      </div>
+      <div class="card">
+        <div class="card-title">chmod quick reference</div>
+        <table>
+          <tr><td>chmod 600 /swapfile</td><td>rw------- (owner only — required for swap)</td></tr>
+          <tr><td>chmod 755 /dir</td><td>rwxr-xr-x (public read/execute)</td></tr>
+          <tr><td>chmod 2770 /shared</td><td>rwxrws--- setgid: new files inherit group</td></tr>
+          <tr><td>chmod +x script.sh</td><td>Add execute bit</td></tr>
+        </table>
+      </div>
+      <div class="card blue">
+        <div class="card-title">I/O redirection &amp; grep</div>
+        <table>
+          <tr><td>grep -i 'error' /var/log/messages > /tmp/errors.txt</td><td>-i case insensitive, &gt; overwrites</td></tr>
+          <tr><td>grep -ic 'error' /var/log/messages >> /tmp/errors.txt</td><td>-c count lines, &gt;&gt; appends</td></tr>
+          <tr><td>grep -rl 'DNS' /etc/ > /tmp/dns.txt 2>&1</td><td>-r recursive -l filenames, 2&gt;&amp;1 stderr to stdout</td></tr>
+          <tr><td>grep -E '^[a-zA-Z].*:0:' /etc/passwd</td><td>-E extended regex, ^ = start of line</td></tr>
+        </table>
+      </div>
+      <div class="card">
+        <div class="card-title">Archiving &amp; SSH transfer</div>
+        <table>
+          <tr><td>tar -czf /tmp/backup.tar.gz /etc/sysconfig</td><td>c=create z=gzip f=filename</td></tr>
+          <tr><td>tar -xzf /tmp/backup.tar.gz -C /opt/restore</td><td>x=extract -C=destination dir</td></tr>
+          <tr><td>tar -tzf archive.tar.gz | head</td><td>List contents without extracting</td></tr>
+          <tr><td>scp /tmp/file.gz root@192.168.1.99:/tmp/</td><td>Secure copy to remote host</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- DOMAIN 3 -->
+  <div class="domain" id="storage">
+    <div class="domain-header">
+      <span class="domain-num">03</span>
+      <span class="domain-title">Disk Partitioning &amp; File Systems</span>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <div class="card-title">Partition + format + mount</div>
+        <table>
+          <tr><td>parted /dev/sdb mklabel gpt</td><td>Create GPT table (supports &gt;2TB disks)</td></tr>
+          <tr><td>parted /dev/sdb mkpart primary xfs 0% 100%</td><td>Single partition: whole disk</td></tr>
+          <tr><td>mkfs.xfs /dev/sdb1</td><td>Format as XFS (RHEL 10 default)</td></tr>
+          <tr><td>mkfs.ext4 /dev/datavg/applv</td><td>Format as ext4 (for LVM resize2fs)</td></tr>
+          <tr><td>blkid /dev/sdb1</td><td>Get UUID — ALWAYS use UUID in fstab</td></tr>
+          <tr><td>mkdir -p /data</td><td>Create mountpoint</td></tr>
+          <tr><td>mount -a</td><td>Mount all fstab entries (tests fstab without reboot)</td></tr>
+          <tr><td>df -h /data</td><td>Verify mounted and available space</td></tr>
+        </table>
+      </div>
+      <div class="card blue">
+        <div class="card-title">/etc/fstab entry formats</div>
+        <table>
+          <tr><td>UUID=&lt;uuid&gt; /data xfs defaults 0 0</td><td>XFS: 0 0 = no dump, no fsck order</td></tr>
+          <tr><td>/dev/datavg/applv /app ext4 defaults 0 0</td><td>LVM logical volume mount</td></tr>
+          <tr><td>/swapfile swap swap defaults 0 0</td><td>Swap file: use PATH not UUID</td></tr>
+          <tr><td>192.168.1.99:/data/shared /mnt/shared nfs defaults 0 0</td><td>Static NFS persistent mount</td></tr>
+        </table>
+      </div>
+      <div class="card green">
+        <div class="card-title">Verify storage</div>
+        <table>
+          <tr><td>lsblk -f /dev/sdb</td><td>Partition, FS type, UUID, mount</td></tr>
+          <tr><td>mount | grep /data</td><td>Confirm mounted</td></tr>
+          <tr><td>df -h /data</td><td>Available space</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- DOMAIN 4 -->
+  <div class="domain" id="lvm">
+    <div class="domain-header">
+      <span class="domain-num">04</span>
+      <span class="domain-title">LVM — Logical Volume Management</span>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <div class="card-title">Three-step setup: PV → VG → LV</div>
+        <table>
+          <tr><td>pvcreate /dev/sdc</td><td>Step 1: initialize physical volume</td></tr>
+          <tr><td>vgcreate datavg /dev/sdc</td><td>Step 2: create volume group (the pool)</td></tr>
+          <tr><td>lvcreate -L 2G -n applv datavg</td><td>Step 3: carve logical volume (-L size -n name)</td></tr>
+          <tr><td>/dev/datavg/applv</td><td>LV path — also: /dev/mapper/datavg-applv</td></tr>
+        </table>
+      </div>
+      <div class="card">
+        <div class="card-title">Extend online (no unmount needed)</div>
+        <table>
+          <tr><td>lvextend -L +500M /dev/datavg/applv</td><td>Grow the LV block device</td></tr>
+          <tr><td>resize2fs /dev/datavg/applv</td><td>Grow ext4 filesystem to fill LV</td></tr>
+          <tr><td>xfs_growfs /mountpoint</td><td>Grow XFS — use MOUNTPOINT not device</td></tr>
+        </table>
+      </div>
+      <div class="card green">
+        <div class="card-title">Verify LVM</div>
+        <table>
+          <tr><td>pvs && vgs && lvs</td><td>Summary of all PV, VG, LV</td></tr>
+          <tr><td>lvdisplay /dev/datavg/applv</td><td>Detailed LV info</td></tr>
+          <tr><td>df -h /app</td><td>Should reflect new size after extend</td></tr>
+        </table>
+      </div>
+      <div class="card amber">
+        <div class="card-title">XFS vs ext4 resize rules</div>
+        <table>
+          <tr><td>ext4: resize2fs /dev/vg/lv</td><td>Works online while mounted</td></tr>
+          <tr><td>XFS: xfs_growfs /mountpoint</td><td>Must use MOUNTPOINT — XFS cannot shrink</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- DOMAIN 5 -->
+  <div class="domain" id="swap">
+    <div class="domain-header">
+      <span class="domain-num">05</span>
+      <span class="domain-title">Swap Space</span>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <div class="card-title">Create swap file</div>
+        <table>
+          <tr><td>dd if=/dev/zero of=/swapfile bs=1M count=512</td><td>Create 512MB swap file (reliable)</td></tr>
+          <tr><td>fallocate -l 512M /swapfile</td><td>Faster alternative (not all FS support)</td></tr>
+          <tr><td>chmod 600 /swapfile</td><td>REQUIRED: kernel requires root-only perms</td></tr>
+          <tr><td>mkswap /swapfile</td><td>Write swap header</td></tr>
+          <tr><td>swapon /swapfile</td><td>Activate immediately without reboot</td></tr>
+          <tr><td>echo '/swapfile swap swap defaults 0 0' >> /etc/fstab</td><td>Make persistent</td></tr>
+        </table>
+      </div>
+      <div class="card green">
+        <div class="card-title">Verify swap</div>
+        <table>
+          <tr><td>swapon --show</td><td>All active swap devices/files</td></tr>
+          <tr><td>free -h</td><td>Total swap should be larger</td></tr>
+          <tr><td>grep swap /etc/fstab</td><td>Confirm fstab entry exists</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- DOMAIN 6 -->
+  <div class="domain" id="services">
+    <div class="domain-header">
+      <span class="domain-num">06</span>
+      <span class="domain-title">Services, Boot &amp; Scheduling</span>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <div class="card-title">systemctl — the essentials</div>
+        <table>
+          <tr><td>systemctl start|stop|restart httpd</td><td>Immediate runtime control</td></tr>
+          <tr><td>systemctl enable httpd</td><td>Start at boot (creates symlink)</td></tr>
+          <tr><td>systemctl enable --now httpd</td><td>Enable AND start — one command</td></tr>
+          <tr><td>systemctl disable --now httpd</td><td>Disable AND stop</td></tr>
+          <tr><td>systemctl mask httpd</td><td>Symlink → /dev/null: impossible to start</td></tr>
+          <tr><td>systemctl unmask httpd</td><td>Undo mask</td></tr>
+          <tr><td>systemctl status httpd</td><td>State + PID + recent log output</td></tr>
+          <tr><td>systemctl is-active httpd</td><td>active or inactive</td></tr>
+          <tr><td>systemctl is-enabled httpd</td><td>enabled / disabled / masked</td></tr>
+          <tr><td>systemctl --failed</td><td>Show failed units — run after every reboot</td></tr>
+        </table>
+      </div>
+      <div class="card">
+        <div class="card-title">Boot targets</div>
+        <table>
+          <tr><td>systemctl set-default multi-user.target</td><td>Text-only boot (runlevel 3)</td></tr>
+          <tr><td>systemctl set-default graphical.target</td><td>Graphical boot (runlevel 5)</td></tr>
+          <tr><td>systemctl get-default</td><td>Verify default target</td></tr>
+        </table>
+      </div>
+      <div class="card">
+        <div class="card-title">Cron &amp; at scheduling</div>
+        <table>
+          <tr><td>crontab -u jsmith -e</td><td>Edit jsmith's crontab as root</td></tr>
+          <tr><td>*/5 * * * * date >> /home/jsmith/cronlog</td><td>Format: min hr day month weekday — */5=every 5min</td></tr>
+          <tr><td>crontab -u jsmith -l</td><td>List user's crontab</td></tr>
+          <tr><td>echo "cmd" | at now + 2 minutes</td><td>One-time job</td></tr>
+          <tr><td>atq</td><td>List pending at jobs</td></tr>
+          <tr><td>chmod +x /etc/cron.daily/script</td><td>Daily auto-run: drop file + make executable</td></tr>
+        </table>
+      </div>
+      <div class="card">
+        <div class="card-title">Process priority</div>
+        <table>
+          <tr><td>ps aux --sort=-%cpu | head -5</td><td>Top CPU consumers</td></tr>
+          <tr><td>nice -n 10 sleep 300 &</td><td>Start with niceness 10 (lower priority). & = background</td></tr>
+          <tr><td>renice -n 15 -p &lt;PID&gt;</td><td>Change niceness of running process</td></tr>
+          <tr><td>ps -o pid,ni,comm | grep sleep</td><td>Verify niceness value</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- DOMAIN 7 -->
+  <div class="domain" id="network">
+    <div class="domain-header">
+      <span class="domain-num">07</span>
+      <span class="domain-title">Networking</span>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <div class="card-title">nmcli — static IP configuration</div>
+        <table>
+          <tr><td>nmcli con show</td><td>List all connections — get interface name</td></tr>
+          <tr><td>nmcli con mod ens3 ipv4.method manual</td><td>Switch from DHCP to static</td></tr>
+          <tr><td>nmcli con mod ens3 ipv4.addresses 192.168.1.98/24</td><td>Set IP and prefix</td></tr>
+          <tr><td>nmcli con mod ens3 ipv4.gateway 192.168.1.1</td><td>Set default gateway</td></tr>
+          <tr><td>nmcli con mod ens3 ipv4.dns '8.8.8.8 8.8.4.4'</td><td>Set DNS servers</td></tr>
+          <tr><td>nmcli con down ens3 && nmcli con up ens3</td><td>Apply changes (down/up cycle)</td></tr>
+          <tr><td>ip addr show ens3</td><td>Verify assigned IP</td></tr>
+          <tr><td>cat /etc/resolv.conf</td><td>Verify DNS servers applied</td></tr>
+        </table>
+      </div>
+      <div class="card">
+        <div class="card-title">Hostname &amp; /etc/hosts</div>
+        <table>
+          <tr><td>hostnamectl set-hostname rhcsa-node1.lab.local</td><td>Persistent FQDN across reboots</td></tr>
+          <tr><td>hostnamectl</td><td>Verify all hostname info</td></tr>
+          <tr><td>hostname -f</td><td>Show FQDN only</td></tr>
+          <tr><td>echo '192.168.1.99 rhcsa-node2.lab.local' >> /etc/hosts</td><td>Local DNS — checked before remote DNS</td></tr>
+          <tr><td>ping -c 3 rhcsa-node2.lab.local</td><td>Test name resolution and connectivity</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- DOMAIN 8 -->
+  <div class="domain" id="selinux">
+    <div class="domain-header">
+      <span class="domain-num">08</span>
+      <span class="domain-title">SELinux</span>
+    </div>
+    <div class="note">⚠ NEVER set SELinux to Permissive/Disabled as a solution. Always fix the context or boolean.</div>
+    <div class="grid">
+      <div class="card">
+        <div class="card-title">Mode management</div>
+        <table>
+          <tr><td>getenforce</td><td>Current mode: Enforcing / Permissive</td></tr>
+          <tr><td>sestatus</td><td>Mode + loaded policy + more detail</td></tr>
+          <tr><td>setenforce 1</td><td>Set Enforcing — RUNTIME ONLY</td></tr>
+          <tr><td>vi /etc/selinux/config → SELINUX=enforcing</td><td>Persistent across reboots</td></tr>
+        </table>
+      </div>
+      <div class="card blue">
+        <div class="card-title">File contexts — two-step pattern (critical)</div>
+        <table>
+          <tr><td>semanage fcontext -a -t httpd_sys_content_t '/websrv/html(/.*)?'</td><td>Step 1: add rule to policy database (persistent)</td></tr>
+          <tr><td>restorecon -Rv /websrv/html</td><td>Step 2: apply policy rules to actual files</td></tr>
+          <tr><td>ls -lZ /websrv/html/</td><td>Verify context applied to files</td></tr>
+          <tr><td>semanage fcontext -l | grep websrv</td><td>Confirm persistent rule exists in policy</td></tr>
+        </table>
+      </div>
+      <div class="card amber">
+        <div class="card-title">⚠ semanage MUST come before restorecon</div>
+        <table>
+          <tr><td>Without semanage → restorecon reverts on relabel</td><td>semanage writes to policy DB; restorecon reads it</td></tr>
+        </table>
+      </div>
+      <div class="card">
+        <div class="card-title">Booleans</div>
+        <table>
+          <tr><td>getsebool -a | grep httpd</td><td>List httpd booleans and current state</td></tr>
+          <tr><td>semanage boolean -l | grep httpd</td><td>With human-readable descriptions</td></tr>
+          <tr><td>setsebool -P httpd_can_network_connect on</td><td>-P = persistent (survives reboot)</td></tr>
+          <tr><td>setsebool -P httpd_read_user_content on</td><td>Allow httpd to read home directories</td></tr>
+          <tr><td>getsebool httpd_can_network_connect</td><td>Verify boolean state</td></tr>
+        </table>
+      </div>
+      <div class="card red">
+        <div class="card-title">Troubleshoot denials</div>
+        <table>
+          <tr><td>ausearch -m avc -ts recent</td><td>Recent SELinux denials</td></tr>
+          <tr><td>ausearch -m avc -ts recent | audit2why</td><td>Explain WHY access was denied</td></tr>
+          <tr><td>ausearch -m avc -ts recent | audit2allow</td><td>Suggest fix (review before applying)</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- DOMAIN 9 -->
+  <div class="domain" id="firewall">
+    <div class="domain-header">
+      <span class="domain-num">09</span>
+      <span class="domain-title">Firewall (firewalld)</span>
+    </div>
+    <div class="note">⚠ Pattern: always --permanent first, then --reload to apply. Without --permanent, rules vanish on reload/reboot.</div>
+    <div class="grid">
+      <div class="card">
+        <div class="card-title">Add rules permanently</div>
+        <table>
+          <tr><td>systemctl status firewalld</td><td>Confirm daemon is running</td></tr>
+          <tr><td>firewall-cmd --get-default-zone</td><td>Usually: public</td></tr>
+          <tr><td>firewall-cmd --permanent --add-service=http</td><td>Allow HTTP by service name</td></tr>
+          <tr><td>firewall-cmd --permanent --add-service=https</td><td>Allow HTTPS</td></tr>
+          <tr><td>firewall-cmd --permanent --add-port=8080/tcp</td><td>Allow custom port</td></tr>
+          <tr><td>firewall-cmd --permanent --remove-service=ssh</td><td>Remove default SSH (before adding rich rule)</td></tr>
+          <tr><td>firewall-cmd --permanent --add-rich-rule='rule family=ipv4 source address=192.168.1.0/24 service name=ssh accept'</td><td>SSH only from subnet</td></tr>
+          <tr><td>firewall-cmd --reload</td><td>Apply permanent rules to runtime</td></tr>
+        </table>
+      </div>
+      <div class="card green">
+        <div class="card-title">Verify firewall</div>
+        <table>
+          <tr><td>firewall-cmd --list-all</td><td>All active rules in default zone</td></tr>
+          <tr><td>firewall-cmd --list-all --permanent</td><td>Permanent config</td></tr>
+          <tr><td>firewall-cmd --query-service=http</td><td>yes or no</td></tr>
+          <tr><td>firewall-cmd --query-port=8080/tcp</td><td>yes or no</td></tr>
+          <tr><td>firewall-cmd --list-services</td><td>Services allowed in default zone</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- DOMAIN 10 -->
+  <div class="domain" id="nfs">
+    <div class="domain-header">
+      <span class="domain-num">10</span>
+      <span class="domain-title">NFS &amp; autofs</span>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <div class="card-title">NFS server (.99)</div>
+        <table>
+          <tr><td>dnf install -y nfs-utils</td><td>Install NFS packages</td></tr>
+          <tr><td>mkdir -p /shared/data</td><td>Create export directory</td></tr>
+          <tr><td>echo '/shared/data 192.168.1.98(rw,sync,no_root_squash)' >> /etc/exports</td><td>Export entry: rw, no_root_squash = client root has root access</td></tr>
+          <tr><td>systemctl enable --now nfs-server</td><td>Start and enable NFS</td></tr>
+          <tr><td>exportfs -rv</td><td>Re-export without restarting nfs-server</td></tr>
+          <tr><td>firewall-cmd --permanent --add-service=nfs</td><td>Allow NFS</td></tr>
+          <tr><td>firewall-cmd --permanent --add-service=mountd</td><td>Allow mountd</td></tr>
+          <tr><td>firewall-cmd --permanent --add-service=rpc-bind</td><td>Allow rpc-bind</td></tr>
+          <tr><td>firewall-cmd --reload</td><td>Apply firewall rules</td></tr>
+        </table>
+      </div>
+      <div class="card">
+        <div class="card-title">autofs client (.98)</div>
+        <table>
+          <tr><td>dnf install -y nfs-utils autofs</td><td>Install both packages</td></tr>
+          <tr><td>echo '/mnt/nfs /etc/auto.nfs' >> /etc/auto.master</td><td>Master map: base dir → map file</td></tr>
+          <tr><td>echo 'data -rw 192.168.1.99:/shared/data' > /etc/auto.nfs</td><td>Map: 'data' = subdir; NFS path follows</td></tr>
+          <tr><td>systemctl enable --now autofs</td><td>Start + enable autofs (persistent)</td></tr>
+          <tr><td>ls /mnt/nfs/data/</td><td>Access triggers auto-mount on demand</td></tr>
+        </table>
+      </div>
+      <div class="card green">
+        <div class="card-title">Verify NFS</div>
+        <table>
+          <tr><td>showmount -e 192.168.1.99</td><td>View server exports</td></tr>
+          <tr><td>mount | grep autofs</td><td>Confirm autofs managing it</td></tr>
+          <tr><td>cat /mnt/nfs/data/test.txt</td><td>Verify file content accessible</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- DOMAIN 11 -->
+  <div class="domain" id="acl">
+    <div class="domain-header">
+      <span class="domain-num">11</span>
+      <span class="domain-title">Access Control Lists (ACLs)</span>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <div class="card-title">Set ACLs</div>
+        <table>
+          <tr><td>setfacl -m u:jsmith:r /projects/webteam</td><td>User read-only ACL</td></tr>
+          <tr><td>setfacl -m u:mjones:rw /projects/webteam</td><td>User read-write ACL</td></tr>
+          <tr><td>setfacl -m d:u:jsmith:r /projects/webteam</td><td>Default ACL — new files inherit this automatically</td></tr>
+          <tr><td>setfacl -x u:jsmith /projects/webteam</td><td>Remove specific user's ACL entry</td></tr>
+          <tr><td>setfacl -b /projects/webteam</td><td>Remove ALL ACL entries</td></tr>
+        </table>
+      </div>
+      <div class="card green">
+        <div class="card-title">Verify ACLs</div>
+        <table>
+          <tr><td>getfacl /projects/webteam</td><td>Show all ACL entries</td></tr>
+          <tr><td>ls -la /projects/webteam</td><td>+ sign = ACLs are set</td></tr>
+          <tr><td>touch /projects/webteam/newfile && getfacl /projects/webteam/newfile</td><td>Test default ACL inheritance</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- DOMAIN 12 -->
+  <div class="domain" id="scripting">
+    <div class="domain-header">
+      <span class="domain-num">12</span>
+      <span class="domain-title">Shell Scripting</span>
+    </div>
+    <div class="grid">
+      <div class="card purple">
+        <div class="card-title">user-audit.sh — loop + conditional pattern</div>
+        <table>
+          <tr><td>#!/bin/bash</td><td>Shebang: MUST be line 1</td></tr>
+          <tr><td>while IFS=: read -r user _ uid _ _ home shell; do</td><td>IFS=: splits on colon; _ discards unused fields</td></tr>
+          <tr><td>  if [ -d "$home" ]; then</td><td>-d tests if directory exists; always quote $vars</td></tr>
+          <tr><td>    echo "OK: $user -> $home"</td><td>Home exists</td></tr>
+          <tr><td>  else</td><td></td></tr>
+          <tr><td>    echo "MISSING: $user -> $home"</td><td>Home missing — flag it</td></tr>
+          <tr><td>  fi</td><td></td></tr>
+          <tr><td>done &lt; /etc/passwd</td><td>Feed file as stdin to while loop</td></tr>
+        </table>
+      </div>
+      <div class="card purple">
+        <div class="card-title">disk-check.sh — process substitution + exit codes</div>
+        <table>
+          <tr><td>EXIT_CODE=0</td><td>Track if any fs is over threshold</td></tr>
+          <tr><td>while read -r line; do</td><td>Read each df output line</td></tr>
+          <tr><td>  USAGE=$(echo $line | awk '{print $5}' | tr -d '%')</td><td>Extract % column, strip % sign</td></tr>
+          <tr><td>  MOUNT=$(echo $line | awk '{print $6}')</td><td>Extract mountpoint column</td></tr>
+          <tr><td>  if [ "$USAGE" -gt 80 ]; then</td><td>Integer comparison with -gt</td></tr>
+          <tr><td>    echo "WARNING: $MOUNT at ${USAGE}%"</td><td>Alert output</td></tr>
+          <tr><td>    EXIT_CODE=1</td><td>Mark failure</td></tr>
+          <tr><td>  fi</td><td></td></tr>
+          <tr><td>done &lt; &lt;(df -h | tail -n +2)</td><td>Process substitution: skip header line</td></tr>
+          <tr><td>exit $EXIT_CODE</td><td>0=all fine, 1=something over 80%</td></tr>
+        </table>
+      </div>
+      <div class="card">
+        <div class="card-title">Script housekeeping</div>
+        <table>
+          <tr><td>chmod +x /usr/local/bin/script.sh</td><td>Make executable</td></tr>
+          <tr><td>bash -n script.sh</td><td>Syntax check without running</td></tr>
+          <tr><td>/usr/local/bin/script.sh; echo "Exit: $?"</td><td>Run and check exit code</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- DOMAIN 13 -->
+  <div class="domain" id="packages">
+    <div class="domain-header">
+      <span class="domain-num">13</span>
+      <span class="domain-title">Package Management</span>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <div class="card-title">DNF</div>
+        <table>
+          <tr><td>dnf install -y httpd vim-enhanced</td><td>Install packages</td></tr>
+          <tr><td>dnf remove -y package</td><td>Remove package</td></tr>
+          <tr><td>dnf update -y</td><td>Update all installed packages</td></tr>
+          <tr><td>dnf repolist</td><td>Enabled repos only</td></tr>
+          <tr><td>dnf repolist --all</td><td>All repos including disabled</td></tr>
+          <tr><td>dnf download --destdir=/tmp/ tmux</td><td>Download RPM without installing</td></tr>
+          <tr><td>dnf install /tmp/tmux-*.rpm</td><td>Install from local file (resolves deps)</td></tr>
+        </table>
+      </div>
+      <div class="card">
+        <div class="card-title">RPM</div>
+        <table>
+          <tr><td>rpm -qf /etc/httpd/conf/httpd.conf</td><td>Which package owns this file?</td></tr>
+          <tr><td>rpm -ivh /tmp/tmux-*.rpm</td><td>Install: -i install -v verbose -h progress</td></tr>
+          <tr><td>rpm -qi vim-enhanced</td><td>Package info (version, description)</td></tr>
+          <tr><td>rpm -ql vim-enhanced | head -5</td><td>List files installed by package</td></tr>
+        </table>
+      </div>
+      <div class="card blue">
+        <div class="card-title">Flatpak (new in RHEL 10)</div>
+        <table>
+          <tr><td>flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo</td><td>Add Flathub repo</td></tr>
+          <tr><td>flatpak search gedit</td><td>Search available apps</td></tr>
+          <tr><td>flatpak install flathub org.gnome.gedit -y</td><td>Install app from Flathub</td></tr>
+          <tr><td>flatpak list</td><td>List installed Flatpak apps</td></tr>
+          <tr><td>flatpak remotes</td><td>Configured remote repositories</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- DOMAIN 14 -->
+  <div class="domain" id="boot">
+    <div class="domain-header">
+      <span class="domain-num">14</span>
+      <span class="domain-title">Boot Troubleshooting — Root Password Reset</span>
+    </div>
+    <div class="note" style="margin-bottom:1rem;"><strong>⚠ Critical:</strong> Forgetting touch /.autorelabel = SELinux blocks login in enforcing mode. Never skip this step.</div>
+    <div class="grid">
+      <div class="card amber">
+        <div class="card-title">Step-by-step: rd.break method</div>
+        <table>
+          <tr><td>1. Reboot → at GRUB menu press 'e'</td><td>Edit the boot entry before it boots</td></tr>
+          <tr><td>2. Find the 'linux' line → navigate to end</td><td>This is the kernel command line</td></tr>
+          <tr><td>3. Remove: rhgb quiet</td><td>Remove quiet/graphical options</td></tr>
+          <tr><td>4. Append: rd.break</td><td>Interrupt boot in initramfs before real root mounts</td></tr>
+          <tr><td>5. Ctrl+X to boot</td><td>Boot with your edits</td></tr>
+          <tr><td>mount -o remount,rw /sysroot</td><td>Remount real root as read-write</td></tr>
+          <tr><td>chroot /sysroot</td><td>Make /sysroot the active root</td></tr>
+          <tr><td>passwd root</td><td>Change root password (in chroot = real system)</td></tr>
+          <tr><td>touch /.autorelabel</td><td>CRITICAL: force SELinux full relabel on next boot</td></tr>
+          <tr><td>exit</td><td>Exit chroot</td></tr>
+          <tr><td>exit</td><td>Exit initramfs — system reboots and relabels</td></tr>
+        </table>
+      </div>
+      <div class="card green">
+        <div class="card-title">Verify after reboot + relabel</div>
+        <table>
+          <tr><td>ssh root@192.168.1.98</td><td>Log in with new password</td></tr>
+          <tr><td>getenforce</td><td>Should still be Enforcing</td></tr>
+          <tr><td>ls -Z /etc/shadow</td><td>Should show label: shadow_t</td></tr>
+          <tr><td>systemctl --failed</td><td>No failed units</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /container -->
+</body>
+</html>

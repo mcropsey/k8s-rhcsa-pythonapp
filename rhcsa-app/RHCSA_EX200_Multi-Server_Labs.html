@@ -1,0 +1,1473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RHCSA EX200 Multi-Server Labs</title>
+<style>
+
+:root {
+  --bg: #0f1117;
+  --surface: #1a1d27;
+  --surface2: #21253a;
+  --border: #2e3352;
+  --accent: #e00;
+  --accent2: #ff4444;
+  --green: #3ddc84;
+  --yellow: #ffd43b;
+  --blue: #60a5fa;
+  --text: #e8eaf0;
+  --muted: #8892a4;
+  --code-bg: #0d1117;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  font-size: 15px;
+}
+
+/* ── Top header bar ── */
+.site-header {
+  background: linear-gradient(135deg, #c00 0%, #800 60%, #1a1d27 100%);
+  padding: 2.5rem 2rem 2rem;
+  border-bottom: 3px solid var(--accent);
+  position: relative;
+  overflow: hidden;
+}
+.site-header::before {
+  content: '';
+  position: absolute;
+  top: -40px; right: -40px;
+  width: 260px; height: 260px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.04);
+}
+.site-header .badge {
+  display: inline-block;
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  margin-bottom: 0.7rem;
+  color: #ffcccc;
+}
+.site-header h1 {
+  font-size: 1.9rem;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: -0.5px;
+  line-height: 1.2;
+}
+.site-header .subtitle {
+  margin-top: 0.4rem;
+  color: rgba(255,255,255,0.65);
+  font-size: 0.92rem;
+}
+
+/* ── Layout ── */
+.wrapper {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+}
+
+/* ── TOC ── */
+.toc {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: 8px;
+  padding: 1.2rem 1.5rem;
+  margin-bottom: 2.5rem;
+}
+.toc h2 {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--accent2);
+  margin-bottom: 0.8rem;
+  border: none;
+  padding: 0;
+}
+.toc ol { padding-left: 1.2rem; }
+.toc li { margin: 0.2rem 0; font-size: 0.88rem; }
+.toc a { color: var(--blue); text-decoration: none; }
+.toc a:hover { text-decoration: underline; }
+
+/* ── Headings ── */
+h1, h2, h3, h4 {
+  font-weight: 700;
+  line-height: 1.25;
+  margin-top: 2.5rem;
+  margin-bottom: 0.8rem;
+}
+h2 {
+  font-size: 1.35rem;
+  color: #fff;
+  border-bottom: 2px solid var(--border);
+  padding-bottom: 0.5rem;
+}
+h2 .section-num {
+  display: inline-block;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin-right: 0.5rem;
+  vertical-align: middle;
+}
+h3 {
+  font-size: 1.05rem;
+  color: var(--blue);
+}
+h4 {
+  font-size: 0.93rem;
+  color: var(--yellow);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* ── Paragraphs & lists ── */
+p { margin-bottom: 0.85rem; }
+ul, ol { padding-left: 1.5rem; margin-bottom: 0.85rem; }
+li { margin: 0.3rem 0; }
+strong { color: #fff; }
+em { color: var(--muted); }
+
+/* ── Info boxes ── */
+.info-box {
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  margin: 1.2rem 0;
+  border-left: 4px solid;
+  font-size: 0.92rem;
+}
+.info-box.goal    { background: rgba(61,220,132,0.08); border-color: var(--green); }
+.info-box.cmd     { background: rgba(96,165,250,0.08); border-color: var(--blue); }
+.info-box.verify  { background: rgba(255,212,59,0.08); border-color: var(--yellow); }
+.info-box.explain { background: rgba(200,200,255,0.06); border-color: #7a7dff; }
+.info-box .label  {
+  font-size: 0.68rem; font-weight: 800; letter-spacing: 1.5px;
+  text-transform: uppercase; margin-bottom: 0.4rem;
+  opacity: 0.7;
+}
+
+/* ── Code ── */
+pre {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1.1rem 1.25rem;
+  overflow-x: auto;
+  margin: 0.8rem 0 1rem;
+  position: relative;
+}
+code {
+  font-family: 'Cascadia Code', 'Fira Code', 'Consolas', monospace;
+  font-size: 0.83rem;
+  color: #c9d1d9;
+}
+:not(pre) > code {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1px 6px;
+  font-size: 0.82rem;
+  color: var(--green);
+}
+
+/* ── Tables ── */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0 1.5rem;
+  font-size: 0.88rem;
+  border-radius: 8px;
+  overflow: hidden;
+}
+thead th {
+  background: var(--surface2);
+  color: #fff;
+  font-weight: 700;
+  padding: 0.7rem 1rem;
+  text-align: left;
+  border-bottom: 2px solid var(--border);
+}
+tbody td {
+  padding: 0.6rem 1rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+tbody tr:nth-child(even) { background: var(--surface); }
+tbody tr:hover { background: var(--surface2); }
+
+/* ── Blockquote ── */
+blockquote {
+  border-left: 4px solid var(--border);
+  padding: 0.5rem 1rem;
+  margin: 1rem 0;
+  color: var(--muted);
+  font-style: italic;
+}
+
+/* ── Divider ── */
+hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 2.5rem 0;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="badge">RHEL 9/10 · EX200</div>
+  <h1>RHCSA EX200 Multi-Server Labs</h1>
+  <p class="subtitle">ServerA: 192.168.1.95 · ServerB: 192.168.1.96 · Labs 1–24</p>
+</header>
+<div class="wrapper">
+<p><strong>X` `RHCSA EX200 Multi-Server Labs (Revised) — Word
+Workbook</strong></p>
+<p>Servers: ServerA = 192.168.1.95 | ServerB = 192.168.1.96<br />
+Notes: Container lab removed. Root password reset uses init=/bin/bash.
+New Flatpak lab added.</p>
+<h2 id="quick-standards-applied">Quick Standards Applied</h2>
+<ul>
+<li><p>Passwords set via chpasswd for consistency on RHEL 9/10.</p></li>
+<li><p>SELinux port type uses http_port_t for Apache custom
+ports.</p></li>
+<li><p>NFS firewalld opens nfs, rpc-bind, mountd.</p></li>
+<li><p>Autofs timeout set to 30 seconds.</p></li>
+<li><p>Root password reset uses init=/bin/bash (not rd.break).</p></li>
+<li><p>Container lab removed; Lab 22 added for Flatpak
+install/remove.</p></li>
+</ul>
+<h2 id="lab-1-network-configuration-both-servers">Lab 1 — Network
+Configuration (both servers)</h2>
+<p>Goal: Static IP, hostname, DNS; persistent across reboots.</p>
+<h3 id="commands">Commands:</h3>
+<p># Find your active connection name<br />
+nmcli -t -f NAME,DEVICE con show --active<br />
+<br />
+# Example assume connection name is "Wired connection 1"<br />
+# ServerA<br />
+hostnamectl hostname servera.lab.local<br />
+nmcli con mod "Wired connection 1" \<br />
+ipv4.method manual ipv4.addresses 192.168.1.95/24 ipv4.gateway
+192.168.1.1 \<br />
+ipv4.dns "1.1.1.1,8.8.8.8" connection.autoconnect yes<br />
+nmcli con up "Wired connection 1"<br />
+printf "192.168.1.95 servera.lab.local servera\n192.168.1.96
+serverb.lab.local serverb\n" &gt;&gt; /etc/hosts<br />
+<br />
+# ServerB<br />
+hostnamectl set-hostname serverb.lab.local<br />
+nmcli con mod "Wired connection 1" \<br />
+ipv4.method manual ipv4.addresses 192.168.1.96/24 ipv4.gateway
+192.168.1.1 \<br />
+ipv4.dns "1.1.1.1,8.8.8.8" connection.autoconnect yes<br />
+nmcli con up "Wired connection 1"<br />
+printf "192.168.1.95 servera.lab.local servera\n192.168.1.96
+serverb.lab.local serverb\n" &gt;&gt; /etc/hosts</p>
+<h3 id="verification">Verification:</h3>
+<p>ip -4 a | grep 192.168.1<br />
+hostnamectl<br />
+cat /etc/hosts<br />
+ping -c 2 servera.lab.local # from ServerB<br />
+ping -c 2 serverb.lab.local # from ServerA</p>
+<h3 id="explanation">Explanation:</h3>
+<p>Configure each host with a persistent static IPv4, hostname, DNS
+servers, and hosts entries for cross-resolution.</p>
+<h2 id="lab-2-dnf-repository-http-mirror-on-servera">Lab 2 — DNF
+Repository (HTTP mirror on ServerA)</h2>
+<p>Goal: Host BaseOS/AppStream on ServerA and consume from both
+servers.</p>
+<h3 id="commands-1">Commands:</h3>
+<p># ServerA<br />
+dnf -y install httpd<br />
+mkdir -p
+/var/www/html/rhel/$releaserver/{BaseOS,AppStream}/$basearch/os<br />
+# (Place your mirrored content in those dirs)<br />
+systemctl enable --now httpd<br />
+firewall-cmd --permanent --add-service=http<br />
+firewall-cmd --reload<br />
+<br />
+# Repo (both servers)<br />
+cat &gt;/etc/yum.repos.d/lab.repo &lt;&lt;'EOF'<br />
+[lab-baseos]<br />
+name=Lab BaseOS<br />
+baseurl=http://192.168.1.95/rhel/$releasever/BaseOS/$basearch/os/<br />
+enabled=1<br />
+gpgcheck=0<br />
+<br />
+[lab-appstream]<br />
+name=Lab AppStream<br />
+baseurl=http://192.168.1.95/rhel/$releaserver/AppStream/$basearch/os/<br />
+enabled=1<br />
+gpgcheck=0<br />
+EOF<br />
+<br />
+dnf clean all<br />
+dnf repolist</p>
+<p>sudo dnf makecache</p>
+<h3 id="verification-1">Verification:</h3>
+<p>curl -I http://192.168.1.95/rhel/$releasever/BaseOS/$basearch/os/</p>
+<h3 id="explanation-1">Explanation:</h3>
+<p>ServerA serves repository content via Apache. Both hosts use the same
+repo file with $releasever and $basearch.</p>
+<h2
+id="lab-3-apache-move-doc-root-and-tcp82-with-selinux-firewalld-servera">Lab
+3 — Apache move Doc Root and TCP/82 with SELinux &amp; firewalld
+(ServerA)</h2>
+<p>Goal: Serve on port 82 under enforcing SELinux, test from
+ServerB.</p>
+<p>Scenario:<br />
+- ServerA (RHEL 9/10): 192.168.1.95, SELinux enforcing<br />
+- ServerB: any host that can reach ServerA<br />
+- Flow: Check SELinux → Install/verify Apache default → Move
+DocumentRoot → See &amp; fix SELinux denials → Change to port 82 →
+Intentionally “forget” firewall → See &amp; fix firewall denials.</p>
+<p><strong>Prep (packages &amp; services)</strong></p>
+<p>On ServerA:<br />
+```<br />
+sudo dnf -y install httpd policycoreutils-python-utils
+setroubleshoot-server<br />
+sudo systemctl enable --now httpd<br />
+<br />
+sudo systemctl enable --now firewalld<br />
+sudo systemctl enable --now auditd<br />
+```<br />
+Why:<br />
+- policycoreutils-python-utils: gives you semanage &amp;
+restorecon<br />
+- setroubleshoot-server: gives sealert summaries/logs<br />
+- auditd: must run so SELinux AVCs are recorded</p>
+<p><strong>SELinux awareness (status, configs, logs)</strong></p>
+<p>```<br />
+getenforce<br />
+sestatus<br />
+cat /etc/selinux/config<br />
+```<br />
+<br />
+View SELinux denials (3 ways):<br />
+```<br />
+sudo ausearch -m avc -ts recent<br />
+sudo sealert -a /var/log/audit/audit.log | less<br />
+sudo journalctl -t setroubleshoot --since "30 minutes ago"<br />
+```</p>
+<p><strong>Apache defaults &amp; clean baseline</strong></p>
+<p>```<br />
+sudo firewall-cmd --add-port=80/tcp --permanent<br />
+sudo firewall-cmd --reload<br />
+<br />
+sudo vi /var/www/html/index.html<br />
+# Hello from original DocumentRoot<br />
+<br />
+curl http://localhost<br />
+```<br />
+Disable conf.d overrides:<br />
+```<br />
+sudo mkdir -p /etc/httpd/conf.d.bak<br />
+sudo mv /etc/httpd/conf.d/*.conf /etc/httpd/conf.d.bak/<br />
+sudo systemctl restart httpd<br />
+```</p>
+<p><strong>Move DocumentRoot to /webdata (trigger &amp; fix
+SELinux)</strong></p>
+<p>Create new dir &amp; file:<br />
+```<br />
+sudo mkdir /webdata<br />
+sudo vi /webdata/index.html<br />
+# Hello from /webdata<br />
+sudo chown root:root /webdata<br />
+sudo chmod 755 /webdata<br />
+sudo chmod 644 /webdata/index.html<br />
+```<br />
+<br />
+Update Apache config:<br />
+```<br />
+sudo vi /etc/httpd/conf/httpd.conf<br />
+DocumentRoot "/webdata"<br />
+&lt;Directory "/webdata"&gt;<br />
+Options Indexes FollowSymLinks<br />
+AllowOverride None<br />
+Require all granted<br />
+&lt;/Directory&gt;<br />
+```<br />
+<br />
+Restart &amp; test:<br />
+```<br />
+sudo systemctl restart httpd<br />
+curl http://localhost # Expect 403 Forbidden<br />
+```<br />
+<br />
+Show SELinux denial logs:<br />
+```<br />
+sudo ausearch -m avc -ts recent<br />
+sudo sealert -a /var/log/audit/audit.log | less<br />
+sudo journalctl -t setroubleshoot --since "10 minutes ago"<br />
+```<br />
+<br />
+Fix SELinux:<br />
+```<br />
+ls -Zd /var/www/html<br />
+sudo fcontext -a -t httpd_sys_content_t "/webdata(/.*)?"<br />
+sudo restorecon -Rv /webdata<br />
+ls -Zd /webdata<br />
+curl http://localhost # Works now<br />
+```</p>
+<p><strong>Change Apache to port 82</strong></p>
+<p>```<br />
+sudo vi /etc/httpd/conf/httpd.conf<br />
+Listen 82<br />
+<br />
+semanage port -l | grep http_port_t | grep 82 || \<br />
+sudo semanage port -a -t http_port_t -p tcp 82<br />
+```<br />
+<br />
+Restart Apache:<br />
+```<br />
+sudo systemctl restart httpd<br />
+```</p>
+<p><strong>Enable firewalld logging &amp; demo firewall
+denial</strong></p>
+<p>Enable firewall logging:<br />
+```<br />
+sudo firewall-cmd --set-log-denied=all<br />
+sudo firewall-cmd --get-log-denied<br />
+```<br />
+<br />
+Trigger denial (forgot to open 82):<br />
+```<br />
+curl http://localhost:82<br />
+curl http://192.168.1.95:82 # from ServerB<br />
+```<br />
+<br />
+Show firewall logs:<br />
+```</p>
+<p>sudo journalctl -k | grep "DPT=82" | grep -E "REJECT|DENIED" | tail
+-n 10<br />
+sudo journalctl -k -f | grep "DPT=82" | grep -E "REJECT|DENIED"<br />
+```</p>
+<p><strong>Fix firewall &amp; verify</strong></p>
+<p>```<br />
+sudo firewall-cmd --add-port=82/tcp --permanent<br />
+sudo firewall-cmd --reload<br />
+sudo systemctl restart httpd<br />
+<br />
+curl http://localhost:82<br />
+curl http://192.168.1.95:82<br />
+```<br />
+<br />
+Final checks:<br />
+```<br />
+sudo journalctl -u httpd -n 20<br />
+sudo ausearch -m avc -ts recent<br />
+sudo journalctl -k | grep -E "DPT=82"<br />
+```</p>
+<h2 id="lab-4-users-groups-both">Lab 4 — Users &amp; Groups (both)</h2>
+<p>Goal: Create group admin; users harry (admin) and sarah
+(nologin).</p>
+<h3 id="commands-2">Commands:</h3>
+<p>groupadd admin || true<br />
+useradd -G admin harry<br />
+useradd -s /sbin/nologin sarah<br />
+echo -e "harry:Harry123\nsarah:Sarah123" | chpasswd</p>
+<h3 id="verification-2">Verification:</h3>
+<p>id harry<br />
+getent passwd sarah</p>
+<h3 id="explanation-2">Explanation:</h3>
+<p>Use chpasswd for non-interactive, reliable password setting; sarah is
+prevented from interactive logins.</p>
+<h2 id="lab-5-collaboration-directory-with-sgid-both">Lab 5 —
+Collaboration Directory with SGID (both)</h2>
+<p>Goal: Create /srv/common_admin with SGID and admin group.</p>
+<h3 id="commands-3">Commands:</h3>
+<p>mkdir -p /srv/common_admin<br />
+chgrp admin /srv/common_admin<br />
+chmod 2770 /srv/common_admin</p>
+<h3 id="verification-3">Verification:</h3>
+<p>ls -ld /srv/common_admin<br />
+su - harry -c 'touch /srv/common_admin/testfile; ls -l
+/srv/common_admin'</p>
+<h3 id="explanation-3">Explanation:</h3>
+<p>SGID (2) ensures group inheritance for new files; permissions
+restrict use to admin group.</p>
+<h2 id="lab-6-nfs-server-servera-autofs-client-serverb">Lab 6 — NFS
+server (ServerA) + autofs client (ServerB)</h2>
+<p>Goal: Export /public (ro) and /private (rw) from ServerA; autofs on
+ServerB with 30s timeout.</p>
+<h2 id="commands-4">Commands:</h2>
+<h2 id="servera-install-nfs-utilities"># ServerA<br />
+# Install NFS utilities</h2>
+<p>sudo dnf -y install nfs-utils</p>
+<h2 id="create-directories"># Create directories</h2>
+<p>sudo mkdir -p /public /private</p>
+<h2 id="ownership-for-anonymous-nfs-access"># Ownership for anonymous
+NFS access</h2>
+<p>sudo chown -R nobody:nobody /public /private</p>
+<h2 id="permissions"># Permissions</h2>
+<p>sudo chmod 755 /public</p>
+<p>sudo chmod 770 /private</p>
+<h2 id="create-test-files"># Create test files</h2>
+<p>echo "Public data" | sudo tee /public/d.txt &gt; /dev/null</p>
+<p>echo "Private data" | sudo tee /private/d.txt &gt; /dev/null</p>
+<h2 id="configure-exports"># Configure exports</h2>
+<p>echo "/public *(ro,sync)" | sudo tee -a /etc/exports</p>
+<p>echo "/private *(rw,sync)" | sudo tee -a /etc/exports</p>
+<h2 id="reload-export-table-and-enable-nfs-service"># Reload export
+table and enable NFS service</h2>
+<p>sudo exportfs -ra</p>
+<p>sudo systemctl enable --now nfs-server</p>
+<h2 id="allow-nfs-through-the-firewall"># Allow NFS through the
+firewall</h2>
+<p>sudo firewall-cmd --permanent --add-service=nfs</p>
+<p>sudo firewall-cmd --permanent --add-service=mountd</p>
+<p>sudo firewall-cmd --permanent --add-service=rpc-bind</p>
+<p>sudo firewall-cmd --reload</p>
+<h2 id="verify-exports"># Verify exports</h2>
+<p>sudo showmount -e</p>
+<h2 id="serverb"><br />
+<br />
+# ServerB</h2>
+<p><strong># Create local mount points</strong></p>
+<p>sudo mkdir -p /mnt/public /mnt/private</p>
+<p><strong># Match local directory permissions with server
+exports</strong></p>
+<p>sudo chown nobody:nobody /mnt/public /mnt/private</p>
+<p>sudo chmod 755 /mnt/public</p>
+<p>sudo chmod 770 /mnt/private</p>
+<p><strong># Add entries to /etc/fstab</strong></p>
+<p>echo "192.168.1.95:/public /mnt/public nfs defaults,_netdev,ro,sync 0
+0" | sudo tee -a /etc/fstab</p>
+<p>echo "192.168.1.95:/private /mnt/private nfs defaults,_netdev,rw,sync
+0 0" | sudo tee -a /etc/fstab</p>
+<p><strong># Mount all fstab entries</strong></p>
+<p>sudo mount -a</p>
+<h2 id="autofs-configuration"> AutoFS Configuration</h2>
+<p># Create automount base directory</p>
+<p>sudo mkdir -p /automount</p>
+<h2 id="register-autofs-map"># Register autofs map</h2>
+<p>echo '/automount /etc/auto.automount --timeout=30' | sudo tee -a
+/etc/auto.master</p>
+<h2 id="create-autofs-map-file"># Create autofs map file</h2>
+<p>cat &lt;&lt;'EOF' | sudo tee /etc/auto.automount</p>
+<p>public -ro 192.168.1.95:/public</p>
+<p>private -rw 192.168.1.95:/private</p>
+<p>EOF</p>
+<h2 id="enable-and-start-autofs"># Enable and start autofs</h2>
+<p>sudo systemctl enable --now autofs</p>
+<h2 id="access-public"># Access public</h2>
+<p>cat /automount/public.txt</p>
+<p>sudo cat /automount/public/d.txt</p>
+<h2 id="access-private-and-test-write"># Access private (and test
+write)</h2>
+<p>ls /automount/private</p>
+<p>sudo cat /automount/private/d.txt</p>
+<p>echo "Autofs test write" | sudo tee /automount/private/testwrite.txt
+&gt; /dev/null</p>
+<p>ls -l /automount/private/testwrite.txt</p>
+<h2 id="confirm-mounted"># Confirm mounted</h2>
+<p>mount | grep automount</p>
+<h2 id="lab-7-cron-scheduling">Lab 7 — Cron Scheduling</h2>
+<p>Goal: Harry runs a log job every 5 minutes on ServerA; Natasha is
+denied cron on ServerB.</p>
+<h3 id="commands-5">Commands:</h3>
+<p># ServerA<br />
+echo -e '#!/bin/bash\necho EX200 message $(date) &gt;&gt;
+/var/log/ex200.log' &gt;/usr/local/bin/ex200.sh<br />
+chmod +x /usr/local/bin/ex200.sh<br />
+su - harry -c '(crontab -l 2&gt;/dev/null; echo "*/5 * * * *
+/usr/local/bin/ex200.sh") | crontab -'<br />
+<br />
+# ServerB<br />
+echo 'natasha' &gt;&gt; /etc/cron.deny</p>
+<h3 id="verification-4">Verification:</h3>
+<p># ServerA<br />
+su - harry -c 'crontab -l'<br />
+# Wait ~5 mins to see evidence<br />
+tail -n 5 /var/log/ex200.log<br />
+<br />
+# ServerB<br />
+su - natasha -c 'crontab -e' || echo "Blocked as expected"</p>
+<h3 id="explanation-4">Explanation:</h3>
+<p>Non-interactive crontab install avoids $EDITOR; deny list prevents
+Natasha from using crontab.</p>
+<h2 id="lab-8-file-acls-servera-optional-nfs-test-from-serverb">Lab 8 —
+File ACLs (ServerA; optional NFS test from ServerB)</h2>
+<p>Goal: Set harry rw and deny natasha on /tmp/fstab.</p>
+<h3 id="commands-6">Commands:</h3>
+<p>cp /etc/fstab /tmp/fstab<br />
+chown root:root /tmp/fstab<br />
+chmod 640 /tmp/fstab<br />
+setfacl -m u:harry:rw /tmp/fstab<br />
+setfacl -m u:natasha:--- /tmp/fstab<br />
+getfacl /tmp/fstab<br />
+<br />
+# Optional export for cross-host test<br />
+echo "/tmp 192.168.1.96(rw,sync,sec=sys)" &gt;&gt; /etc/exports<br />
+exportfs -ra</p>
+<h3 id="verification-5">Verification:</h3>
+<p># Optional ServerB test<br />
+mkdir -p /mnt/tmp<br />
+mount 192.168.1.95:/tmp /mnt/tmp<br />
+su - harry -c 'cat /mnt/tmp/fstab &gt;/dev/null &amp;&amp; echo
+OK'<br />
+su - natasha -c 'cat /mnt/tmp/fstab' || echo "Denied as expected"</p>
+<h3 id="explanation-5">Explanation:</h3>
+<p>ACLs provide per-user overrides on top of Unix permissions; optional
+NFS validates cross-host behavior.</p>
+<h2 id="lab-9-time-sync-with-chrony-both">Lab 9 — Time Sync with chrony
+(both)</h2>
+<p>Goal: Sync to time.lab.example.com with iburst.</p>
+<h3 id="commands-7">Commands:</h3>
+<p>dnf -y install chrony<br />
+sed -ri 's/^server /# &amp;/' /etc/chrony.conf<br />
+echo 'server time.lab.example.com iburst' &gt;&gt;
+/etc/chrony.conf<br />
+systemctl enable --now chronyd</p>
+<h3 id="verification-6">Verification:</h3>
+<p>chronyc sources -v<br />
+timedatectl</p>
+<h3 id="explanation-6">Explanation:</h3>
+<p>iburst speeds initial sync; both servers use the same reference to
+keep time</p>
+
+<p><strong>Goal:</strong> copy files from / &gt;4M (stick to one FS to
+avoid /proc noise).</p>
+<p>mkdir -p /root/find_large_files<br />
+find / -xdev -type f -size +4M -exec cp -a --parents {}
+/root/find_large_files \; 2&gt;/dev/null<br />
+<br />
+# Optional export<br />
+echo "/root/find_large_files 192.168.1.96(ro,sync,sec=sys)" &gt;&gt;
+/etc/exports<br />
+exportfs -ra</p>
+<h3 id="verification-7">Verification:</h3>
+<p>du -sh /root/find_large_files<br />
+# Optional ServerB<br />
+mkdir -p /mnt/large_files &amp;&amp; mount
+192.168.1.95:/root/find_large_files /mnt/large_files &amp;&amp; ls -lh
+/mnt/large_files | head</p>
+<h3 id="explanation-7">Explanation:</h3>
+<p>Use -xdev to stay on one filesystem; copy with parents preserves
+directory paths.</p>
+<h2 id="lab-11-create-user-with-specific-uid-both">Lab 11 — Create User
+with Specific UID (both)</h2>
+<p>Goal: Create billy with UID 6969 and set password.</p>
+<h3 id="commands-8">Commands:</h3>
+<p>useradd -u 6969 billy<br />
+echo 'billy:Billy123' | chpasswd<br />
+id billy<br />
+getent passwd billy</p>
+<h3 id="explanation-8">Explanation:</h3>
+<p>Consistent UID enables cross-host file ownership mapping (e.g.,
+NFS).</p>
+<h2 id="lab-12-archive-compress-var-servera-optional-share">Lab 12 —
+Archive &amp; Compress /var (ServerA; optional share)</h2>
+<p>Goal: Create /root/var-backup.tar.gz and validate.</p>
+<h3 id="commands-9">Commands:</h3>
+<p>tar -czf /root/var-backup.tar.gz /var<br />
+ls -lh /root/var-backup.tar.gz<br />
+tar -tf /root/var-backup.tar.gz | head<br />
+<br />
+# Optional export<br />
+echo "/root 192.168.1.96(ro,sync,sec=sys)" &gt;&gt; /etc/exports<br />
+exportfs -ra<br />
+# Optional ServerB<br />
+mkdir -p /mnt/backup &amp;&amp; mount 192.168.1.95:/root /mnt/backup
+&amp;&amp; ls -lh /mnt/backup/var-backup.tar.gz</p>
+<h3 id="explanation-9">Explanation:</h3>
+<p>Shows archiving, compression, listing contents; optional NFS for
+remote verification.</p>
+<h2 id="lab-13-default-umask-for-natasha-serverb">Lab 13 — Default umask
+for natasha (ServerB)</h2>
+<p>Goal: Set umask 027 in natasha's shell profile.</p>
+<h3 id="commands-10">Commands:</h3>
+<p>install -d -m 700 ~natasha<br />
+echo 'umask 027' &gt;&gt; ~natasha/.bash_profile<br />
+chown -R natasha:natasha ~natasha<br />
+su - natasha -c 'umask; touch ~/t; mkdir ~/d; ls -ld ~/t ~/d'</p>
+<h3 id="explanation-10">Explanation:</h3>
+<p>umask 027 yields 640 files / 750 directories by default for new
+items.</p>
+<h2 id="lab-14-default-password-expiration-both">Lab 14 — Default
+Password Expiration (both)</h2>
+<p>Goal: Set PASS_MAX_DAYS to 20 for new users.</p>
+<h3 id="commands-11">Commands:</h3>
+<p>sed -ri 's/^PASS_MAX_DAYS\s+.*/PASS_MAX_DAYS 20/'
+/etc/login.defs<br />
+useradd testuser &amp;&amp; chage -l testuser | grep -i 'Maximum'
+&amp;&amp; userdel -r testuser</p>
+<h3 id="explanationq">Explanation:q=</h3>
+<p>Affects accounts created after the change; existing users keep
+current settings unless modified.</p>
+<h2 id="lab-15-passwordless-sudo-for-admin-servera">Lab 15 —
+Passwordless sudo for admin (ServerA)</h2>
+<p>Goal: Allow NOPASSWD for admin group; test with harry.</p>
+<h3 id="commands-12">Commands:</h3>
+<p>echo '%admin ALL=(ALL) NOPASSWD: ALL'
+&gt;/etc/sudoers.d/90-admin-nopw<br />
+chmod 440 /etc/sudoers.d/90-admin-nopw<br />
+usermod -aG admin harry<br />
+su - harry -c 'sudo id'</p>
+<h3 id="explanation-11">Explanation:</h3>
+<p>Safe sudoers drop-in; 440 prevents edits by non-root and avoids
+syntax errors in main file.</p>
+<h2 id="lab-16-script-find-copy-small-files-servera-optional-share">Lab
+16 — Script: Find &amp; Copy Small Files (ServerA; optional share)</h2>
+<p>Goal: Copy files &lt;1M from /usr/share to /root/find_root_files.</p>
+<h3 id="commands-13">Commands:</h3>
+<p>mkdir -p /root/find_root_files<br />
+cat &gt;/root/go_find_files.sh &lt;&lt;'EOF'<br />
+#!/bin/bash<br />
+set -euo pipefail<br />
+find /usr/share -xdev -type f -size -1M -exec cp -a --parents {}
+/root/find_root_files \; 2&gt;/dev/null<br />
+EOF<br />
+chmod +x /root/go_find_files.sh<br />
+/root/go_find_files.sh<br />
+du -sh /root/find_root_files<br />
+<br />
+# Optional export<br />
+echo "/root/find_root_files 192.168.1.96(ro,sync,sec=sys)" &gt;&gt;
+/etc/exports<br />
+exportfs -ra<br />
+# Optional ServerB<br />
+mkdir -p /mnt/small_files &amp;&amp; mount
+192.168.1.95:/root/find_root_files /mnt/small_files &amp;&amp; ls -lh
+/mnt/small_files | head</p>
+<h3 id="explanation-12">Explanation:</h3>
+<p>Demonstrates safe scripting patterns and file discovery.</p>
+<h2 id="lab-17-root-password-reset-via-initbinbash-servera">Lab 17 —
+Root Password Reset via init=/bin/bash (ServerA)</h2>
+<p>Goal: Reset root password using current GRUB method (not
+rd.break).</p>
+<h3 id="commands-14">Commands:</h3>
+<p># GRUB steps:<br />
+# 1) Press 'e' on kernel entry.<br />
+# 2) Append to linux line: init=/bin/bash enforcing=0<br />
+# 3) Boot with Ctrl+x or F10.<br />
+<br />
+# At shell:<br />
+mount -o remount,rw /<br />
+passwd root<br />
+touch /.autorelabel<br />
+sync<br />
+exec /sbin/reboot -f</p>
+<h3 id="verification-8">Verification:</h3>
+<p>Log in as root with the new password after reboot.</p>
+<h3 id="explanation-13">Explanation:</h3>
+<p>init=/bin/bash starts a root shell as PID 1; remount rw to allow
+writes; relabel on next boot if needed.</p>
+<h2 id="lab-18-swap-file-serverb">Lab 18 — Swap File (ServerB)</h2>
+<p>Goal: Create and persist 512MB swap.</p>
+<h3 id="commands-15">Commands:</h3>
+<p>fallocate -l 512M /swapfile<br />
+chmod 600 /swapfile<br />
+mkswap /swapfile<br />
+echo '/swapfile none swap defaults 0 0' &gt;&gt; /etc/fstab<br />
+swapon -a<br />
+swapon --show</p>
+<h3 id="explanation-14">Explanation:</h3>
+<p>Correct permissions are required; fstab entry ensures
+persistence.</p>
+<h2 id="lab-19-lvm-with-loopback-servera">Lab 19 — LVM with Loopback
+(ServerA)</h2>
+<p>Goal: Create VG datastore and LV database; mount via UUID.</p>
+<h3 id="commands-16">Commands:</h3>
+<p><strong>sudo dd if=/dev/zero of=/pvfile1.img bs=1M
+count=1024</strong></p>
+<p><strong>sudo dd if=/dev/zero of=/pvfile2.img bs=1M
+count=1024</strong></p>
+<p><strong>sudo losetup --find --show -P /pvfile1.img</strong></p>
+<p><strong>sudo losetup --find --show -P /pvfile2.img</strong></p>
+<p><strong>sudo pvcreate /dev/loop0</strong></p>
+<p><strong>sudo pvcreate /dev/loop1</strong></p>
+<p><strong>sudo vgcreate -s 8M datastore /dev/loop0
+/dev/loop1</strong></p>
+<p><strong>sudo pvs</strong></p>
+<blockquote>
+<p>PV VG Fmt Attr PSize PFree</p>
+<p>/dev/loop0 datastore lvm2 a-- 1016.00m 1016.00m</p>
+<p>/dev/loop1 datastore lvm2 a-- 1016.00m 1016.00m</p>
+</blockquote>
+<p><strong>sudo vgs</strong></p>
+<blockquote>
+<p>VG #PV #LV #SN Attr VSize VFree</p>
+<p>datastore 2 0 0 wz--n- 1.98g 1.98g</p>
+</blockquote>
+<p><strong>sudo lvcreate -L 500M -n database datastore</strong></p>
+<p><em><strong># Note on above -l is extents -L is size in bytes,
+megabytes, etc</strong></em></p>
+<p><strong>sudo lvs</strong></p>
+<blockquote>
+<p>LV VG Attr LSize Pool Origin Data% Meta% Move Log Cpy%Sync
+Convert</p>
+<p>database datastore -wi-a----- 504.00m</p>
+</blockquote>
+<p><strong>sudo mkfs.xfs /dev/datastore/database</strong></p>
+<p>sudo mkdir /mnt/database</p>
+<p><strong>##NOTE: May need SELINUX perms in certain cases as well, not
+for this lab (check ls -lZ /tmp)</strong></p>
+<p>sudo chmod 1777 /mnt/database/</p>
+<p><strong>sudo blkid /dev/datastore/database</strong></p>
+<blockquote>
+<p>/dev/datastore/database: UUID="99925441-a7fb-4f41-9bdc-12a2e591e78c"
+BLOCK_SIZE="512" TYPE="xfs"</p>
+</blockquote>
+<p>or</p>
+<p><strong>sudo blkid -o value /dev/datastore/database</strong></p>
+<blockquote>
+<p>99925441-a7fb-4f41-9bdc-12a2e591e78c</p>
+<p>512</p>
+<p>xfs</p>
+</blockquote>
+<p><strong>sudo vi /etc/fstab</strong></p>
+<blockquote>
+<p><em><strong>UUID=99925441-a7fb-4f41-9bdc-12a2e591e78c /mnt/database
+xfs defaults 0 0</strong></em></p>
+</blockquote>
+<p><strong>sudo mount -a</strong></p>
+<p><strong>lsblk</strong></p>
+<blockquote>
+<p>NAME MAJ:MIN RM SIZE RO TYPE MOUNTPOINTS</p>
+<p>loop0 7:0 0 1G 0 loop</p>
+<p>└─datastore-database 253:3 0 504M 0 lvm /mnt/database</p>
+</blockquote>
+<p><strong>df -h /mnt/database</strong></p>
+<blockquote>
+<p>Filesystem Size Used Avail Use% Mounted on</p>
+<p>/dev/mapper/datastore-database 440M 34M 407M 8% /mnt/database</p>
+</blockquote>
+<p><strong>sudo pvdisplay</strong></p>
+<p><strong>sudo vgdisplay</strong></p>
+<p><strong>sudo lvdisplay</strong></p>
+<h3 id="explanation-15">Explanation:</h3>
+<p>Loop device simulates a disk; using UUID in fstab ensures reliable
+mount.</p>
+<h2 id="lab-20-extend-lv-servera">Lab 20 — Extend LV (ServerA)</h2>
+<p>Goal: Extend LV by 100 extents and resize filesystem online.</p>
+<h3 id="commands-17">Commands:</h3>
+<p>sudo lvextend -L +100M -r /dev/datastore/database</p>
+<p>or by extents</p>
+<p>lvextend -l +100 -r /dev/datastore/database</p>
+<p>lsblk<br />
+df -h /mnt/database</p>
+<h3 id="explanation-16">Explanation:</h3>
+<p>-r resizes filesystem after LV extension in one step.</p>
+<h2 id="lab-21-tuned-both">Lab 21 — tuned (both)</h2>
+<p>Goal: Install and activate recommended profile.</p>
+<h3 id="commands-18">Commands:</h3>
+<p>dnf -y install tuned<br />
+systemctl enable --now tuned<br />
+tuned-adm recommended<br />
+tuned-adm active</p>
+<p>sudo tuned-adm profile virtual-guest</p>
+<p>sudo tuned-adm active</p>
+<h3 id="explanation-17">Explanation:</h3>
+<p>Recommended profile adapts to system workload; ensures baseline
+tuning.</p>
+<h2 id="lab-22-flatpak-install-remove-packages-new">Lab 22 — Flatpak:
+Install &amp; Remove Packages (new)</h2>
+<h3 id="ensure-flatpak-is-installed"># 1. Ensure Flatpak is
+installed</h3>
+<p>sudo dnf install -y flatpak</p>
+<h3 id="add-flathub-repository-if-not-already-added"># 2. Add Flathub
+repository (if not already added)</h3>
+<p>sudo flatpak remote-add --if-not-exists flathub
+https://dl.flathub.org/repo/flathub.flatpakrepo</p>
+<p><strong># 3. Update Flatpak metadata (refresh available apps
+info)</strong></p>
+<p>sudo flatpak update --appstream</p>
+<p><strong># 4. Search for GIMP in Flathub to confirm
+availability</strong></p>
+<p>sudo flatpak search org.gimp.GIMP</p>
+<p><strong># 5. Install GIMP from Flathub</strong></p>
+<p>sudo flatpak install -y flathub org.gimp.GIMP</p>
+<p><strong># 6. Run GIMP</strong></p>
+<p>flatpak run org.gimp.GIMP</p>
+<p><strong># 7. (Optional) List installed Flatpak apps to verify GIMP is
+there</strong></p>
+<p>sudo flatpak list | grep -i gimp</p>
+<h2
+id="lab-23-configure-secure-passwordless-ssh-access-between-two-rhel-hosts">Lab
+23 — Configure Secure, Passwordless SSH Access Between Two RHEL
+Hosts</h2>
+<h2 id="scenario">🧪 Scenario</h2>
+<p>You are a Linux administrator managing two Red Hat Enterprise Linux
+servers in a lab environment:</p>
+<ul>
+<li><p><strong>Host A:</strong> 192.168.1.95</p></li>
+<li><p><strong>Host B:</strong> 192.168.1.96</p></li>
+</ul>
+<p>Your goal is to configure <strong>secure, passwordless SSH
+authentication</strong> between the two systems using SSH key-based
+authentication.</p>
+<p>Once completed, the configuration must allow:</p>
+<ol type="1">
+<li><p><strong>Passwordless interactive SSH login</strong></p></li>
+<li><p><strong>Remote command execution</strong></p></li>
+<li><p><strong>Secure file transfer using SCP</strong></p></li>
+</ol>
+<h3 id="constraints-requirements">Constraints &amp; Requirements</h3>
+<ul>
+<li><p>Password authentication must <strong>not</strong> be required
+after setup</p></li>
+<li><p>SSH must remain secure (no insecure trust mechanisms)</p></li>
+<li><p>Configuration must work for:</p>
+<ul>
+<li><p>ssh</p></li>
+<li><p>ssh user@host command</p></li>
+<li><p>scp</p></li>
+</ul></li>
+<li><p>The setup should follow <strong>Red Hat best
+practices</strong></p></li>
+<li><p>SELinux must remain <strong>enabled</strong></p></li>
+<li><p>Firewall rules must allow SSH access</p></li>
+</ul>
+<h2 id="validation-criteria">✅ Validation Criteria</h2>
+<p>You should be able to perform the following from Host A to Host B
+<strong>without entering a password</strong>:</p>
+<p>ssh user@192.168.1.96</p>
+<p>ssh user@192.168.1.96 hostname</p>
+<p>scp test.txt user@192.168.1.96:/tmp/</p>
+<p>(And optionally the reverse direction.)</p>
+<h1 id="solution">🛠️ Solution</h1>
+<h2 id="step-1-verify-ssh-service-and-firewall-both-hosts">Step 1:
+Verify SSH Service and Firewall (Both Hosts)</h2>
+<h3 id="ensure-ssh-is-running">Ensure SSH is running</h3>
+<p>sudo systemctl enable --now sshd</p>
+<p>sudo systemctl status sshd</p>
+<h3 id="ensure-firewall-allows-ssh">Ensure firewall allows SSH</h3>
+<p>sudo firewall-cmd --permanent --add-service=ssh</p>
+<p>sudo firewall-cmd --reload</p>
+<h2 id="step-2-create-an-ssh-key-pair-host-a">Step 2: Create an SSH Key
+Pair (Host A)</h2>
+<p>Log in as the user that will initiate SSH connections (example:
+user).</p>
+<p>ssh-keygen -t ed25519</p>
+<p>When prompted:</p>
+<ul>
+<li><p>Press <strong>Enter</strong> to accept the default file
+location</p></li>
+<li><p>Press <strong>Enter</strong> for <strong>no
+passphrase</strong></p></li>
+</ul>
+<p>This creates:</p>
+<ul>
+<li><p>Private key: ~/.ssh/id_ed25519</p></li>
+<li><p>Public key: ~/.ssh/id_ed25519.pub</p></li>
+</ul>
+<p>Ensure correct permissions:</p>
+<p>chmod 700 ~/.ssh</p>
+<p>chmod 600 ~/.ssh/id_ed25519</p>
+<p>chmod 644 ~/.ssh/id_ed25519.pub</p>
+<h2 id="step-3-copy-the-public-key-to-host-b">Step 3: Copy the Public
+Key to Host B</h2>
+<p>From <strong>Host A</strong>, run:</p>
+<p>ssh-copy-id user@192.168.1.96</p>
+<p>Enter the password <strong>one last time</strong> when prompted.</p>
+<p>This appends the public key to:</p>
+<p>/home/user/.ssh/authorized_keys</p>
+<h2 id="step-4-verify-permissions-on-host-b">Step 4: Verify Permissions
+on Host B</h2>
+<p>Log into Host B and verify permissions:</p>
+<p>chmod 700 ~/.ssh</p>
+<p>chmod 600 ~/.ssh/authorized_keys</p>
+<p>Ownership must be correct:</p>
+<p>chown -R user:user ~/.ssh</p>
+<h2 id="step-5-test-passwordless-ssh-login">Step 5: Test Passwordless
+SSH Login</h2>
+<p>From <strong>Host A</strong>:</p>
+<p>ssh user@192.168.1.96</p>
+<p>✅ You should log in <strong>without a password prompt</strong>.</p>
+<h2 id="step-6-test-remote-command-execution">Step 6: Test Remote
+Command Execution</h2>
+<p>ssh user@192.168.1.96 uptime</p>
+<p>ssh user@192.168.1.96 "df -h /"</p>
+<p>These commands should execute immediately without prompting for a
+password.</p>
+<h2 id="step-7-test-secure-copy-scp">Step 7: Test Secure Copy (SCP)</h2>
+<p>Create a test file on Host A:</p>
+<p>echo "SSH key-based auth works" &gt; test.txt</p>
+<p>Copy it to Host B:</p>
+<p>scp test.txt user@192.168.1.96:/tmp/</p>
+<p>Verify on Host B:</p>
+<p>cat /tmp/test.txt</p>
+<h2 id="step-8-optional-configure-reverse-trust-host-b-host-a">Step 8
+(Optional): Configure Reverse Trust (Host B → Host A)</h2>
+<p>Repeat <strong>Steps 2–7</strong>, swapping the roles of Host A and
+Host B if bidirectional trust is required.</p>
+<h2 id="security-notes-important-for-rhce-real-world">🔐 Security Notes
+(Important for RHCE / Real World)</h2>
+<ul>
+<li><p><strong>Do NOT</strong> use:</p>
+<ul>
+<li><p>.rhosts</p></li>
+<li><p>sshpass</p></li>
+<li><p>shared private keys</p></li>
+</ul></li>
+<li><p>SSH keys are <strong>per-user</strong>, not system-wide</p></li>
+<li><p>SELinux does <strong>not</strong> require changes for standard
+SSH key authentication</p></li>
+<li><p>For automation (Ansible, scripts), this setup is
+mandatory</p></li>
+</ul>
+<h2 id="key-takeaways">🧠 Key Takeaways</h2>
+<ul>
+<li><p>SSH key-based authentication enables:</p>
+<ul>
+<li><p>Secure automation</p></li>
+<li><p>Passwordless administration</p></li>
+<li><p>Ansible and orchestration tools</p></li>
+</ul></li>
+<li><p>This lab mirrors <strong>RHCE exam expectations</strong></p></li>
+<li><p>Proper permissions are critical — most failures come from bad
+.ssh permissions</p></li>
+</ul>
+<h2 id="lab-24">Lab 24</h2>
+<p>Below is a hands-on <strong>RHEL/Fedora-style lab</strong> designed
+to force you to use <strong>ss</strong>, <strong>ausearch</strong>, and
+<strong>journalctl</strong> until the commands stick. It’s written as
+<strong>scenarios first</strong> (what you see / what you must answer),
+and <strong>solutions later</strong> (exact commands).</p>
+<p>You can do this on a VM (RHEL 9 / Alma / Rocky / Fedora). Run as a
+user with sudo.</p>
+<p><strong>Lab setup (5 minutes)</strong></p>
+<ol type="1">
+<li><p>Install a simple web service and enable auditing tools:</p></li>
+</ol>
+<ul>
+<li><p>sudo dnf -y install nginx audit</p></li>
+<li><p>sudo systemctl enable --now nginx auditd</p></li>
+</ul>
+<ol start="2" type="1">
+<li><p>Create a test user:</p></li>
+</ol>
+<ul>
+<li><p>sudo useradd -m labuser</p></li>
+<li><p>sudo passwd labuser</p></li>
+</ul>
+<p><strong>Part 1 — Scenarios (do these first)</strong></p>
+<p><strong>Scenario 1: “What is listening and who owns it?”</strong></p>
+<p>You suspect <em>something</em> is listening on ports 22 and 80.</p>
+<p><strong>Tasks</strong></p>
+<ol type="1">
+<li><p>List listening TCP sockets with process info.</p></li>
+<li><p>Confirm what process owns port 80.</p></li>
+<li><p>Show only listening sockets (no established
+connections).</p></li>
+</ol>
+<p><strong>Scenario 2: “Who is connected right now?”</strong></p>
+<p>You want to see whether anyone is actively connected to your web
+service.</p>
+<p><strong>Tasks</strong></p>
+<ol type="1">
+<li><p>Show established TCP connections for port 80.</p></li>
+<li><p>Identify the remote IPs connected.</p></li>
+<li><p>Show the PID/program for those connections.</p></li>
+</ol>
+<p><em>(Tip: from another machine you can curl http://&lt;server-ip&gt;/
+a few times, or leave a watch curl ... running.)</em></p>
+<p><strong>Scenario 3: “A service failed—prove why”</strong></p>
+<p>We’re going to intentionally break nginx.</p>
+<p>Do this:</p>
+<ul>
+<li><p>sudo mv /etc/nginx/nginx.conf
+/etc/nginx/nginx.conf.broken</p></li>
+<li><p>sudo systemctl restart nginx  (it should fail)</p></li>
+</ul>
+<p><strong>Tasks</strong></p>
+<ol type="1">
+<li><p>Show nginx service status info.</p></li>
+<li><p>Use journalctl to show the <em>most relevant</em> error lines for
+nginx from the last ~10 minutes.</p></li>
+<li><p>Show the last 50 log lines for the nginx unit.</p></li>
+</ol>
+<p><strong>Scenario 4: “What happened since boot?”</strong></p>
+<p>You want to understand what’s happened <strong>since the current
+boot</strong> around nginx/audit/system errors.</p>
+<p><strong>Tasks</strong></p>
+<ol type="1">
+<li><p>Show all errors since boot.</p></li>
+<li><p>Show only nginx-related logs since boot.</p></li>
+<li><p>Show logs between two timestamps (you pick a 5-minute window that
+includes your failure).</p></li>
+</ol>
+<p><strong>Scenario 5: “Who edited a protected file?”</strong></p>
+<p>We’re going to create an audit rule to watch /etc/hosts, then modify
+it.</p>
+<p>Do this:</p>
+<ol type="1">
+<li><p>Add an audit rule watching writes/attribute changes:</p>
+<ul>
+<li><p>sudo auditctl -w /etc/hosts -p wa -k hosts_watch</p></li>
+</ul></li>
+<li><p>Edit the file:</p>
+<ul>
+<li><p>echo "# lab test $(date)" | sudo tee -a /etc/hosts
+&gt;/dev/null</p></li>
+</ul></li>
+</ol>
+<p><strong>Tasks</strong></p>
+<ol type="1">
+<li><p>Use ausearch to find the event(s) for key hosts_watch.</p></li>
+<li><p>Identify which user performed the change.</p></li>
+<li><p>Extract the exact command/executable used (hint: comm= / exe=
+fields).</p></li>
+</ol>
+<p><strong>Scenario 6: “Find failed logins”</strong></p>
+<p>Try a couple failed logins:</p>
+<ul>
+<li><p>su - labuser and type a wrong password once or twice (or attempt
+SSH with a wrong password if SSH is enabled)</p></li>
+</ul>
+<p><strong>Tasks</strong></p>
+<ol type="1">
+<li><p>Use ausearch to find recent authentication failures.</p></li>
+<li><p>Correlate with journalctl to see related sshd/login
+messages.</p></li>
+<li><p>Show the last 20 sshd log lines.</p></li>
+</ol>
+<p><strong>Scenario 7: “Detect a suspicious port opening”</strong></p>
+<p>We’ll create a temporary listener on port 5555.</p>
+<p>Do this:</p>
+<ul>
+<li><p>sudo dnf -y install nmap-ncat</p></li>
+<li><p>sudo nc -l -p 5555 &amp;  (or sudo ncat -l 5555 &amp;)</p></li>
+</ul>
+<p><strong>Tasks</strong></p>
+<ol type="1">
+<li><p>Use ss to prove something is listening on 5555 and show its
+PID.</p></li>
+<li><p>Use journalctl to see if there are any relevant service/security
+logs about it (filter to last 5 minutes).</p></li>
+<li><p>Kill the process by PID and confirm it’s gone.</p></li>
+</ol>
+<p><strong>Part 2 — Solutions (only look after you try)</strong></p>
+<p><strong>Scenario 1 solutions</strong></p>
+<ol type="1">
+<li><p>Listening TCP sockets w/ process info:</p></li>
+</ol>
+<p>sudo ss -ltnp</p>
+<ol start="2" type="1">
+<li><p>Who owns port 80:</p></li>
+</ol>
+<p>sudo ss -ltnp 'sport = :80'</p>
+<ol start="3" type="1">
+<li><p>Only listening sockets (clean view):</p></li>
+</ol>
+<p>sudo ss -ltn</p>
+<p><strong>Scenario 2 solutions</strong></p>
+<ol type="1">
+<li><p>Established connections for port 80:</p></li>
+</ol>
+<p>sudo ss -tnp state established '( sport = :80 )'</p>
+<ol start="2" type="1">
+<li><p>Remote IPs connected (quick list):</p></li>
+</ol>
+<p>sudo ss -tn state established '( sport = :80 )' | awk 'NR&gt;1 {print
+$5}' | cut -d: -f1 | sort -u</p>
+<ol start="3" type="1">
+<li><p>Include PID/program:</p></li>
+</ol>
+<p>sudo ss -tnp state established '( sport = :80 )'</p>
+<p><strong>Scenario 3 solutions</strong></p>
+<ol type="1">
+<li><p>Status:</p></li>
+</ol>
+<p>sudo systemctl status nginx --no-pager</p>
+<ol start="2" type="1">
+<li><p>Most relevant errors last ~10 minutes:</p></li>
+</ol>
+<p>sudo journalctl -u nginx --since "10 minutes ago" -p err
+--no-pager</p>
+<ol start="3" type="1">
+<li><p>Last 50 lines for the unit:</p></li>
+</ol>
+<p>sudo journalctl -u nginx -n 50 --no-pager</p>
+<p>Fix it after:</p>
+<p>sudo mv /etc/nginx/nginx.conf.broken /etc/nginx/nginx.conf</p>
+<p>sudo systemctl restart nginx</p>
+<p><strong>Scenario 4 solutions</strong></p>
+<ol type="1">
+<li><p>All errors since boot:</p></li>
+</ol>
+<p>sudo journalctl -b -p err --no-pager</p>
+<ol start="2" type="1">
+<li><p>Only nginx since boot:</p></li>
+</ol>
+<p>sudo journalctl -b -u nginx --no-pager</p>
+<ol start="3" type="1">
+<li><p>Between timestamps (example window):</p></li>
+</ol>
+<p>sudo journalctl -u nginx --since "2026-01-14 15:00:00" --until
+"2026-01-14 15:05:00" --no-pager</p>
+<p><strong>Scenario 5 solutions</strong></p>
+<ol type="1">
+<li><p>Search by key:</p></li>
+</ol>
+<p>sudo ausearch -k hosts_watch</p>
+<ol start="2" type="1">
+<li><p>Show it in a more human-readable format:</p></li>
+</ol>
+<p>sudo ausearch -k hosts_watch -i</p>
+<ol start="3" type="1">
+<li><p>Identify who + what executable:</p></li>
+</ol>
+<ul>
+<li><p>Look for fields like:</p>
+<ul>
+<li><p>uid=, auid=, acct=...</p></li>
+<li><p>exe="..."</p></li>
+<li><p>comm="..."</p></li>
+</ul></li>
+</ul>
+<blockquote>
+<p>So:</p>
+</blockquote>
+<p>sudo ausearch -k hosts_watch -i | egrep
+'auid=|uid=|acct=|exe=|comm='</p>
+<p><strong>Scenario 6 solutions</strong></p>
+<ol type="1">
+<li><p>Auth failures via audit (common message types):</p></li>
+</ol>
+<p>sudo ausearch -m USER_AUTH,USER_LOGIN,USER_ACCT --success no -i</p>
+<ol start="2" type="1">
+<li><p>Correlate with sshd/login via journalctl (last 15
+minutes):</p></li>
+</ol>
+<p>sudo journalctl --since "15 minutes ago" | egrep -i 'sshd|failed
+password|authentication failure|pam'</p>
+<ol start="3" type="1">
+<li><p>Last 20 sshd lines:</p></li>
+</ol>
+<p>sudo journalctl -u sshd -n 20 --no-pager</p>
+<p><em>(On some systems it’s sshd.service; on others, logs may be under
+system journal even if sshd unit isn’t present.)</em></p>
+<p><strong>Scenario 7 solutions</strong></p>
+<ol type="1">
+<li><p>Prove listener on 5555 + PID:</p></li>
+</ol>
+<p>sudo ss -ltnp 'sport = :5555'</p>
+<ol start="2" type="1">
+<li><p>Last 5 minutes of “interesting” logs:</p></li>
+</ol>
+<p>sudo journalctl --since "5 minutes ago" -p notice --no-pager</p>
+<ol start="3" type="1">
+<li><p>Kill by PID:</p></li>
+</ol>
+<ul>
+<li><p>From the ss output, take the PID, then:</p></li>
+</ul>
+<p>sudo kill &lt;PID&gt;</p>
+<p>sudo ss -ltnp 'sport = :5555'</p>
+<p>If you want, I can turn this into a <strong>repeatable “daily
+drill”</strong>: 10 minutes/day, random scenario order, and you answer
+from memory (then I show the one-line solution).</p>
+<p>#####################################################################################################################################################################################################################</p>
+<h1 id="linux-lvm-disk-expansion-lab-vm-root-disk-resize-scenario">🧪
+Linux LVM Disk Expansion Lab (VM Root Disk Resize Scenario)</h1>
+<h2 id="goal">Goal</h2>
+<p>Practice <strong>expanding a Linux root filesystem using LVM</strong>
+after <strong>increasing a virtual disk size at the hypervisor
+layer</strong>, without reinstalling or rebooting into rescue mode.</p>
+<p>This lab simulates a <strong>real enterprise production
+workflow</strong>.</p>
+<h1 id="scenario-overview">🧠 Scenario Overview</h1>
+<p>You have:</p>
+<ul>
+<li><p>Ubuntu / RHEL / AlmaLinux VM</p></li>
+<li><p>Root filesystem (/) is on <strong>LVM</strong></p></li>
+<li><p>Initial disk size: <strong>60 GB</strong></p></li>
+<li><p>You expand the VM disk to: <strong>128 GB</strong></p></li>
+<li><p>Linux still shows <strong>60 GB</strong></p></li>
+</ul>
+<p>Your task:</p>
+<p><strong>Safely expand / to use the new disk space</strong></p>
+<h1 id="initial-state-before-expansion">🏗 Initial State (Before
+Expansion)</h1>
+<p>df -h /</p>
+<p>Filesystem Size Used Avail Use%</p>
+<p>/ 61G 21G 38G 36%</p>
+<p>lsblk</p>
+<p>sda 61G</p>
+<p>├─sda1 1G</p>
+<p>├─sda2 2G</p>
+<p>└─sda3 58G</p>
+<p>└─ubuntu--vg-ubuntu--lv 61G /</p>
+<h1 id="step-1-expand-disk-at-hypervisor">🖥 Step 1 — Expand Disk at
+Hypervisor</h1>
+<p>Hyper-V / VMware / Proxmox / ESXi:</p>
+<p>Expand VM disk:</p>
+<p>60 GB → 128 GB</p>
+<p>Reboot VM.</p>
+<h1 id="step-2-verify-disk-expansion-linux-still-wont-see-space-yet">🔍
+Step 2 — Verify Disk Expansion (Linux Still Won’t See Space Yet)</h1>
+<p>lsblk</p>
+<p>Expected:</p>
+<p>sda 128G ← disk grew</p>
+<p>└─sda3 58G ← partition unchanged</p>
+<p>LVM still sees old geometry.</p>
+<h1 id="step-3-identify-lvm-layout">🧠 Step 3 — Identify LVM Layout</h1>
+<p>pvs</p>
+<p>vgs</p>
+<p>lvs</p>
+<p>Confirm:</p>
+<ul>
+<li><p>Root filesystem is on LVM</p></li>
+<li><p>No free extents exist in VG</p></li>
+</ul>
+<h1 id="step-4-resize-physical-volume-critical-step">🛠 Step 4 — Resize
+Physical Volume (Critical Step)</h1>
+<p>sudo pvresize /dev/sda3</p>
+<p>This tells LVM:</p>
+<p>“Rescan the underlying block device — the disk is bigger now.”</p>
+<p>Verify:</p>
+<p>pvs</p>
+<p>vgs</p>
+<p>Now free extents should exist.</p>
+<h1 id="step-5-extend-logical-volume-root-filesystem">🧱 Step 5 — Extend
+Logical Volume (Root Filesystem)</h1>
+<p>sudo lvextend -l +100%FREE /dev/ubuntu-vg/ubuntu-lv</p>
+<p>OR single-step method:</p>
+<p>sudo lvextend -r -l +100%FREE /dev/ubuntu-vg/ubuntu-lv</p>
+<p>(-r resizes filesystem automatically)</p>
+<h1 id="step-6-resize-filesystem-if-not-using--r">📐 Step 6 — Resize
+Filesystem (If Not Using -r)</h1>
+<p>If you did not use -r:</p>
+<p>sudo resize2fs /dev/ubuntu-vg/ubuntu-lv</p>
+<h1 id="step-7-verify-success">✅ Step 7 — Verify Success</h1>
+<p>df -h /</p>
+<p>Expected:</p>
+<p>Filesystem Size Used Avail</p>
+<p>/ 122G 21G 96G</p>
+<h1 id="storage-layer-model-must-memorize">🧠 Storage Layer Model (Must
+Memorize)</h1>
+<p>Always think in <strong>layers</strong>:</p>
+<p>Hypervisor Disk</p>
+<p>↓</p>
+<p>Partition Table</p>
+<p>↓</p>
+<p>LVM Physical Volume (pvresize)</p>
+<p>↓</p>
+<p>Volume Group (vgs)</p>
+<p>↓</p>
+<p>Logical Volume (lvextend)</p>
+<p>↓</p>
+<p>Filesystem (resize2fs)</p>
+<p>If space was added <strong>below LVM</strong>, you <strong>must run
+pvresize first</strong>.</p>
+<h1 id="real-world-use-cases">🏆 Real-World Use Cases</h1>
+<p>This exact workflow is used for:</p>
+<ul>
+<li><p>VM root disk expansion</p></li>
+<li><p>Kubernetes worker node resizing</p></li>
+<li><p>Docker host storage expansion</p></li>
+<li><p>Telemetry ingestion platforms</p></li>
+<li><p>Elasticsearch clusters</p></li>
+<li><p>AI / ML workloads</p></li>
+<li><p>Logging platforms</p></li>
+<li><p>SIEM systems</p></li>
+</ul>
+<p>This is <strong>production-grade Linux engineering</strong>.</p>
+<h1 id="common-failure-modes-you-now-know-how-to-fix">⚠️ Common Failure
+Modes (You Now Know How To Fix)</h1>
+<table>
+<colgroup>
+<col style="width: 46%" />
+<col style="width: 25%" />
+<col style="width: 28%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Problem</strong></th>
+<th><strong>Root Cause</strong></th>
+<th><strong>Fix</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Disk shows larger but / still small</td>
+<td>PV not resized</td>
+<td>pvresize</td>
+</tr>
+<tr class="even">
+<td>lvextend fails</td>
+<td>No free extents</td>
+<td>pvresize</td>
+</tr>
+<tr class="odd">
+<td>Hyper-V won’t allow resize</td>
+<td>Checkpoints exist</td>
+<td>Delete checkpoints</td>
+</tr>
+<tr class="even">
+<td>Linux doesn’t detect new disk</td>
+<td>Kernel cache</td>
+<td>Reboot or partprobe</td>
+</tr>
+</tbody>
+</table>
+<h1 id="practice-variations-highly-recommended">🧪 Practice Variations
+(Highly Recommended)</h1>
+<h3 id="lab-1-root-disk-expansion">Lab 1 — Root Disk Expansion</h3>
+<p>Simulate:</p>
+<ul>
+<li><p>Start with 40G root</p></li>
+<li><p>Expand to 100G</p></li>
+<li><p>Grow LVM</p></li>
+</ul>
+<h3 id="lab-2-add-new-disk">Lab 2 — Add New Disk</h3>
+<p>Simulate:</p>
+<ul>
+<li><p>Add /dev/sdb</p></li>
+<li><p>Create PV → extend VG → extend LV</p></li>
+</ul>
+<h3 id="lab-3-kubernetes-worker-node">Lab 3 — Kubernetes Worker
+Node</h3>
+<p>Simulate:</p>
+<ul>
+<li><p>Expand disk on k8s worker</p></li>
+<li><p>Resize without disrupting pods</p></li>
+</ul>
+<h1 id="one-line-production-version-after-disk-expansion">🔥 One-Line
+Production Version (After Disk Expansion)</h1>
+<p>Once PV is resized, this <strong>single command</strong> is your
+go-to:</p>
+<p>lvextend -r -l +100%FREE /dev/ubuntu-vg/ubuntu-lv</p>
+<h1 id="memory-anchor-so-you-never-forget">🧠 Memory Anchor (So You
+Never Forget)</h1>
+<p><strong>Disk grew → pvresize → lvextend → resize2fs</strong></p>
+<p>That’s the whole playbook.</p>
+<p>If you want, I can also give you a <strong>RHCSA / RHCE exam-style
+version of this lab</strong>, with:</p>
+<ul>
+<li><p>Timed objectives</p></li>
+<li><p>Validation checkpoints</p></li>
+<li><p>Failure injection tests</p></li>
+</ul>
+<p>This is <em>exactly</em> the kind of skill that separates strong
+Linux engineers from average admins.</p>
+</div>
+</body>
+</html>
